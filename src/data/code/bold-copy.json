@@ -1,0 +1,24 @@
+{
+  "name": "bold-copy",
+  "files": [
+    {
+      "path": "components/chilun/bold-copy.tsx",
+      "filename": "bold-copy.tsx",
+      "content": "\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nconst sizePresets = {\r\n  sm: {\r\n    title: \"text-sm group-hover/bold:text-xl md:text-lg group-hover/bold:md:text-2xl\",\r\n    background: \"text-xl md:text-2xl\",\r\n  },\r\n  md: {\r\n    title: \"text-base group-hover/bold:text-2xl md:text-xl group-hover/bold:md:text-4xl\",\r\n    background: \"text-2xl md:text-4xl\",\r\n  },\r\n  xl: {\r\n    title: \"text-lg group-hover/bold:text-4xl md:text-3xl group-hover/bold:md:text-8xl\",\r\n    background: \"text-4xl md:text-8xl\",\r\n  },\r\n} as const;\r\n\r\nexport default function BoldCopy({\r\n  text = \"Chilun\",\r\n  size = \"xl\",\r\n  className,\r\n  textClassName,\r\n  backgroundTextClassName,\r\n}: {\r\n  text: string;\r\n  size?: keyof typeof sizePresets;\r\n  className?: string;\r\n  textClassName?: string;\r\n  backgroundTextClassName?: string;\r\n}) {\r\n  if (!text?.length) {\r\n    return null;\r\n  }\r\n\r\n  const preset = size && size in sizePresets ? sizePresets[size] : sizePresets.xl;\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"group/bold relative flex items-center justify-center bg-background px-2 py-2 md:px-6 md:py-4\",\r\n        \"font-[family-name:'Tourney_Variable',sans-serif]\",\r\n        className,\r\n      )}\r\n    >\r\n      <div\r\n        className={cn(\r\n          \"font-bold uppercase text-foreground/15 transition-all group-hover/bold:opacity-50 select-none\",\r\n          preset.background,\r\n          backgroundTextClassName,\r\n        )}\r\n      >\r\n        {text}\r\n      </div>\r\n      <div\r\n        className={cn(\r\n          \"absolute font-bold uppercase text-foreground transition-all duration-300\",\r\n          preset.title,\r\n          textClassName,\r\n        )}\r\n      >\r\n        {text}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "bold-copy-demo": {
+      "path": "examples/bold-copy-demo.tsx",
+      "filename": "bold-copy-demo.tsx",
+      "content": "import BoldCopy from \"@/components/chilun/bold-copy\"\n\nexport default function BoldCopyDemo() {\n  return <BoldCopy text=\"CHILUN\" size=\"md\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「双层景深巨型文字（BoldCopy）」组件：背景巨型淡色字母与前景锐利主标题形成悬停缩放景深对比。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `bold-copy.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「双层景深巨型文字（BoldCopy）」：背景巨型淡色字母与前景锐利主标题形成悬停缩放景深对比。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Bold Copy\" (BoldCopy) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Depth-layered display typography pairing oversized faded backdrop letters with crisp foreground text.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `bold-copy.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

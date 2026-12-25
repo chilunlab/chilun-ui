@@ -1,0 +1,24 @@
+{
+  "name": "gibberish-text",
+  "files": [
+    {
+      "path": "components/chilun/gibberish-text.tsx",
+      "filename": "gibberish-text.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useEffect, useState } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface GibberishTextProps {\r\n  /**\r\n   * The text to animate.\r\n   */\r\n  text: string;\r\n\r\n  /**\r\n   * The class name to apply to each letter.\r\n   */\r\n  className?: string;\r\n}\r\n\r\nconst Letter = ({ letter, className }: { letter: string; className?: string }) => {\r\n  const [code, setCode] = useState(() => letter.toUpperCase().charCodeAt(0));\r\n\r\n  useEffect(() => {\r\n    let count = Math.floor(Math.random() * 10) + 5;\r\n    const interval = setInterval(() => {\r\n      setCode(() => Math.floor(Math.random() * 26) + 65);\r\n      count--;\r\n      if (count === 0) {\r\n        setCode(letter.toUpperCase().charCodeAt(0));\r\n        clearInterval(interval);\r\n      }\r\n    }, 24);\r\n\r\n    return () => clearInterval(interval);\r\n  }, [letter]);\r\n\r\n  const char = String.fromCharCode(code);\r\n\r\n  return (\r\n    <span\r\n      className={cn(\"inline-block min-w-[1ch] font-mono text-center text-foreground\", className)}\r\n    >\r\n      {char === \" \" ? \"\\u00A0\" : char}\r\n    </span>\r\n  );\r\n};\r\n\r\nexport default function GibberishText({ text, className }: GibberishTextProps) {\r\n  return (\r\n    <>\r\n      {text.split(\"\").map((letter, index) => {\r\n        return <Letter className={className} letter={letter} key={`${index}-${letter}`} />;\r\n      })}\r\n    </>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "gibberish-text-demo": {
+      "path": "examples/gibberish-text-demo.tsx",
+      "filename": "gibberish-text-demo.tsx",
+      "content": "import GibberishText from \"@/components/chilun/gibberish-text\"\n\nexport default function GibberishTextDemo() {\n  return <GibberishText text=\"CHILUN UI\" className=\"text-3xl font-bold tracking-wider\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「悬停乱码解码文字（GibberishText）」组件：鼠标掠过每个字母时随机字符闪动解码还原的极客黑客风格文字。\n\n### 核心机制\n1. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string` — 展示文本内容\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `gibberish-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「悬停乱码解码文字（GibberishText）」：鼠标掠过每个字母时随机字符闪动解码还原的极客黑客风格文字。 核心做法：在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Gibberish Text\" (GibberishText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Hover-triggered glitch scrambler that flickers random characters before resolving cleanly.\n\n### Core Mechanics\n1. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string`\n- `className?: string`\n\n### Delivery\nProvide complete drop-in `gibberish-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

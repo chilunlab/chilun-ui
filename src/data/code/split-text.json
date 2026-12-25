@@ -1,0 +1,24 @@
+{
+  "name": "split-text",
+  "files": [
+    {
+      "path": "components/chilun/split-text.tsx",
+      "filename": "split-text.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useRef, useState } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport default function SplitText({\r\n  text = \"Chilun\",\r\n  className,\r\n}: {\r\n  text: string;\r\n  className?: string;\r\n}) {\r\n  const [activeIndex, setIndex] = useState<number>();\r\n  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);\r\n\r\n  const letterClassName =\r\n    \"inline h-1/2 select-none overflow-y-hidden leading-none transition-transform duration-300 ease-out whitespace-pre\";\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"relative mx-auto text-4xl font-black uppercase text-yellow-500 md:text-5xl lg:text-9xl\",\r\n        className,\r\n      )}\r\n    >\r\n      {/** add hidden text so that we maintain the size for any text */}\r\n      <div className=\"invisible leading-none\">{text}</div>\r\n      <div className=\"absolute top-0 flex h-full\">\r\n        {text.split(\"\").map((letter, index) => (\r\n          <div\r\n            onMouseEnter={() => {\r\n              if (timer.current) {\r\n                clearTimeout(timer.current);\r\n              }\r\n              setIndex(index);\r\n            }}\r\n            onMouseLeave={() => {\r\n              timer.current = setTimeout(() => {\r\n                setIndex(undefined);\r\n              });\r\n            }}\r\n            key={`${letter}-${index}`}\r\n            className=\"relative inline-flex h-full flex-col leading-none\"\r\n            aria-hidden\r\n          >\r\n            {/** top half */}\r\n            <span\r\n              className={cn(letterClassName, {\r\n                \"-translate-y-5\": index === activeIndex,\r\n                \"-translate-y-3\":\r\n                  activeIndex !== undefined &&\r\n                  (index === activeIndex - 1 || index === activeIndex + 1),\r\n                \"-translate-y-1\":\r\n                  activeIndex !== undefined &&\r\n                  (index === activeIndex - 2 || index === activeIndex + 2),\r\n              })}\r\n            >\r\n              {letter}\r\n            </span>\r\n\r\n            {/** bottom half */}\r\n            <span\r\n              className={cn(letterClassName, {\r\n                \"translate-y-5\": index === activeIndex,\r\n                \"translate-y-3\":\r\n                  activeIndex !== undefined &&\r\n                  (index === activeIndex - 1 || index === activeIndex + 1),\r\n                \"translate-y-1\":\r\n                  activeIndex !== undefined &&\r\n                  (index === activeIndex - 2 || index === activeIndex + 2),\r\n              })}\r\n            >\r\n              <span className=\"absolute -translate-y-1/2 leading-none\">{letter}</span>\r\n            </span>\r\n          </div>\r\n        ))}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "split-text-demo": {
+      "path": "examples/split-text-demo.tsx",
+      "filename": "split-text-demo.tsx",
+      "content": "import SplitText from \"@/components/chilun/split-text\"\n\nexport default function SplitTextDemo() {\n  return <SplitText text=\"CHILUN\" className=\"text-4xl font-extrabold\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「悬停错位裂开文字（SplitText）」组件：悬停单个字符时字母上下错位分裂并露出发光中线的炫酷标题。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `split-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「悬停错位裂开文字（SplitText）」：悬停单个字符时字母上下错位分裂并露出发光中线的炫酷标题。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Split Text\" (SplitText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Kinetic title splitting each hovered character apart along a glowing horizontal seam.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `split-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

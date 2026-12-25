@@ -1,0 +1,24 @@
+{
+  "name": "double-underline",
+  "files": [
+    {
+      "path": "components/chilun/double-underline.tsx",
+      "filename": "double-underline.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\nexport default function DoubleUnderline({\r\n  className,\r\n  children,\r\n  ...props\r\n}: React.HTMLProps<HTMLSpanElement>) {\r\n  return (\r\n    <span\r\n      {...props}\r\n      className={cn(\r\n        \"group/underline relative inline-block cursor-pointer\",\r\n        \"font-medium tracking-tight text-zinc-900 dark:text-zinc-100\",\r\n        \"transition-[letter-spacing,color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]\",\r\n        \"hover:tracking-[-0.01em]\",\r\n        className,\r\n      )}\r\n    >\r\n      {children}\r\n      {/* Bottom stroke — soft gradient, always present, fades a touch on hover */}\r\n      <span\r\n        aria-hidden\r\n        className={cn(\r\n          \"pointer-events-none absolute -bottom-[3px] left-0 h-px w-full\",\r\n          \"bg-gradient-to-r from-transparent via-current/70 to-transparent\",\r\n          \"transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]\",\r\n          \"group-hover/underline:opacity-50\",\r\n        )}\r\n      />\r\n      {/* Top stroke — lifts from below to above the glyph on hover */}\r\n      <span\r\n        aria-hidden\r\n        className={cn(\r\n          \"pointer-events-none absolute left-0 h-px w-full\",\r\n          \"bg-gradient-to-r from-transparent via-current to-transparent\",\r\n          \"top-[calc(100%-3px)] opacity-0\",\r\n          \"transition-[top,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]\",\r\n          \"group-hover/underline:-top-px group-hover/underline:opacity-100\",\r\n        )}\r\n      />\r\n    </span>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "double-underline-demo": {
+      "path": "examples/double-underline-demo.tsx",
+      "filename": "double-underline-demo.tsx",
+      "content": "import DoubleUnderline from \"@/components/chilun/double-underline\"\n\nexport default function DoubleUnderlineDemo() {\n  return <DoubleUnderline className=\"cursor-pointer text-xl font-semibold\">悬停查看双线下划线</DoubleUnderline>\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「双线交错悬停下划线（DoubleUnderline）」组件：悬停文字时两条平行装饰下划线依次滑动舒展的精致链接动效。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `double-underline.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「双线交错悬停下划线（DoubleUnderline）」：悬停文字时两条平行装饰下划线依次滑动舒展的精致链接动效。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Double Underline\" (DoubleUnderline) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Refined link hover effect animating two staggered parallel underlines across the text.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `double-underline.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

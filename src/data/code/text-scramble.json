@@ -1,0 +1,24 @@
+{
+  "name": "text-scramble",
+  "files": [
+    {
+      "path": "components/chilun/text-scramble.tsx",
+      "filename": "text-scramble.tsx",
+      "content": "'use client';\nimport { type JSX, useEffect, useState } from 'react';\nimport { motion, MotionProps } from 'motion/react';\n\nexport type TextScrambleProps = {\n  children: string;\n  duration?: number;\n  speed?: number;\n  characterSet?: string;\n  as?: React.ElementType;\n  className?: string;\n  trigger?: boolean;\n  onScrambleComplete?: () => void;\n} & MotionProps;\n\nconst defaultChars =\n  'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';\n\nexport function TextScramble({\n  children,\n  duration = 0.8,\n  speed = 0.04,\n  characterSet = defaultChars,\n  className,\n  as: Component = 'p',\n  trigger = true,\n  onScrambleComplete,\n  ...props\n}: TextScrambleProps) {\n  const MotionComponent = motion.create(\n    Component as keyof JSX.IntrinsicElements\n  );\n  const [displayText, setDisplayText] = useState(children);\n  const [isAnimating, setIsAnimating] = useState(false);\n  const text = children;\n\n  const scramble = async () => {\n    if (isAnimating) return;\n    setIsAnimating(true);\n\n    const steps = duration / speed;\n    let step = 0;\n\n    const interval = setInterval(() => {\n      let scrambled = '';\n      const progress = step / steps;\n\n      for (let i = 0; i < text.length; i++) {\n        if (text[i] === ' ') {\n          scrambled += ' ';\n          continue;\n        }\n\n        if (progress * text.length > i) {\n          scrambled += text[i];\n        } else {\n          scrambled +=\n            characterSet[Math.floor(Math.random() * characterSet.length)];\n        }\n      }\n\n      setDisplayText(scrambled);\n      step++;\n\n      if (step > steps) {\n        clearInterval(interval);\n        setDisplayText(text);\n        setIsAnimating(false);\n        onScrambleComplete?.();\n      }\n    }, speed * 1000);\n  };\n\n  useEffect(() => {\n    if (!trigger) return;\n\n    scramble();\n  }, [trigger]);\n\n  return (\n    <MotionComponent className={className} {...props}>\n      {displayText}\n    </MotionComponent>\n  );\n}\n"
+    }
+  ],
+  "demos": {
+    "text-scramble-demo": {
+      "path": "examples/text-scramble-demo.tsx",
+      "filename": "text-scramble-demo.tsx",
+      "content": "import { TextScramble } from \"@/components/chilun/text-scramble\"\n\nexport default function TextScrambleDemo() {\n  return (\n    <TextScramble className=\"font-mono text-xl font-semibold tracking-wider uppercase text-foreground\">\n      CHILUN AI ENGINE\n    </TextScramble>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「字符乱码解码（TextScramble）」组件：高速滚动随机字符并逐位锁定还原为目标文本的黑客解码文字效果。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n\n### 关键 Props\n- `duration?: number`（默认 `0.8`） — 动画周期时长\n- `speed?: number`（默认 `0.04`） — 动画速度倍率\n- `characterSet?: string`（默认 `defaultChars`）\n- `as?: React.ElementType`\n- `className?: string` — 自定义容器类名\n- `trigger?: boolean`（默认 `true`）\n- `onScrambleComplete?: () => void`\n\n### 交付要求\n输出完整可直接运行的 `text-scramble.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「字符乱码解码（TextScramble）」：高速滚动随机字符并逐位锁定还原为目标文本的黑客解码文字效果。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Scramble\" (TextScramble) component in React + TypeScript + Tailwind CSS + motion/react: Matrix-style character scrambler that cycles random glyphs before locking into target text.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n\n### Key Props\n- `duration?: number` (default: `0.8`)\n- `speed?: number` (default: `0.04`)\n- `characterSet?: string` (default: `defaultChars`)\n- `as?: React.ElementType`\n- `className?: string`\n- `trigger?: boolean` (default: `true`)\n- `onScrambleComplete?: () => void`\n\n### Delivery\nProvide complete drop-in `text-scramble.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

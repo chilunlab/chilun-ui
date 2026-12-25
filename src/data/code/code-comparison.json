@@ -1,0 +1,73 @@
+{
+  "name": "code-comparison",
+  "files": [
+    {
+      "path": "components/chilun/code-comparison.tsx",
+      "filename": "code-comparison.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\nimport {\n  transformerNotationDiff,\n  transformerNotationFocus,\n} from \"@shikijs/transformers\"\nimport { FileIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface CodeComparisonProps {\n  /** The code snippet to display in the \"before\" section. */\n  beforeCode: string\n  /** The code snippet to display in the \"after\" section. */\n  afterCode: string\n  /** The language of the code snippets (e.g., \"typescript\"). */\n  language: string\n  /** The filename to display for the code snippets. */\n  filename: string\n  /** The theme to use for light mode. */\n  lightTheme: string\n  /** The theme to use for dark mode. */\n  darkTheme: string\n  /** The color to use for highlighting the code snippets. */\n  highlightColor?: string\n}\n\nexport function CodeComparison({\n  beforeCode,\n  afterCode,\n  language,\n  filename,\n  lightTheme,\n  darkTheme,\n  highlightColor = \"#ff3333\",\n}: CodeComparisonProps) {\n  const [highlightedBefore, setHighlightedBefore] = useState(\"\")\n  const [highlightedAfter, setHighlightedAfter] = useState(\"\")\n  const hasLeftFocus = highlightedBefore.includes('class=\"line focused\"')\n  const hasRightFocus = highlightedAfter.includes('class=\"line focused\"')\n\n  useEffect(() => {\n    async function highlightCode() {\n      try {\n        const { codeToHtml } = await import(\"shiki\")\n        const { transformerNotationHighlight } =\n          await import(\"@shikijs/transformers\")\n\n        const before = await codeToHtml(beforeCode, {\n          lang: language,\n          themes: { light: lightTheme, dark: darkTheme },\n          transformers: [\n            transformerNotationHighlight({ matchAlgorithm: \"v3\" }),\n            transformerNotationDiff({ matchAlgorithm: \"v3\" }),\n            transformerNotationFocus({ matchAlgorithm: \"v3\" }),\n          ],\n        })\n        const after = await codeToHtml(afterCode, {\n          lang: language,\n          themes: { light: lightTheme, dark: darkTheme },\n          transformers: [\n            transformerNotationHighlight({ matchAlgorithm: \"v3\" }),\n            transformerNotationDiff({ matchAlgorithm: \"v3\" }),\n            transformerNotationFocus({ matchAlgorithm: \"v3\" }),\n          ],\n        })\n        setHighlightedBefore(before)\n        setHighlightedAfter(after)\n      } catch (error) {\n        console.error(\"Error highlighting code:\", error)\n        setHighlightedBefore(`<pre>${beforeCode}</pre>`)\n        setHighlightedAfter(`<pre>${afterCode}</pre>`)\n      }\n    }\n    highlightCode()\n  }, [beforeCode, afterCode, language, lightTheme, darkTheme])\n\n  const renderCode = (code: string, highlighted: string) => {\n    if (highlighted) {\n      return (\n        <div\n          style={{ \"--highlight-color\": highlightColor } as React.CSSProperties}\n          className={cn(\n            \"bg-background h-full w-full overflow-auto font-mono text-xs\",\n            \"[&>pre]:h-full [&>pre]:w-screen! [&>pre]:py-2\",\n            \"dark:[&>pre]:bg-(--shiki-dark-bg)! dark:[&>pre]:text-(color:--shiki-dark)!\",\n            \"dark:[&_span]:[font-weight:var(--shiki-dark-font-weight)]! dark:[&_span]:text-(color:--shiki-dark)! dark:[&_span]:[font-style:var(--shiki-dark-font-style)]! dark:[&_span]:[text-decoration:var(--shiki-dark-text-decoration)]!\",\n            \"[&>pre>code]:inline-block! [&>pre>code]:w-full!\",\n            \"[&>pre>code>span]:inline-block! [&>pre>code>span]:w-full [&>pre>code>span]:px-4 [&>pre>code>span]:py-0.5\",\n            \"[&>pre>code>.highlighted]:inline-block [&>pre>code>.highlighted]:w-full [&>pre>code>.highlighted]:bg-(--highlight-color)!\",\n            \"group-hover/left:[&>pre>code>:not(.focused)]:opacity-100! group-hover/left:[&>pre>code>:not(.focused)]:blur-none!\",\n            \"group-hover/right:[&>pre>code>:not(.focused)]:opacity-100! group-hover/right:[&>pre>code>:not(.focused)]:blur-none!\",\n            \"[&>pre>code>.add]:bg-[rgba(16,185,129,.16)] [&>pre>code>.remove]:bg-[rgba(244,63,94,.16)]\",\n            \"group-hover/left:[&>pre>code>:not(.focused)]:transition-all group-hover/left:[&>pre>code>:not(.focused)]:duration-300\",\n            \"group-hover/right:[&>pre>code>:not(.focused)]:transition-all group-hover/right:[&>pre>code>:not(.focused)]:duration-300\"\n          )}\n          dangerouslySetInnerHTML={{ __html: highlighted }}\n        />\n      )\n    } else {\n      return (\n        <pre className=\"bg-background text-foreground h-full overflow-auto p-4 font-mono text-xs break-all\">\n          {code}\n        </pre>\n      )\n    }\n  }\n\n  return (\n    <div className=\"mx-auto w-full max-w-5xl\">\n      <div className=\"group border-border relative w-full overflow-hidden rounded-md border\">\n        <div className=\"relative grid md:grid-cols-2\">\n          <div\n            className={cn(\n              \"leftside group/left border-primary/20 md:border-r\",\n              hasLeftFocus &&\n                \"[&>div>pre>code>:not(.focused)]:opacity-50! [&>div>pre>code>:not(.focused)]:blur-[0.095rem]!\",\n              \"[&>div>pre>code>:not(.focused)]:transition-all [&>div>pre>code>:not(.focused)]:duration-300\"\n            )}\n          >\n            <div className=\"border-primary/20 bg-accent text-foreground flex items-center border-b p-2 text-sm\">\n              <FileIcon className=\"mr-2 h-4 w-4\" />\n              {filename}\n              <span className=\"ml-auto hidden md:block\">before</span>\n            </div>\n            {renderCode(beforeCode, highlightedBefore)}\n          </div>\n          <div\n            className={cn(\n              \"rightside group/right border-primary/20 border-t md:border-t-0\",\n              hasRightFocus &&\n                \"[&>div>pre>code>:not(.focused)]:opacity-50! [&>div>pre>code>:not(.focused)]:blur-[0.095rem]!\",\n              \"[&>div>pre>code>:not(.focused)]:transition-all [&>div>pre>code>:not(.focused)]:duration-300\"\n            )}\n          >\n            <div className=\"border-primary/20 bg-accent text-foreground flex items-center border-b p-2 text-sm\">\n              <FileIcon className=\"mr-2 h-4 w-4\" />\n              {filename}\n              <span className=\"ml-auto hidden md:block\">after</span>\n            </div>\n            {renderCode(afterCode, highlightedAfter)}\n          </div>\n        </div>\n        <div className=\"border-primary/20 bg-accent text-foreground absolute top-1/2 left-1/2 hidden h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md border text-xs md:flex\">\n          VS\n        </div>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "code-comparison-demo": {
+      "path": "examples/code-comparison-demo.tsx",
+      "filename": "code-comparison-demo.tsx",
+      "content": "import { CodeComparison } from \"@/components/chilun/code-comparison\"\n\nconst beforeCode = `import { NextRequest } from 'next/server';\n\nexport const middleware = async (req: NextRequest) => {\n  let user = undefined;\n  let team = undefined;\n  const token = req.headers.get('token'); \n\n  if(req.nextUrl.pathname.startsWith('/auth')) {\n    user = await getUserByToken(token);\n\n    if(!user) {\n      return NextResponse.redirect('/login');\n    }\n  }\n\n  if(req.nextUrl.pathname.startsWith('/team')) {\n    user = await getUserByToken(token);\n\n    if(!user) {\n      return NextResponse.redirect('/login');\n    }\n\n    const slug = req.nextUrl.query.slug;\n    team = await getTeamBySlug(slug); // [!code highlight]\n\n    if(!team) { // [!code highlight]\n      return NextResponse.redirect('/'); // [!code highlight]\n    } // [!code highlight]\n  } // [!code highlight]\n\n  return NextResponse.next(); // [!code highlight]\n}\n\nexport const config = {\n  matcher: ['/((?!_next/|_static|_vercel|[\\\\w-]+\\\\.\\\\w+).*)'], // [!code highlight]\n};`\n\nconst afterCode = `import { createMiddleware, type MiddlewareFunctionProps } from '@app/(auth)/auth/_middleware';\nimport { auth } from '@/app/(auth)/auth/_middleware'; // [!code --]\nimport { auth } from '@/app/(auth)/auth/_middleware'; // [!code ++]\nimport { team } from '@/app/(team)/team/_middleware';\n\nconst middlewares = {\n  '/auth{/:path?}': auth,\n  '/team{/:slug?}': [ auth, team ],\n};\n\nexport const middleware = createMiddleware(middlewares); // [!code focus]\n\nexport const config = {\n  matcher: ['/((?!_next/|_static|_vercel|[\\\\w-]+\\\\.\\\\w+).*)'],\n};`\n\nexport default function CodeComparisonDemo() {\n  return (\n    <CodeComparison\n      beforeCode={beforeCode}\n      afterCode={afterCode}\n      language=\"typescript\"\n      filename=\"middleware.ts\"\n      lightTheme=\"github-light\"\n      darkTheme=\"github-dark\"\n      highlightColor=\"rgba(101, 117, 133, 0.16)\"\n    />\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "CodeComparison",
+      "props": [
+        {
+          "name": "beforeCode",
+          "type": "string",
+          "required": true,
+          "description": "The code snippet to display in the \"before\" section."
+        },
+        {
+          "name": "afterCode",
+          "type": "string",
+          "required": true,
+          "description": "The code snippet to display in the \"after\" section."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": true,
+          "description": "The language of the code snippets (e.g., \"typescript\")."
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": true,
+          "description": "The filename to display for the code snippets."
+        },
+        {
+          "name": "lightTheme",
+          "type": "string",
+          "required": true,
+          "description": "The theme to use for light mode."
+        },
+        {
+          "name": "darkTheme",
+          "type": "string",
+          "required": true,
+          "description": "The theme to use for dark mode."
+        },
+        {
+          "name": "highlightColor",
+          "type": "string",
+          "required": false,
+          "description": "The color to use for highlighting the code snippets.",
+          "default": "\"#ff3333\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + @shikijs + lucide-react 实现「代码差异对比视图（CodeComparison）」组件：基于 Shiki 高亮的双栏 Before/After 代码增删对比组件。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `beforeCode: string`\n- `afterCode: string`\n- `language: string`\n- `filename: string`\n- `lightTheme: string`\n- `darkTheme: string`\n- `highlightColor?: string`（默认 `\"#ff3333\"`）\n\n### 交付要求\n输出完整可直接运行的 `code-comparison.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + @shikijs + lucide-react 实现「代码差异对比视图（CodeComparison）」：基于 Shiki 高亮的双栏 Before/After 代码增删对比组件。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Code Comparison\" (CodeComparison) component in React + TypeScript + Tailwind CSS + @shikijs + lucide-react: A component which compares two code snippets.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `beforeCode: string` — The code snippet to display in the \"before\" section.\n- `afterCode: string` — The code snippet to display in the \"after\" section.\n- `language: string` — The language of the code snippets (e.g., \"typescript\").\n- `filename: string` — The filename to display for the code snippets.\n- `lightTheme: string` — The theme to use for light mode.\n- `darkTheme: string` — The theme to use for dark mode.\n- `highlightColor?: string` (default: `\"#ff3333\"`) — The color to use for highlighting the code snippets.\n\n### Delivery\nProvide complete drop-in `code-comparison.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

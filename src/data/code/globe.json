@@ -1,0 +1,43 @@
+{
+  "name": "globe",
+  "files": [
+    {
+      "path": "components/chilun/globe.tsx",
+      "filename": "globe.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef } from \"react\"\nimport createGlobe, { type COBEOptions } from \"cobe\"\nimport { useMotionValue, useSpring } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst MOVEMENT_DAMPING = 1400\n\nconst GLOBE_CONFIG: COBEOptions = {\n  width: 800,\n  height: 800,\n  onRender: () => {},\n  devicePixelRatio: 2,\n  phi: 0,\n  theta: 0.3,\n  dark: 0,\n  diffuse: 0.4,\n  mapSamples: 16000,\n  mapBrightness: 1.2,\n  baseColor: [1, 1, 1],\n  markerColor: [251 / 255, 100 / 255, 21 / 255],\n  glowColor: [1, 1, 1],\n  markers: [\n    { location: [14.5995, 120.9842], size: 0.03 },\n    { location: [19.076, 72.8777], size: 0.1 },\n    { location: [23.8103, 90.4125], size: 0.05 },\n    { location: [30.0444, 31.2357], size: 0.07 },\n    { location: [39.9042, 116.4074], size: 0.08 },\n    { location: [-23.5505, -46.6333], size: 0.1 },\n    { location: [19.4326, -99.1332], size: 0.1 },\n    { location: [40.7128, -74.006], size: 0.1 },\n    { location: [34.6937, 135.5022], size: 0.05 },\n    { location: [41.0082, 28.9784], size: 0.06 },\n  ],\n}\n\nexport function Globe({\n  className,\n  config = GLOBE_CONFIG,\n}: {\n  /** The css classes for the component. */\n  className?: string\n  /** Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app). */\n  config?: COBEOptions\n}) {\n  const canvasRef = useRef<HTMLCanvasElement>(null)\n  const phiRef = useRef(0)\n  const widthRef = useRef(0)\n  const pointerInteracting = useRef<number | null>(null)\n  const pointerInteractionMovement = useRef(0)\n\n  const r = useMotionValue(0)\n  const rs = useSpring(r, {\n    mass: 1,\n    damping: 30,\n    stiffness: 100,\n  })\n\n  const updatePointerInteraction = (value: number | null) => {\n    pointerInteracting.current = value\n    if (canvasRef.current) {\n      canvasRef.current.style.cursor = value !== null ? \"grabbing\" : \"grab\"\n    }\n  }\n\n  const updateMovement = (clientX: number) => {\n    if (pointerInteracting.current !== null) {\n      const delta = clientX - pointerInteracting.current\n      pointerInteractionMovement.current = delta\n      r.set(r.get() + delta / MOVEMENT_DAMPING)\n    }\n  }\n\n  useEffect(() => {\n    const onResize = () => {\n      if (canvasRef.current) {\n        widthRef.current = canvasRef.current.offsetWidth\n      }\n    }\n\n    window.addEventListener(\"resize\", onResize)\n    onResize()\n\n    const globe = createGlobe(canvasRef.current!, {\n      ...config,\n      width: widthRef.current * 2,\n      height: widthRef.current * 2,\n      onRender: (state) => {\n        if (!pointerInteracting.current) phiRef.current += 0.005\n        state.phi = phiRef.current + rs.get()\n        state.width = widthRef.current * 2\n        state.height = widthRef.current * 2\n      },\n    })\n\n    setTimeout(() => (canvasRef.current!.style.opacity = \"1\"), 0)\n    return () => {\n      globe.destroy()\n      window.removeEventListener(\"resize\", onResize)\n    }\n  }, [rs, config])\n\n  return (\n    <div\n      className={cn(\n        \"absolute inset-0 mx-auto aspect-square w-full max-w-150\",\n        className\n      )}\n    >\n      <canvas\n        className={cn(\n          \"size-full opacity-0 transition-opacity duration-500 contain-[layout_paint_size]\"\n        )}\n        ref={canvasRef}\n        onPointerDown={(e) => {\n          pointerInteracting.current = e.clientX\n          updatePointerInteraction(e.clientX)\n        }}\n        onPointerUp={() => updatePointerInteraction(null)}\n        onPointerOut={() => updatePointerInteraction(null)}\n        onMouseMove={(e) => updateMovement(e.clientX)}\n        onTouchMove={(e) =>\n          e.touches[0] && updateMovement(e.touches[0].clientX)\n        }\n      />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "globe-demo": {
+      "path": "examples/globe-demo.tsx",
+      "filename": "globe-demo.tsx",
+      "content": "import { Globe } from \"@/components/chilun/globe\"\n\nexport default function GlobeDemo() {\n  return (\n    <div className=\"bg-background relative flex size-full max-w-lg items-center justify-center overflow-hidden rounded-lg border px-40 pt-8 pb-40 md:pb-60\">\n      <span className=\"pointer-events-none bg-linear-to-b from-black to-gray-300/80 bg-clip-text text-center text-8xl leading-none font-semibold whitespace-pre-wrap text-transparent dark:from-white dark:to-slate-900/10\">\n        Globe\n      </span>\n      <Globe className=\"top-28\" />\n      <div className=\"pointer-events-none absolute inset-0 h-full bg-[radial-gradient(circle_at_50%_200%,rgba(0,0,0,0.2),rgba(255,255,255,0))]\" />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Globe",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The css classes for the component."
+        },
+        {
+          "name": "config",
+          "type": "COBEOptions",
+          "required": false,
+          "description": "Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app).",
+          "default": "GLOBE_CONFIG"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + cobe + motion/react 实现「WebGL 3D 地球（Globe）」组件：基于 WebGL 的自动旋转、支持拖拽交互的轻量级 3D 地球。\n\n### 核心机制\n1. 使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。\n2. 基于 `motion/react`（`useSpring`, `useMotionValue`）驱动物理弹簧与状态过渡。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `config?: COBEOptions`（默认 `GLOBE_CONFIG`）\n\n### 交付要求\n输出完整可直接运行的 `globe.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + cobe + motion/react 实现「WebGL 3D 地球（Globe）」：基于 WebGL 的自动旋转、支持拖拽交互的轻量级 3D 地球。 核心做法：使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Globe\" (Globe) component in React + TypeScript + Tailwind CSS + cobe + motion/react: An autorotating, interactive WebGL globe.\n\n### Core Mechanics\n1. Draws real-time frames on an HTML5 2D `<canvas>` scaled by `devicePixelRatio` inside a `requestAnimationFrame` loop, updating automatically on resize.\n2. Drives smooth physics-based transitions via `motion/react` (`useSpring`, `useMotionValue`).\n\n### Key Props\n- `className?: string` — The css classes for the component.\n- `config?: COBEOptions` (default: `GLOBE_CONFIG`) — Configuration options for the globe. See the [COBE documentation](https://cobe.vercel.app)\n\n### Delivery\nProvide complete drop-in `globe.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

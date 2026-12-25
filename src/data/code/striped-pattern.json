@@ -1,0 +1,73 @@
+{
+  "name": "striped-pattern",
+  "files": [
+    {
+      "path": "components/chilun/striped-pattern.tsx",
+      "filename": "striped-pattern.tsx",
+      "content": "import React, { useId } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface StripedPatternProps extends React.SVGProps<SVGSVGElement> {\n  /** Line direction. */\n  direction?: \"left\" | \"right\"\n}\n\n/**\n * @param props.width - Width of the pattern tile.\n * @param props.height - Height of the pattern tile.\n */\nexport function StripedPattern({\n  direction = \"left\",\n  className,\n  width = 10,\n  height = 10,\n  ...props\n}: StripedPatternProps) {\n  const id = useId()\n  const w = Number(width)\n  const h = Number(height)\n\n  return (\n    <svg\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none absolute inset-0 z-10 h-full w-full stroke-[0.5]\",\n        className\n      )}\n      xmlns=\"http://www.w3.org/2000/svg\"\n      {...props}\n    >\n      <defs>\n        <pattern id={id} width={w} height={h} patternUnits=\"userSpaceOnUse\">\n          {direction === \"left\" ? (\n            <>\n              <line x1=\"0\" y1={h} x2={w} y2=\"0\" stroke=\"currentColor\" />\n              <line x1={-w} y1={h} x2=\"0\" y2=\"0\" stroke=\"currentColor\" />\n              <line x1={w} y1={h} x2={w * 2} y2=\"0\" stroke=\"currentColor\" />\n            </>\n          ) : (\n            <>\n              <line x1=\"0\" y1=\"0\" x2={w} y2={h} stroke=\"currentColor\" />\n              <line x1={-w} y1=\"0\" x2=\"0\" y2={h} stroke=\"currentColor\" />\n              <line x1={w} y1=\"0\" x2={w * 2} y2={h} stroke=\"currentColor\" />\n            </>\n          )}\n        </pattern>\n      </defs>\n      <rect width=\"100%\" height=\"100%\" fill={`url(#${id})`} />\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "striped-pattern-demo": {
+      "path": "examples/striped-pattern-demo.tsx",
+      "filename": "striped-pattern-demo.tsx",
+      "content": "import { StripedPattern } from \"@/components/chilun/striped-pattern\"\n\nexport default function StripedPatternDemo() {\n  return (\n    <div className=\"relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <StripedPattern className=\"[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]\" />\n    </div>\n  )\n}\n"
+    },
+    "striped-pattern-dashed": {
+      "path": "examples/striped-pattern-dashed.tsx",
+      "filename": "striped-pattern-dashed.tsx",
+      "content": "import { StripedPattern } from \"@/components/chilun/striped-pattern\"\n\nexport default function Component() {\n  return (\n    <div className=\"relative flex h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <StripedPattern className=\"stroke-[0.3] [stroke-dasharray:8,4]\" />\n    </div>\n  )\n}\n"
+    },
+    "striped-pattern-right": {
+      "path": "examples/striped-pattern-right.tsx",
+      "filename": "striped-pattern-right.tsx",
+      "content": "import { StripedPattern } from \"@/components/chilun/striped-pattern\"\n\nexport default function StripedPatternRight() {\n  return (\n    <div className=\"relative flex h-[300px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <StripedPattern direction=\"right\" />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "StripedPattern",
+      "props": [
+        {
+          "name": "direction",
+          "type": "\"left\" | \"right\"",
+          "required": false,
+          "description": "Line direction.",
+          "default": "\"left\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "required": false,
+          "description": "Height of the pattern tile.",
+          "default": "10"
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false,
+          "description": "Width of the pattern tile.",
+          "default": "10"
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<SVGSVGElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「斜条纹矢量背景（StripedPattern）」组件：可切换倾斜方向和虚线风格的极简 SVG 装饰条纹背景。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `direction?: \"left\" | \"right\"`（默认 `\"left\"`） — 运动或展开方向\n- `className?: string` — 自定义容器类名\n- `height?: string | number`（默认 `10`） — 高度\n- `width?: string | number`（默认 `10`） — 宽度\n\n### 交付要求\n输出完整可直接运行的 `striped-pattern.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「斜条纹矢量背景（StripedPattern）」：可切换倾斜方向和虚线风格的极简 SVG 装饰条纹背景。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Striped Pattern\" (StripedPattern) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A background striped pattern made with SVGs.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `direction?: \"left\" | \"right\"` (default: `\"left\"`) — Line direction.\n- `className?: string` — Additional CSS classes for the component.\n- `height?: string | number` (default: `10`) — Height of the pattern tile.\n- `width?: string | number` (default: `10`) — Width of the pattern tile.\n\n### Delivery\nProvide complete drop-in `striped-pattern.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

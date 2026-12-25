@@ -1,0 +1,101 @@
+{
+  "name": "lens",
+  "files": [
+    {
+      "path": "components/chilun/lens.tsx",
+      "filename": "lens.tsx",
+      "content": "\"use client\"\n\nimport React, { useCallback, useMemo, useRef, useState } from \"react\"\nimport { AnimatePresence, motion, useMotionTemplate } from \"motion/react\"\n\ninterface Position {\n  /** The x coordinate of the lens */\n  x: number\n  /** The y coordinate of the lens */\n  y: number\n}\n\ninterface LensProps {\n  /** The children of the lens */\n  children: React.ReactNode\n  /** The zoom factor of the lens */\n  zoomFactor?: number\n  /** The size of the lens */\n  lensSize?: number\n  /** The position of the lens */\n  position?: Position\n  /** The default position of the lens */\n  defaultPosition?: Position\n  /** Whether the lens is static */\n  isStatic?: boolean\n  /** The duration of the animation */\n  duration?: number\n  /** The color of the lens */\n  lensColor?: string\n  /** The aria label of the lens */\n  ariaLabel?: string\n}\n\nexport function Lens({\n  children,\n  zoomFactor = 1.3,\n  lensSize = 170,\n  isStatic = false,\n  position = { x: 0, y: 0 },\n  defaultPosition,\n  duration = 0.1,\n  lensColor = \"black\",\n  ariaLabel = \"Zoom Area\",\n}: LensProps) {\n  if (zoomFactor < 1) {\n    throw new Error(\"zoomFactor must be greater than 1\")\n  }\n  if (lensSize < 0) {\n    throw new Error(\"lensSize must be greater than 0\")\n  }\n\n  const [isHovering, setIsHovering] = useState(false)\n  const [mousePosition, setMousePosition] = useState<Position>(position)\n  const containerRef = useRef<HTMLDivElement>(null)\n\n  const currentPosition = useMemo(() => {\n    if (isStatic) return position\n    if (defaultPosition && !isHovering) return defaultPosition\n    return mousePosition\n  }, [isStatic, position, defaultPosition, isHovering, mousePosition])\n\n  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {\n    const rect = e.currentTarget.getBoundingClientRect()\n    setMousePosition({\n      x: e.clientX - rect.left,\n      y: e.clientY - rect.top,\n    })\n  }, [])\n\n  const handleKeyDown = useCallback((e: React.KeyboardEvent) => {\n    if (e.key === \"Escape\") setIsHovering(false)\n  }, [])\n\n  const maskImage = useMotionTemplate`radial-gradient(circle ${\n    lensSize / 2\n  }px at ${currentPosition.x}px ${\n    currentPosition.y\n  }px, ${lensColor} 100%, transparent 100%)`\n\n  const LensContent = useMemo(() => {\n    const { x, y } = currentPosition\n\n    return (\n      <motion.div\n        initial={{ opacity: 0, scale: 0.58 }}\n        animate={{ opacity: 1, scale: 1 }}\n        exit={{ opacity: 0, scale: 0.8 }}\n        transition={{ duration }}\n        className=\"absolute inset-0 overflow-hidden\"\n        style={{\n          maskImage,\n          WebkitMaskImage: maskImage,\n          transformOrigin: `${x}px ${y}px`,\n          zIndex: 50,\n        }}\n      >\n        <div\n          className=\"absolute inset-0\"\n          style={{\n            transform: `scale(${zoomFactor})`,\n            transformOrigin: `${x}px ${y}px`,\n          }}\n        >\n          {children}\n        </div>\n      </motion.div>\n    )\n  }, [currentPosition, maskImage, zoomFactor, children, duration])\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative z-20 overflow-hidden rounded-xl\"\n      onMouseEnter={() => setIsHovering(true)}\n      onMouseLeave={() => setIsHovering(false)}\n      onMouseMove={handleMouseMove}\n      onKeyDown={handleKeyDown}\n      role=\"region\"\n      aria-label={ariaLabel}\n      tabIndex={0}\n    >\n      {children}\n      {isStatic || defaultPosition ? (\n        LensContent\n      ) : (\n        <AnimatePresence mode=\"popLayout\">\n          {isHovering && LensContent}\n        </AnimatePresence>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "lens-demo": {
+      "path": "examples/lens-demo.tsx",
+      "filename": "lens-demo.tsx",
+      "content": "\"use client\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Lens } from \"@/components/chilun/lens\"\n\nexport default function LensDemo() {\n  return (\n    <Card className=\"relative max-w-md shadow-none\">\n      <CardHeader>\n        <Lens\n          zoomFactor={2}\n          lensSize={150}\n          isStatic={false}\n          ariaLabel=\"Zoom Area\"\n        >\n          <img\n            src=\"https://images.unsplash.com/photo-1736606355698-5efdb410fe93?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\"\n            alt=\"image placeholder\"\n            width={500}\n            height={500}\n          />\n        </Lens>\n      </CardHeader>\n      <CardContent>\n        <CardTitle className=\"text-2xl\">Your next camp</CardTitle>\n        <CardDescription>\n          See our latest and best camp destinations all across the five\n          continents of the globe.\n        </CardDescription>\n      </CardContent>\n      <CardFooter className=\"space-x-4\">\n        <Button>Let&apos;s go</Button>\n        <Button variant=\"secondary\">Another time</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    },
+    "lens-demo-2": {
+      "path": "examples/lens-demo-2.tsx",
+      "filename": "lens-demo-2.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Lens } from \"@/components/chilun/lens\"\n\nexport default function LensDemo() {\n  return (\n    <Card className=\"relative max-w-md shadow-none\">\n      <CardHeader>\n        <Lens isStatic position={{ x: 260, y: 150 }}>\n          <img\n            src=\"https://images.unsplash.com/photo-1736606355698-5efdb410fe93?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\"\n            alt=\"image placeholder\"\n            width={500}\n            height={500}\n          />\n        </Lens>\n      </CardHeader>\n      <CardContent>\n        <CardTitle className=\"text-2xl\">Your next camp</CardTitle>\n        <CardDescription>\n          See our latest and best camp destinations all across the five\n          continents of the globe.\n        </CardDescription>\n      </CardContent>\n      <CardFooter className=\"space-x-4\">\n        <Button>Let&apos;s go</Button>\n        <Button variant=\"secondary\">Another time</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    },
+    "lens-demo-3": {
+      "path": "examples/lens-demo-3.tsx",
+      "filename": "lens-demo-3.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Lens } from \"@/components/chilun/lens\"\n\nexport default function LensDemo() {\n  return (\n    <Card className=\"relative max-w-md shadow-none\">\n      <CardHeader>\n        <Lens defaultPosition={{ x: 260, y: 150 }}>\n          <img\n            src=\"https://images.unsplash.com/photo-1736606355698-5efdb410fe93?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\"\n            alt=\"image placeholder\"\n            width={500}\n            height={500}\n          />\n        </Lens>\n      </CardHeader>\n      <CardContent>\n        <CardTitle className=\"text-2xl\">Your next camp</CardTitle>\n        <CardDescription>\n          See our latest and best camp destinations all across the five\n          continents of the globe.\n        </CardDescription>\n      </CardContent>\n      <CardFooter className=\"space-x-4\">\n        <Button>Let&apos;s go</Button>\n        <Button variant=\"secondary\">Another time</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Lens",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The children of the lens"
+        },
+        {
+          "name": "zoomFactor",
+          "type": "number",
+          "required": false,
+          "description": "The zoom factor of the lens",
+          "default": "1.3"
+        },
+        {
+          "name": "lensSize",
+          "type": "number",
+          "required": false,
+          "description": "The size of the lens",
+          "default": "170"
+        },
+        {
+          "name": "position",
+          "type": "Position",
+          "required": false,
+          "description": "The position of the lens",
+          "default": "{ x: 0, y: 0 }"
+        },
+        {
+          "name": "defaultPosition",
+          "type": "Position",
+          "required": false,
+          "description": "The default position of the lens"
+        },
+        {
+          "name": "isStatic",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the lens is static",
+          "default": "false"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "The duration of the animation",
+          "default": "0.1"
+        },
+        {
+          "name": "lensColor",
+          "type": "string",
+          "required": false,
+          "description": "The color of the lens",
+          "default": "\"black\""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "The aria label of the lens",
+          "default": "\"Zoom Area\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「局部放大镜（Lens）」组件：悬停或点击即可局部放大图片、视频及任意 UI 元素的放大镜。\n\n### 核心机制\n1. 基于 `motion/react`（`useMotionTemplate`, `AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 通过 `getBoundingClientRect()` 实时计算指针相对容器中心的坐标向量，动态驱动偏移、倾斜或光斑定位。\n\n### 关键 Props\n- `children: React.ReactNode` — 内部渲染内容\n- `zoomFactor?: number`（默认 `1.3`）\n- `lensSize?: number`（默认 `170`）\n- `position?: Position`（默认 `{ x: 0, y: 0 }`）\n- `defaultPosition?: Position`\n- `isStatic?: boolean`（默认 `false`）\n- `duration?: number`（默认 `0.1`） — 动画周期时长\n- `lensColor?: string`（默认 `\"black\"`）\n\n### 交付要求\n输出完整可直接运行的 `lens.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「局部放大镜（Lens）」：悬停或点击即可局部放大图片、视频及任意 UI 元素的放大镜。 核心做法：基于 `motion/react`（`useMotionTemplate`, `AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Lens\" (Lens) component in React + TypeScript + Tailwind CSS + motion/react: A lens effect component\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useMotionTemplate`, `AnimatePresence`).\n2. Tracks pointer position relative to `getBoundingClientRect()` to compute dynamic coordinates, radial masks, or interactive offsets.\n\n### Key Props\n- `children: React.ReactNode` — The children of the lens\n- `zoomFactor?: number` (default: `1.3`) — The zoom factor of the lens\n- `lensSize?: number` (default: `170`) — The size of the lens\n- `position?: Position` (default: `{ x: 0, y: 0 }`) — The position of the lens\n- `defaultPosition?: Position` — The default position of the lens\n- `isStatic?: boolean` (default: `false`) — Whether the lens is static\n- `duration?: number` (default: `0.1`) — The duration of the animation\n- `lensColor?: string` (default: `\"black\"`) — The color of the lens\n\n### Delivery\nProvide complete drop-in `lens.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

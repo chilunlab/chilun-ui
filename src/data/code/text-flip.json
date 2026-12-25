@@ -1,0 +1,24 @@
+{
+  "name": "text-flip",
+  "files": [
+    {
+      "path": "components/chilun/text-flip.tsx",
+      "filename": "text-flip.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useEffect, useMemo, useRef } from \"react\";\r\n\r\nexport default function TextFlip() {\r\n  const words = useMemo(() => [\"fantastic\", \"love\", \"fire\", \"awesome\", \"fantastic\"], []);\r\n\r\n  const tallestRef = useRef<HTMLDivElement>(null);\r\n\r\n  useEffect(() => {\r\n    if (tallestRef.current) {\r\n      let maxHeight = 0;\r\n\r\n      words.forEach((word) => {\r\n        const span = document.createElement(\"span\");\r\n        span.className = \"absolute opacity-0\";\r\n        span.textContent = word;\r\n        tallestRef.current?.appendChild(span);\r\n        const height = span.offsetHeight;\r\n        tallestRef.current?.removeChild(span);\r\n\r\n        if (height > maxHeight) {\r\n          maxHeight = height;\r\n        }\r\n      });\r\n\r\n      tallestRef.current.style.height = `${maxHeight}px`;\r\n    }\r\n  }, [words]);\r\n\r\n  return (\r\n    <div className=\"box-content flex gap-4 text-3xl font-semibold\">\r\n      <p className=\"text-foreground\">Coding is</p>\r\n      <div ref={tallestRef} className=\"flex flex-col overflow-hidden text-blue-400\">\r\n        {words.map((word, index) => (\r\n          <span key={index} className=\"animate-flip-words\">\r\n            {word}\r\n          </span>\r\n        ))}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "text-flip-demo": {
+      "path": "examples/text-flip-demo.tsx",
+      "filename": "text-flip-demo.tsx",
+      "content": "import TextFlip from \"@/components/chilun/text-flip\"\n\nexport default function TextFlipDemo() {\n  return <TextFlip />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「垂直循环翻转标语（TextFlip）」组件：循环垂直翻转滚动多个特性词汇的零依赖动态标语。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `text-flip.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「垂直循环翻转标语（TextFlip）」：循环垂直翻转滚动多个特性词汇的零依赖动态标语。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Flip\" (TextFlip) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Zero-dependency vertical word flipper cycling smoothly through feature keywords.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `text-flip.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "name": "client-tweet-card",
+  "files": [
+    {
+      "path": "components/chilun/client-tweet-card.tsx",
+      "filename": "client-tweet-card.tsx",
+      "content": "\"use client\"\n\nimport { useTweet, type TweetProps } from \"react-tweet\"\n\nimport {\n  ChilunTweet,\n  TweetNotFound,\n  TweetSkeleton,\n  type TweetLogo,\n} from \"@/components/chilun/tweet-card\"\n\n/**\n * @param props.id - Tweet ID. Provide this or `apiUrl`.\n * @param props.apiUrl - Endpoint to fetch the tweet. Required when `id` is omitted.\n * @param props.fetchOptions - Request options for loading the tweet.\n * @param props.fallback - Content to show while the tweet loads.\n * @param props.components - Custom components for rendering the tweet.\n * @param props.onError - Called if the tweet cannot be loaded.\n */\nexport const ClientTweetCard = ({\n  id,\n  apiUrl,\n  fallback = <TweetSkeleton />,\n  components,\n  fetchOptions,\n  onError,\n  ...props\n}: TweetProps & {\n  /** Additional CSS classes for the container. */\n  className?: string\n  /**\n   * The logo shown in the top right corner.\n   * @default \"twitter\"\n   */\n  logo?: TweetLogo\n}) => {\n  const { data, error, isLoading } = useTweet(id, apiUrl, fetchOptions)\n\n  if (isLoading) return fallback\n  if (error || !data) {\n    const NotFound = components?.TweetNotFound ?? TweetNotFound\n    return <NotFound error={onError ? onError(error) : error} />\n  }\n\n  return <ChilunTweet tweet={data} {...props} />\n}\n"
+    }
+  ],
+  "demos": {
+    "tweet-card-demo": {
+      "path": "examples/tweet-card-demo.tsx",
+      "filename": "tweet-card-demo.tsx",
+      "content": "import type { Tweet } from \"react-tweet/api\"\n\nimport { ChilunTweet } from \"@/components/chilun/tweet-card\"\n\nconst CHILUN_AVATAR =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2318181b'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' fill='%23ffffff' d='M29.4 13.8a2.6 2.6 0 0 1 5.2 0l.4 2.7a12.8 12.8 0 0 1 3.2 1.3l2.2-1.6a2.6 2.6 0 0 1 3.7 3.7l-1.6 2.2c.6 1 1 2.1 1.3 3.2l2.7.4a2.6 2.6 0 0 1 0 5.2l-2.7.4a12.8 12.8 0 0 1-1.3 3.2l1.6 2.2a2.6 2.6 0 0 1-3.7 3.7l-2.2-1.6a12.8 12.8 0 0 1-3.2 1.3l-.4 2.7a2.6 2.6 0 0 1-5.2 0l-.4-2.7a12.8 12.8 0 0 1-3.2-1.3l-2.2 1.6a2.6 2.6 0 0 1-3.7-3.7l1.6-2.2a12.8 12.8 0 0 1-1.3-3.2l-2.7-.4a2.6 2.6 0 0 1 0-5.2l2.7-.4c.3-1.1.7-2.2 1.3-3.2l-1.6-2.2a2.6 2.6 0 0 1 3.7-3.7l2.2 1.6c1-.6 2.1-1 3.2-1.3l.4-2.7ZM32 26.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z'/%3E%3C/svg%3E\"\n\nconst sampleTweet = {\n  __typename: \"Tweet\",\n  id_str: \"2026000000000000001\",\n  lang: \"zh\",\n  created_at: \"2026-12-22T08:00:00.000Z\",\n  favorite_count: 1280,\n  conversation_count: 64,\n  display_text_range: [0, 128],\n  text: \"齿轮科技（Chilun UI）现已收录 80+ 精选交互动效组件与 AI 工程提示词。看到喜欢的动效，一键复制提示词即可让大模型精准生成！ #ChilunUI #齿轮科技\",\n  entities: {\n    hashtags: [\n      { indices: [72, 81], text: \"ChilunUI\" },\n      { indices: [82, 87], text: \"齿轮科技\" },\n    ],\n    urls: [],\n    user_mentions: [],\n    symbols: [],\n  },\n  user: {\n    id_str: \"10001\",\n    name: \"齿轮科技 Chilun\",\n    screen_name: \"chilun_tech\",\n    profile_image_url_https: CHILUN_AVATAR,\n    profile_image_shape: \"Circle\",\n    verified: true,\n    is_blue_verified: true,\n  },\n  edit_control: {\n    edit_tweet_ids: [\"2026000000000000001\"],\n    editable_until_msecs: \"0\",\n    is_edit_eligible: false,\n    edits_remaining: \"0\",\n  },\n  isEdited: false,\n  isStaleEdit: false,\n} as unknown as Tweet\n\nexport default function TweetDemo() {\n  return <ChilunTweet tweet={sampleTweet} logo=\"x\" />\n}\n"
+    },
+    "tweet-card-images": {
+      "path": "examples/tweet-card-images.tsx",
+      "filename": "tweet-card-images.tsx",
+      "content": "import type { Tweet } from \"react-tweet/api\"\n\nimport { ChilunTweet } from \"@/components/chilun/tweet-card\"\n\nconst CHILUN_AVATAR =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2318181b'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' fill='%23ffffff' d='M29.4 13.8a2.6 2.6 0 0 1 5.2 0l.4 2.7a12.8 12.8 0 0 1 3.2 1.3l2.2-1.6a2.6 2.6 0 0 1 3.7 3.7l-1.6 2.2c.6 1 1 2.1 1.3 3.2l2.7.4a2.6 2.6 0 0 1 0 5.2l-2.7.4a12.8 12.8 0 0 1-1.3 3.2l1.6 2.2a2.6 2.6 0 0 1-3.7 3.7l-2.2-1.6a12.8 12.8 0 0 1-3.2 1.3l-.4 2.7a2.6 2.6 0 0 1-5.2 0l-.4-2.7a12.8 12.8 0 0 1-3.2-1.3l-2.2 1.6a2.6 2.6 0 0 1-3.7-3.7l1.6-2.2a12.8 12.8 0 0 1-1.3-3.2l-2.7-.4a2.6 2.6 0 0 1 0-5.2l2.7-.4c.3-1.1.7-2.2 1.3-3.2l-1.6-2.2a2.6 2.6 0 0 1 3.7-3.7l2.2 1.6c1-.6 2.1-1 3.2-1.3l.4-2.7ZM32 26.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z'/%3E%3C/svg%3E\"\n\nconst sampleImageTweet = {\n  __typename: \"Tweet\",\n  id_str: \"2026000000000000002\",\n  lang: \"zh\",\n  created_at: \"2026-12-22T09:00:00.000Z\",\n  favorite_count: 860,\n  conversation_count: 32,\n  display_text_range: [0, 56],\n  text: \"郑州驰轮科技 Chilun UI 视觉实验室全新上线，支持图文卡片与深浅主题自适应展示。\",\n  entities: { hashtags: [], urls: [], user_mentions: [], symbols: [] },\n  photos: [\n    {\n      url: \"/pixel-image-demo.jpg\",\n      width: 800,\n      height: 500,\n      backgroundColor: { red: 24, green: 24, blue: 27 },\n      cropCandidates: [],\n      expandedUrl: \"#\",\n    },\n  ],\n  user: {\n    id_str: \"10001\",\n    name: \"齿轮科技 Chilun\",\n    screen_name: \"chilun_tech\",\n    profile_image_url_https: CHILUN_AVATAR,\n    profile_image_shape: \"Circle\",\n    verified: true,\n    is_blue_verified: true,\n  },\n  edit_control: {\n    edit_tweet_ids: [\"2026000000000000002\"],\n    editable_until_msecs: \"0\",\n    is_edit_eligible: false,\n    edits_remaining: \"0\",\n  },\n  isEdited: false,\n  isStaleEdit: false,\n} as unknown as Tweet\n\nexport default function TweetImages() {\n  return <ChilunTweet tweet={sampleImageTweet} logo=\"x\" className=\"shadow-xl\" />\n}\n"
+    },
+    "tweet-card-meta-preview": {
+      "path": "examples/tweet-card-meta-preview.tsx",
+      "filename": "tweet-card-meta-preview.tsx",
+      "content": "import type { Tweet } from \"react-tweet/api\"\n\nimport { ChilunTweet } from \"@/components/chilun/tweet-card\"\n\nconst CHILUN_AVATAR =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2318181b'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' fill='%23ffffff' d='M29.4 13.8a2.6 2.6 0 0 1 5.2 0l.4 2.7a12.8 12.8 0 0 1 3.2 1.3l2.2-1.6a2.6 2.6 0 0 1 3.7 3.7l-1.6 2.2c.6 1 1 2.1 1.3 3.2l2.7.4a2.6 2.6 0 0 1 0 5.2l-2.7.4a12.8 12.8 0 0 1-1.3 3.2l1.6 2.2a2.6 2.6 0 0 1-3.7 3.7l-2.2-1.6a12.8 12.8 0 0 1-3.2 1.3l-.4 2.7a2.6 2.6 0 0 1-5.2 0l-.4-2.7a12.8 12.8 0 0 1-3.2-1.3l-2.2 1.6a2.6 2.6 0 0 1-3.7-3.7l1.6-2.2a12.8 12.8 0 0 1-1.3-3.2l-2.7-.4a2.6 2.6 0 0 1 0-5.2l2.7-.4c.3-1.1.7-2.2 1.3-3.2l-1.6-2.2a2.6 2.6 0 0 1 3.7-3.7l2.2 1.6c1-.6 2.1-1 3.2-1.3l.4-2.7ZM32 26.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z'/%3E%3C/svg%3E\"\n\nconst sampleMetaTweet = {\n  __typename: \"Tweet\",\n  id_str: \"2026000000000000003\",\n  lang: \"en\",\n  created_at: \"2026-12-22T10:00:00.000Z\",\n  favorite_count: 540,\n  conversation_count: 19,\n  display_text_range: [0, 112],\n  text: \"Design engineers at Chilun Tech built an AI-first UI motion prompt library so LLMs can generate crisp components.\",\n  entities: { hashtags: [], urls: [], user_mentions: [], symbols: [] },\n  user: {\n    id_str: \"10001\",\n    name: \"Chilun Tech\",\n    screen_name: \"chilun_tech\",\n    profile_image_url_https: CHILUN_AVATAR,\n    profile_image_shape: \"Circle\",\n    verified: true,\n    is_blue_verified: true,\n  },\n  edit_control: {\n    edit_tweet_ids: [\"2026000000000000003\"],\n    editable_until_msecs: \"0\",\n    is_edit_eligible: false,\n    edits_remaining: \"0\",\n  },\n  isEdited: false,\n  isStaleEdit: false,\n} as unknown as Tweet\n\nexport default function TweetMetaPreview() {\n  return <ChilunTweet tweet={sampleMetaTweet} logo=\"x\" className=\"shadow-xl\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "ClientTweetCard",
+      "props": [
+        {
+          "name": "onError",
+          "type": "((error: any) => any)",
+          "required": false,
+          "description": "Called if the tweet cannot be loaded."
+        },
+        {
+          "name": "fallback",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content to show while the tweet loads.",
+          "default": "<TweetSkeleton />"
+        },
+        {
+          "name": "components",
+          "type": "TwitterComponents",
+          "required": false,
+          "description": "Custom components for rendering the tweet."
+        },
+        {
+          "name": "fetchOptions",
+          "type": "RequestInit",
+          "required": false,
+          "description": "Request options for loading the tweet."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Tweet ID. Provide this or `apiUrl`."
+        },
+        {
+          "name": "apiUrl",
+          "type": "string",
+          "required": false,
+          "description": "Endpoint to fetch the tweet. Required when `id` is omitted."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the container."
+        },
+        {
+          "name": "logo",
+          "type": "\"x\" | \"twitter\"",
+          "required": false,
+          "description": "The logo shown in the top right corner.",
+          "default": "\"twitter\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + react-tweet 实现「动态卡片 (客户端)（ClientTweetCard）」组件：纯客户端渲染版本的动态卡片组件，支持骨架屏与错误处理。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `onError?: ((error: any) => any)`\n- `fallback?: ReactNode`（默认 `<TweetSkeleton />`）\n- `components?: TwitterComponents`\n- `fetchOptions?: RequestInit`\n- `id?: string`\n- `apiUrl?: string`\n- `className?: string` — 自定义容器类名\n- `logo?: \"x\" | \"twitter\"`（默认 `\"twitter\"`）\n\n### 交付要求\n输出完整可直接运行的 `client-tweet-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + react-tweet 实现「动态卡片 (客户端)（ClientTweetCard）」：纯客户端渲染版本的动态卡片组件，支持骨架屏与错误处理。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Client Tweet Card\" (ClientTweetCard) component in React + TypeScript + Tailwind CSS + react-tweet: A tweet card with author info.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `onError?: ((error: any) => any)` — Called if the tweet cannot be loaded.\n- `fallback?: ReactNode` (default: `<TweetSkeleton />`) — Content to show while the tweet loads.\n- `components?: TwitterComponents` — Custom components for rendering the tweet.\n- `fetchOptions?: RequestInit` — Request options for loading the tweet.\n- `id?: string` — Tweet ID. Provide this or `apiUrl`.\n- `apiUrl?: string` — Endpoint to fetch the tweet. Required when `id` is omitted.\n- `className?: string` — Additional CSS classes for the container.\n- `logo?: \"x\" | \"twitter\"` (default: `\"twitter\"`) — The logo shown in the top right corner.\n\n### Delivery\nProvide complete drop-in `client-tweet-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "progressive-blur",
+  "files": [
+    {
+      "path": "components/chilun/progressive-blur.tsx",
+      "filename": "progressive-blur.tsx",
+      "content": "\"use client\"\n\nimport React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface ProgressiveBlurProps {\n  /** Additional classes to apply to the blur container. */\n  className?: string\n  /** Height of the blur effect container. */\n  height?: string\n  /** Position of the blur effect. */\n  position?: \"top\" | \"bottom\" | \"both\"\n  /** Array of blur values (in px) for progressive effect. */\n  blurLevels?: number[]\n  /** Optional content to render within the blur container. */\n  children?: React.ReactNode\n}\n\nexport function ProgressiveBlur({\n  className,\n  height = \"30%\",\n  position = \"bottom\",\n  blurLevels = [0.5, 1, 2, 4, 8, 16, 32, 64],\n}: ProgressiveBlurProps) {\n  // Create array with length equal to blurLevels.length - 2 (for before/after pseudo elements)\n  const divElements = Array(blurLevels.length - 2).fill(null)\n\n  return (\n    <div\n      className={cn(\n        \"gradient-blur pointer-events-none absolute inset-x-0 z-10\",\n        className,\n        position === \"top\"\n          ? \"top-0\"\n          : position === \"bottom\"\n            ? \"bottom-0\"\n            : \"inset-y-0\"\n      )}\n      style={{\n        height: position === \"both\" ? \"100%\" : height,\n      }}\n    >\n      {/* First blur layer (pseudo element) */}\n      <div\n        className=\"absolute inset-0\"\n        style={{\n          zIndex: 1,\n          backdropFilter: `blur(${blurLevels[0]}px)`,\n          WebkitBackdropFilter: `blur(${blurLevels[0]}px)`,\n          maskImage:\n            position === \"bottom\"\n              ? `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12.5%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 37.5%)`\n              : position === \"top\"\n                ? `linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12.5%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 37.5%)`\n                : `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`,\n          WebkitMaskImage:\n            position === \"bottom\"\n              ? `linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12.5%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 37.5%)`\n              : position === \"top\"\n                ? `linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 12.5%, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 37.5%)`\n                : `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`,\n        }}\n      />\n\n      {/* Middle blur layers */}\n      {divElements.map((_, index) => {\n        const blurIndex = index + 1\n        const startPercent = blurIndex * 12.5\n        const midPercent = (blurIndex + 1) * 12.5\n        const endPercent = (blurIndex + 2) * 12.5\n\n        const maskGradient =\n          position === \"bottom\"\n            ? `linear-gradient(to bottom, rgba(0,0,0,0) ${startPercent}%, rgba(0,0,0,1) ${midPercent}%, rgba(0,0,0,1) ${endPercent}%, rgba(0,0,0,0) ${endPercent + 12.5}%)`\n            : position === \"top\"\n              ? `linear-gradient(to top, rgba(0,0,0,0) ${startPercent}%, rgba(0,0,0,1) ${midPercent}%, rgba(0,0,0,1) ${endPercent}%, rgba(0,0,0,0) ${endPercent + 12.5}%)`\n              : `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`\n\n        return (\n          <div\n            key={`blur-${index}`}\n            className=\"absolute inset-0\"\n            style={{\n              zIndex: index + 2,\n              backdropFilter: `blur(${blurLevels[blurIndex]}px)`,\n              WebkitBackdropFilter: `blur(${blurLevels[blurIndex]}px)`,\n              maskImage: maskGradient,\n              WebkitMaskImage: maskGradient,\n            }}\n          />\n        )\n      })}\n\n      {/* Last blur layer (pseudo element) */}\n      <div\n        className=\"absolute inset-0\"\n        style={{\n          zIndex: blurLevels.length,\n          backdropFilter: `blur(${blurLevels[blurLevels.length - 1]}px)`,\n          WebkitBackdropFilter: `blur(${blurLevels[blurLevels.length - 1]}px)`,\n          maskImage:\n            position === \"bottom\"\n              ? `linear-gradient(to bottom, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)`\n              : position === \"top\"\n                ? `linear-gradient(to top, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)`\n                : `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`,\n          WebkitMaskImage:\n            position === \"bottom\"\n              ? `linear-gradient(to bottom, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)`\n              : position === \"top\"\n                ? `linear-gradient(to top, rgba(0,0,0,0) 87.5%, rgba(0,0,0,1) 100%)`\n                : `linear-gradient(rgba(0,0,0,0) 0%, rgba(0,0,0,1) 5%, rgba(0,0,0,1) 95%, rgba(0,0,0,0) 100%)`,\n        }}\n      />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "progressive-blur-demo": {
+      "path": "examples/progressive-blur-demo.tsx",
+      "filename": "progressive-blur-demo.tsx",
+      "content": "\"use client\"\n\nimport { ScrollArea } from \"@/components/ui/scroll-area\"\nimport { ProgressiveBlur } from \"@/components/chilun/progressive-blur\"\n\nexport default function ProgressiveBlurDemo() {\n  return (\n    <div className=\"relative w-full rounded-xl border\">\n      <ScrollArea className=\"relative h-[400px] overflow-hidden\">\n        <div className=\"flex flex-col gap-2 p-4\">\n          {Array.from({ length: 20 }).map((_, index) => (\n            <div\n              key={index}\n              className=\"bg-card flex h-20 w-full items-center justify-center rounded-xl border\"\n            >\n              {index}\n            </div>\n          ))}\n        </div>\n        <ProgressiveBlur position=\"bottom\" height=\"40%\" />\n      </ScrollArea>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "ProgressiveBlur",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional classes to apply to the blur container."
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "description": "Height of the blur effect container.",
+          "default": "\"30%\""
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"top\" | \"both\"",
+          "required": false,
+          "description": "Position of the blur effect.",
+          "default": "\"bottom\""
+        },
+        {
+          "name": "blurLevels",
+          "type": "number[]",
+          "required": false,
+          "description": "Array of blur values (in px) for progressive effect.",
+          "default": "[0.5, 1, 2, 4, 8, 16, 32, 64]"
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Optional content to render within the blur container."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「渐进式边缘模糊（ProgressiveBlur）」组件：为可滚动容器边缘添加多层渐进高斯模糊遮罩，提示更多内容。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `height?: string`（默认 `\"30%\"`） — 高度\n- `position?: \"bottom\" | \"top\" | \"both\"`（默认 `\"bottom\"`）\n- `blurLevels?: number[]`（默认 `[0.5, 1, 2, 4, 8, 16, 32, 64]`）\n- `children?: React.ReactNode` — 内部渲染内容\n\n### 交付要求\n输出完整可直接运行的 `progressive-blur.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「渐进式边缘模糊（ProgressiveBlur）」：为可滚动容器边缘添加多层渐进高斯模糊遮罩，提示更多内容。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Progressive Blur\" (ProgressiveBlur) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing progressive blur effect for scrollable content.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string` — Additional classes to apply to the blur container.\n- `height?: string` (default: `\"30%\"`) — Height of the blur effect container.\n- `position?: \"bottom\" | \"top\" | \"both\"` (default: `\"bottom\"`) — Position of the blur effect.\n- `blurLevels?: number[]` (default: `[0.5, 1, 2, 4, 8, 16, 32, 64]`) — Array of blur values (in px) for progressive effect.\n- `children?: React.ReactNode` — Optional content to render within the blur container.\n\n### Delivery\nProvide complete drop-in `progressive-blur.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

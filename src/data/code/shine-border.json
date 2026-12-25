@@ -1,0 +1,68 @@
+{
+  "name": "shine-border",
+  "files": [
+    {
+      "path": "components/chilun/shine-border.tsx",
+      "filename": "shine-border.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface ShineBorderProps extends React.HTMLAttributes<HTMLDivElement> {\n  /**\n   * Width of the border in pixels\n   * @default 1\n   */\n  borderWidth?: number\n  /**\n   * Duration of the animation in seconds\n   * @default 14\n   */\n  duration?: number\n  /**\n   * Color of the border, can be a single color or an array of colors\n   * @default \"#000000\"\n   */\n  shineColor?: string | string[]\n}\n\n/**\n * Shine Border\n *\n * An animated background border effect component with configurable properties.\n */\nexport function ShineBorder({\n  borderWidth = 1,\n  duration = 14,\n  shineColor = \"#000000\",\n  className,\n  style,\n  ...props\n}: ShineBorderProps) {\n  return (\n    <div\n      style={\n        {\n          \"--border-width\": `${borderWidth}px`,\n          \"--duration\": `${duration}s`,\n          backgroundImage: `radial-gradient(transparent,transparent, ${\n            Array.isArray(shineColor) ? shineColor.join(\",\") : shineColor\n          },transparent,transparent)`,\n          backgroundSize: \"300% 300%\",\n          mask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,\n          WebkitMask: `linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)`,\n          WebkitMaskComposite: \"xor\",\n          maskComposite: \"exclude\",\n          padding: \"var(--border-width)\",\n          ...style,\n        } as React.CSSProperties\n      }\n      className={cn(\n        \"motion-safe:animate-shine pointer-events-none absolute inset-0 size-full rounded-[inherit] will-change-[background-position]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "shine-border-demo": {
+      "path": "examples/shine-border-demo.tsx",
+      "filename": "shine-border-demo.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { ShineBorder } from \"@/components/chilun/shine-border\"\n\nexport default function ShineBorderDemo() {\n  return (\n    <Card className=\"relative w-full max-w-[350px] overflow-hidden\">\n      <ShineBorder shineColor={[\"#A07CFE\", \"#FE8FB5\", \"#FFBE7B\"]} />\n      <CardHeader>\n        <CardTitle>Login</CardTitle>\n        <CardDescription>\n          Enter your credentials to access your account\n        </CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form>\n          <div className=\"grid gap-4\">\n            <div className=\"grid gap-2\">\n              <Label htmlFor=\"email\">Email</Label>\n              <Input id=\"email\" type=\"email\" placeholder=\"name@example.com\" />\n            </div>\n            <div className=\"grid gap-2\">\n              <Label htmlFor=\"password\">Password</Label>\n              <Input id=\"password\" type=\"password\" />\n            </div>\n          </div>\n        </form>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">Sign In</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    },
+    "shine-border-demo-2": {
+      "path": "examples/shine-border-demo-2.tsx",
+      "filename": "shine-border-demo-2.tsx",
+      "content": "\"use client\"\n\nimport { useTheme } from \"next-themes\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { ShineBorder } from \"@/components/chilun/shine-border\"\n\nexport default function ShineBorderDemo2() {\n  const theme = useTheme()\n  return (\n    <Card className=\"relative overflow-hidden\">\n      <ShineBorder shineColor={theme.theme === \"dark\" ? \"white\" : \"black\"} />\n      <CardHeader>\n        <CardTitle>Login</CardTitle>\n        <CardDescription>\n          Enter your credentials to access your account\n        </CardDescription>\n      </CardHeader>\n      <CardContent>\n        <form>\n          <div className=\"grid gap-4\">\n            <div className=\"grid gap-2\">\n              <Label htmlFor=\"email\">Email</Label>\n              <Input id=\"email\" type=\"email\" placeholder=\"name@example.com\" />\n            </div>\n            <div className=\"grid gap-2\">\n              <Label htmlFor=\"password\">Password</Label>\n              <Input id=\"password\" type=\"password\" />\n            </div>\n          </div>\n        </form>\n      </CardContent>\n      <CardFooter>\n        <Button className=\"w-full\">Sign In</Button>\n      </CardFooter>\n    </Card>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-shine: shine var(--duration) infinite linear;\n}\n\n@keyframes shine {\n  0% {\n    background-position: 0% 0%;\n  }\n  50% {\n    background-position: 100% 100%;\n  }\n  to {\n    background-position: 0% 0%;\n  }\n}",
+  "props": [
+    {
+      "exportName": "ShineBorder",
+      "props": [
+        {
+          "name": "borderWidth",
+          "type": "number",
+          "required": false,
+          "description": "Width of the border in pixels",
+          "default": "1"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of the animation in seconds",
+          "default": "14"
+        },
+        {
+          "name": "shineColor",
+          "type": "string | string[]",
+          "required": false,
+          "description": "Color of the border, can be a single color or an array of colors",
+          "default": "\"#000000\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「扫光边框特效（ShineBorder）」组件：用径向渐变驱动的平滑环绕发光边框动画。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `borderWidth?: number`（默认 `1`） — 边框宽度\n- `duration?: number`（默认 `14`） — 动画周期时长\n- `shineColor?: string | string[]`（默认 `\"#000000\"`）\n- `className?: string` — 自定义容器类名\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-shine: shine var(--duration) infinite linear;\n}\n\n@keyframes shine {\n  0% {\n    background-position: 0% 0%;\n  }\n  50% {\n    background-position: 100% 100%;\n  }\n  to {\n    background-position: 0% 0%;\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `shine-border.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「扫光边框特效（ShineBorder）」：用径向渐变驱动的平滑环绕发光边框动画。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Shine Border\" (ShineBorder) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An animated shining border effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `borderWidth?: number` (default: `1`) — Width of the border in pixels\n- `duration?: number` (default: `14`) — Duration of the animation in seconds\n- `shineColor?: string | string[]` (default: `\"#000000\"`) — Color of the border, can be a single color or an array of colors\n- `className?: string` — Additional CSS classes for the component.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-shine: shine var(--duration) infinite linear;\n}\n\n@keyframes shine {\n  0% {\n    background-position: 0% 0%;\n  }\n  50% {\n    background-position: 100% 100%;\n  }\n  to {\n    background-position: 0% 0%;\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `shine-border.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

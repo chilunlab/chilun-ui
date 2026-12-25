@@ -1,0 +1,93 @@
+{
+  "name": "grid-pattern",
+  "files": [
+    {
+      "path": "components/chilun/grid-pattern.tsx",
+      "filename": "grid-pattern.tsx",
+      "content": "import { useId } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface GridPatternProps extends React.SVGProps<SVGSVGElement> {\n  /** Width of the pattern. */\n  width?: number\n  /** Height of the pattern. */\n  height?: number\n  /** X offset of the pattern. */\n  x?: number\n  /** Y offset of the pattern. */\n  y?: number\n  /** X Y coordinates of filled squares as 2D array. */\n  squares?: Array<[x: number, y: number]>\n  /** Stroke dash array for the pattern. */\n  strokeDasharray?: string\n  /** Additional CSS classes for the container. */\n  className?: string\n  [key: string]: unknown\n}\n\nexport function GridPattern({\n  width = 40,\n  height = 40,\n  x = -1,\n  y = -1,\n  strokeDasharray = \"0\",\n  squares,\n  className,\n  ...props\n}: GridPatternProps) {\n  const id = useId()\n\n  return (\n    <svg\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30\",\n        className\n      )}\n      {...props}\n    >\n      <defs>\n        <pattern\n          id={id}\n          width={width}\n          height={height}\n          patternUnits=\"userSpaceOnUse\"\n          x={x}\n          y={y}\n        >\n          <path\n            d={`M.5 ${height}V.5H${width}`}\n            fill=\"none\"\n            strokeDasharray={strokeDasharray}\n          />\n        </pattern>\n      </defs>\n      <rect width=\"100%\" height=\"100%\" strokeWidth={0} fill={`url(#${id})`} />\n      {squares && (\n        <svg x={x} y={y} className=\"overflow-visible\">\n          {squares.map(([x, y], index) => (\n            <rect\n              strokeWidth=\"0\"\n              key={`${x}-${y}-${index}`}\n              width={width - 1}\n              height={height - 1}\n              x={x * width + 1}\n              y={y * height + 1}\n            />\n          ))}\n        </svg>\n      )}\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "grid-pattern-demo": {
+      "path": "examples/grid-pattern-demo.tsx",
+      "filename": "grid-pattern-demo.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { GridPattern } from \"@/components/chilun/grid-pattern\"\n\nexport default function GridPatternDemo() {\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <GridPattern\n        squares={[\n          [4, 4],\n          [5, 1],\n          [8, 2],\n          [5, 3],\n          [5, 5],\n          [10, 10],\n          [12, 15],\n          [15, 10],\n          [10, 15],\n          [15, 10],\n          [10, 15],\n          [15, 10],\n        ]}\n        className={cn(\n          \"[mask-image:radial-gradient(400px_circle_at_center,white,transparent)]\",\n          \"inset-x-0 inset-y-[-30%] h-[200%] skew-y-12\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    },
+    "grid-pattern-linear-gradient": {
+      "path": "examples/grid-pattern-linear-gradient.tsx",
+      "filename": "grid-pattern-linear-gradient.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { GridPattern } from \"@/components/chilun/grid-pattern\"\n\nexport default function GridPatternLinearGradient() {\n  return (\n    <div className=\"bg-background relative flex size-full items-center justify-center overflow-hidden rounded-lg border p-20\">\n      <GridPattern\n        width={20}\n        height={20}\n        x={-1}\n        y={-1}\n        className={cn(\n          \"[mask-image:linear-gradient(to_bottom_right,white,transparent,transparent)]\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    },
+    "grid-pattern-dashed": {
+      "path": "examples/grid-pattern-dashed.tsx",
+      "filename": "grid-pattern-dashed.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { GridPattern } from \"@/components/chilun/grid-pattern\"\n\nexport default function GridPatternDashed() {\n  return (\n    <div className=\"bg-background relative flex size-full items-center justify-center overflow-hidden rounded-lg border p-20\">\n      <GridPattern\n        width={30}\n        height={30}\n        x={-1}\n        y={-1}\n        strokeDasharray={\"4 2\"}\n        className={cn(\n          \"[mask-image:radial-gradient(300px_circle_at_center,white,transparent)]\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "GridPattern",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "description": "Width of the pattern.",
+          "default": "40"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "description": "Height of the pattern.",
+          "default": "40"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "description": "X offset of the pattern.",
+          "default": "-1"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "description": "Y offset of the pattern.",
+          "default": "-1"
+        },
+        {
+          "name": "squares",
+          "type": "[x: number, y: number][]",
+          "required": false,
+          "description": "X Y coordinates of filled squares as 2D array."
+        },
+        {
+          "name": "strokeDasharray",
+          "type": "string",
+          "required": false,
+          "description": "Stroke dash array for the pattern.",
+          "default": "\"0\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the container."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<SVGSVGElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「网格矢量背景（GridPattern）」组件：轻量级可高亮特定单元格或虚线样式的 SVG 网格背景。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `width?: number`（默认 `40`） — 宽度\n- `height?: number`（默认 `40`） — 高度\n- `x?: number`（默认 `-1`）\n- `y?: number`（默认 `-1`）\n- `squares?: [x: number, y: number][]`\n- `strokeDasharray?: string`（默认 `\"0\"`）\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `grid-pattern.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「网格矢量背景（GridPattern）」：轻量级可高亮特定单元格或虚线样式的 SVG 网格背景。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Grid Pattern\" (GridPattern) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A background grid pattern made with SVGs.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `width?: number` (default: `40`) — Width of the pattern.\n- `height?: number` (default: `40`) — Height of the pattern.\n- `x?: number` (default: `-1`) — X offset of the pattern.\n- `y?: number` (default: `-1`) — Y offset of the pattern.\n- `squares?: [x: number, y: number][]` — X Y coordinates of filled squares as 2D array.\n- `strokeDasharray?: string` (default: `\"0\"`) — Stroke dash array for the pattern.\n- `className?: string` — Additional CSS classes for the container.\n\n### Delivery\nProvide complete drop-in `grid-pattern.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

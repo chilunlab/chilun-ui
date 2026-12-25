@@ -1,0 +1,57 @@
+{
+  "name": "aurora-text",
+  "files": [
+    {
+      "path": "components/chilun/aurora-text.tsx",
+      "filename": "aurora-text.tsx",
+      "content": "\"use client\"\n\nimport React, { memo } from \"react\"\n\ninterface AuroraTextProps {\n  /** Children elements. */\n  children: React.ReactNode\n  /** The class name to be applied to the component. */\n  className?: string\n  /** Array of colors used for the aurora effect. */\n  colors?: string[]\n  /** Animation speed multiplier (1 is default, 2 is twice as fast). */\n  speed?: number\n}\n\nexport const AuroraText = memo(\n  ({\n    children,\n    className = \"\",\n    colors = [\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"],\n    speed = 1,\n  }: AuroraTextProps) => {\n    const gradientStyle = {\n      backgroundImage: `linear-gradient(135deg, ${colors.join(\", \")}, ${\n        colors[0]\n      })`,\n      WebkitBackgroundClip: \"text\",\n      WebkitTextFillColor: \"transparent\",\n      animationDuration: `${10 / speed}s`,\n    }\n\n    return (\n      <span className={`relative inline-block ${className}`}>\n        <span className=\"sr-only\">{children}</span>\n        <span\n          className=\"animate-aurora relative bg-size-[200%_auto] bg-clip-text text-transparent motion-reduce:animate-none\"\n          style={gradientStyle}\n          aria-hidden=\"true\"\n        >\n          {children}\n        </span>\n      </span>\n    )\n  }\n)\n\nAuroraText.displayName = \"AuroraText\"\n"
+    }
+  ],
+  "demos": {
+    "aurora-text-demo": {
+      "path": "examples/aurora-text-demo.tsx",
+      "filename": "aurora-text-demo.tsx",
+      "content": "import { AuroraText } from \"@/components/chilun/aurora-text\"\n\nexport default function AuroraTextDemo() {\n  return (\n    <h1 className=\"text-4xl font-bold tracking-tighter md:text-5xl lg:text-7xl\">\n      Ship <AuroraText>beautiful</AuroraText>\n    </h1>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-aurora: aurora 8s ease-in-out infinite alternate;\n}\n\n@keyframes aurora {\n  0% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n  25% {\n    background-position: 50% 100%;\n    transform: rotate(5deg) scale(1.1);\n  }\n  50% {\n    background-position: 100% 50%;\n    transform: rotate(-3deg) scale(0.95);\n  }\n  75% {\n    background-position: 50% 0%;\n    transform: rotate(3deg) scale(1.05);\n  }\n  100% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n}",
+  "props": [
+    {
+      "exportName": "AuroraText",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "Children elements."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name to be applied to the component.",
+          "default": "\"\""
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "Array of colors used for the aurora effect.",
+          "default": "[\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"]"
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "description": "Animation speed multiplier (1 is default, 2 is twice as fast).",
+          "default": "1"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「极光渐变文字（AuroraText）」组件：呈现柔和流动极光色彩的多层渐变文字特效。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `children: React.ReactNode` — 内部渲染内容\n- `className?: string`（默认 `\"\"`） — 自定义容器类名\n- `colors?: string[]`（默认 `[\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"]`） — 多色渐变色板\n- `speed?: number`（默认 `1`） — 动画速度倍率\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-aurora: aurora 8s ease-in-out infinite alternate;\n}\n\n@keyframes aurora {\n  0% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n  25% {\n    background-position: 50% 100%;\n    transform: rotate(5deg) scale(1.1);\n  }\n  50% {\n    background-position: 100% 50%;\n    transform: rotate(-3deg) scale(0.95);\n  }\n  75% {\n    background-position: 50% 0%;\n    transform: rotate(3deg) scale(1.05);\n  }\n  100% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `aurora-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「极光渐变文字（AuroraText）」：呈现柔和流动极光色彩的多层渐变文字特效。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Aurora Text\" (AuroraText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A beautiful aurora text effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `children: React.ReactNode` — Children elements.\n- `className?: string` (default: `\"\"`) — The class name to be applied to the component.\n- `colors?: string[]` (default: `[\"#FF0080\", \"#7928CA\", \"#0070F3\", \"#38bdf8\"]`) — Array of colors used for the aurora effect.\n- `speed?: number` (default: `1`) — Animation speed multiplier (1 is default, 2 is twice as fast).\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-aurora: aurora 8s ease-in-out infinite alternate;\n}\n\n@keyframes aurora {\n  0% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n  25% {\n    background-position: 50% 100%;\n    transform: rotate(5deg) scale(1.1);\n  }\n  50% {\n    background-position: 100% 50%;\n    transform: rotate(-3deg) scale(0.95);\n  }\n  75% {\n    background-position: 50% 0%;\n    transform: rotate(3deg) scale(1.05);\n  }\n  100% {\n    background-position: 0% 50%;\n    transform: rotate(-5deg) scale(0.9);\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `aurora-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

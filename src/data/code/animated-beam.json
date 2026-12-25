@@ -1,0 +1,224 @@
+{
+  "name": "animated-beam",
+  "files": [
+    {
+      "path": "components/chilun/animated-beam.tsx",
+      "filename": "animated-beam.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useId, useState, type RefObject } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedBeamProps {\n  /** The class name for the component. */\n  className?: string\n  /** The container ref. */\n  containerRef: RefObject<HTMLElement | null>\n  /** The ref of the element from which the beam should start. */\n  fromRef: RefObject<HTMLElement | null>\n  /** The ref of the element to which the beam should end. */\n  toRef: RefObject<HTMLElement | null>\n  /** The curvature of the beam. */\n  curvature?: number\n  /** Whether the beam should be reversed. */\n  reverse?: boolean\n  /** The color of the beam. */\n  pathColor?: string\n  /** The width of the beam. */\n  pathWidth?: number\n  /** The opacity of the beam. */\n  pathOpacity?: number\n  /** The start color of the gradient. */\n  gradientStartColor?: string\n  /** The stop color of the gradient. */\n  gradientStopColor?: string\n  /** The delay of the beam. */\n  delay?: number\n  /** The duration of the beam. */\n  duration?: number\n  /** The number of times the beam animation should repeat. */\n  repeat?: number\n  /** The delay between repeated beam animation cycles. */\n  repeatDelay?: number\n  /** The start x offset of the beam. */\n  startXOffset?: number\n  /** The start y offset of the beam. */\n  startYOffset?: number\n  /** The end x offset of the beam. */\n  endXOffset?: number\n  /** The end y offset of the beam. */\n  endYOffset?: number\n}\n\nexport const AnimatedBeam: React.FC<AnimatedBeamProps> = ({\n  className,\n  containerRef,\n  fromRef,\n  toRef,\n  curvature = 0,\n  reverse = false, // Include the reverse prop\n  duration = 5,\n  delay = 0,\n  pathColor = \"gray\",\n  pathWidth = 2,\n  pathOpacity = 0.2,\n  gradientStartColor = \"#ffaa40\",\n  gradientStopColor = \"#9c40ff\",\n  repeat = Infinity,\n  repeatDelay = 0,\n  startXOffset = 0,\n  startYOffset = 0,\n  endXOffset = 0,\n  endYOffset = 0,\n}) => {\n  const id = useId()\n  const prefersReducedMotion = useReducedMotion()\n  const [pathD, setPathD] = useState(\"\")\n  const [svgDimensions, setSvgDimensions] = useState({ width: 0, height: 0 })\n\n  // Calculate the gradient coordinates based on the reverse prop\n  const gradientCoordinates = reverse\n    ? {\n        x1: [\"90%\", \"-10%\"],\n        x2: [\"100%\", \"0%\"],\n        y1: [\"0%\", \"0%\"],\n        y2: [\"0%\", \"0%\"],\n      }\n    : {\n        x1: [\"10%\", \"110%\"],\n        x2: [\"0%\", \"100%\"],\n        y1: [\"0%\", \"0%\"],\n        y2: [\"0%\", \"0%\"],\n      }\n\n  const staticGradientCoordinates = reverse\n    ? {\n        x1: \"100%\",\n        x2: \"0%\",\n        y1: \"0%\",\n        y2: \"0%\",\n      }\n    : {\n        x1: \"0%\",\n        x2: \"100%\",\n        y1: \"0%\",\n        y2: \"0%\",\n      }\n\n  useEffect(() => {\n    const updatePath = () => {\n      if (containerRef.current && fromRef.current && toRef.current) {\n        const containerRect = containerRef.current.getBoundingClientRect()\n        const rectA = fromRef.current.getBoundingClientRect()\n        const rectB = toRef.current.getBoundingClientRect()\n\n        const svgWidth = containerRect.width\n        const svgHeight = containerRect.height\n        setSvgDimensions({ width: svgWidth, height: svgHeight })\n\n        const startX =\n          rectA.left - containerRect.left + rectA.width / 2 + startXOffset\n        const startY =\n          rectA.top - containerRect.top + rectA.height / 2 + startYOffset\n        const endX =\n          rectB.left - containerRect.left + rectB.width / 2 + endXOffset\n        const endY =\n          rectB.top - containerRect.top + rectB.height / 2 + endYOffset\n\n        const controlY = startY - curvature\n        const d = `M ${startX},${startY} Q ${\n          (startX + endX) / 2\n        },${controlY} ${endX},${endY}`\n        setPathD(d)\n      }\n    }\n\n    // Initialize ResizeObserver\n    const resizeObserver = new ResizeObserver(() => {\n      updatePath()\n    })\n\n    // Observe the container element\n    if (containerRef.current) {\n      resizeObserver.observe(containerRef.current)\n    }\n\n    // Call the updatePath initially to set the initial path\n    updatePath()\n\n    // Clean up the observer on component unmount\n    return () => {\n      resizeObserver.disconnect()\n    }\n  }, [\n    containerRef,\n    fromRef,\n    toRef,\n    curvature,\n    startXOffset,\n    startYOffset,\n    endXOffset,\n    endYOffset,\n  ])\n\n  return (\n    <svg\n      aria-hidden=\"true\"\n      fill=\"none\"\n      width={svgDimensions.width}\n      height={svgDimensions.height}\n      xmlns=\"http://www.w3.org/2000/svg\"\n      className={cn(\n        \"pointer-events-none absolute top-0 left-0 transform-gpu stroke-2\",\n        className\n      )}\n      viewBox={`0 0 ${svgDimensions.width} ${svgDimensions.height}`}\n    >\n      <path\n        d={pathD}\n        stroke={pathColor}\n        strokeWidth={pathWidth}\n        strokeOpacity={pathOpacity}\n        strokeLinecap=\"round\"\n      />\n      <path\n        d={pathD}\n        strokeWidth={pathWidth}\n        stroke={`url(#${id})`}\n        strokeOpacity=\"1\"\n        strokeLinecap=\"round\"\n      />\n      <defs>\n        <motion.linearGradient\n          className=\"transform-gpu\"\n          id={id}\n          gradientUnits={\"userSpaceOnUse\"}\n          initial={{\n            x1: \"0%\",\n            x2: \"0%\",\n            y1: \"0%\",\n            y2: \"0%\",\n          }}\n          animate={\n            prefersReducedMotion\n              ? staticGradientCoordinates\n              : {\n                  x1: gradientCoordinates.x1,\n                  x2: gradientCoordinates.x2,\n                  y1: gradientCoordinates.y1,\n                  y2: gradientCoordinates.y2,\n                }\n          }\n          transition={\n            prefersReducedMotion\n              ? { duration: 0 }\n              : {\n                  delay,\n                  duration,\n                  ease: [0.16, 1, 0.3, 1], // https://easings.net/#easeOutExpo\n                  repeat,\n                  repeatDelay,\n                }\n          }\n        >\n          <stop stopColor={gradientStartColor} stopOpacity=\"0\"></stop>\n          <stop stopColor={gradientStartColor}></stop>\n          <stop offset=\"32.5%\" stopColor={gradientStopColor}></stop>\n          <stop\n            offset=\"100%\"\n            stopColor={gradientStopColor}\n            stopOpacity=\"0\"\n          ></stop>\n        </motion.linearGradient>\n      </defs>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "animated-beam-demo": {
+      "path": "examples/animated-beam-demo.tsx",
+      "filename": "animated-beam-demo.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamDemo() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const topRef = useRef<HTMLDivElement>(null)\n  const middleRef = useRef<HTMLDivElement>(null)\n  const bottomRef = useRef<HTMLDivElement>(null)\n  const hubRef = useRef<HTMLDivElement>(null)\n  const outputRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-60 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className=\"flex flex-col gap-8\">\n        <div className={node} ref={topRef} />\n        <div className={node} ref={middleRef} />\n        <div className={node} ref={bottomRef} />\n      </div>\n      <div\n        ref={hubRef}\n        className=\"bg-foreground ring-foreground/10 after:bg-background absolute left-1/2 z-10 grid size-14 -translate-x-1/2 place-items-center rounded-full shadow-lg ring-4 after:size-4 after:rotate-45 after:rounded-xs\"\n      />\n      <div className={node} ref={outputRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={topRef}\n        toRef={hubRef}\n        duration={3}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={middleRef}\n        toRef={hubRef}\n        duration={3}\n        delay={0.18}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={bottomRef}\n        toRef={hubRef}\n        duration={3}\n        delay={0.36}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={hubRef}\n        toRef={outputRef}\n        duration={3}\n        delay={0.36}\n        pathWidth={3}\n        gradientStartColor=\"#38bdf8\"\n        gradientStopColor=\"#8b5cf6\"\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-unidirectional": {
+      "path": "examples/animated-beam-unidirectional.tsx",
+      "filename": "animated-beam-unidirectional.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamUnidirectional() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-24 w-full max-w-md items-center justify-between\"\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        duration={2}\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-bidirectional": {
+      "path": "examples/animated-beam-bidirectional.tsx",
+      "filename": "animated-beam-bidirectional.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamBidirectional() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-36 w-full max-w-md items-center justify-between\"\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        curvature={80}\n        duration={2.5}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        curvature={-80}\n        duration={2.5}\n        reverse\n        gradientStartColor=\"#38bdf8\"\n        gradientStopColor=\"#2563eb\"\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-multiple-inputs": {
+      "path": "examples/animated-beam-multiple-inputs.tsx",
+      "filename": "animated-beam-multiple-inputs.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamMultipleInputs({\n  className,\n}: {\n  className?: string\n}) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const hubRef = useRef<HTMLDivElement>(null)\n  const topRef = useRef<HTMLDivElement>(null)\n  const middleRef = useRef<HTMLDivElement>(null)\n  const bottomRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"relative flex h-60 w-full max-w-md items-center justify-between px-2\",\n        className\n      )}\n    >\n      <div className=\"flex flex-col gap-8\">\n        <div className={node} ref={topRef} />\n        <div className={node} ref={middleRef} />\n        <div className={node} ref={bottomRef} />\n      </div>\n      <div\n        className=\"bg-foreground ring-foreground/10 after:bg-background relative z-10 grid size-12 place-items-center rounded-full shadow-md ring-4 after:size-3 after:rounded-full\"\n        ref={hubRef}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={topRef}\n        toRef={hubRef}\n        duration={2.5}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={middleRef}\n        toRef={hubRef}\n        duration={2.5}\n        delay={0.25}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={bottomRef}\n        toRef={hubRef}\n        duration={2.5}\n        delay={0.5}\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-multiple-outputs": {
+      "path": "examples/animated-beam-multiple-outputs.tsx",
+      "filename": "animated-beam-multiple-outputs.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamMultipleOutputs({\n  className,\n}: {\n  className?: string\n}) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const hubRef = useRef<HTMLDivElement>(null)\n  const topRef = useRef<HTMLDivElement>(null)\n  const middleRef = useRef<HTMLDivElement>(null)\n  const bottomRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className={cn(\n        \"relative flex h-60 w-full max-w-md items-center justify-between px-2\",\n        className\n      )}\n    >\n      <div\n        className=\"bg-foreground ring-foreground/10 after:bg-background relative z-10 grid size-12 place-items-center rounded-full shadow-md ring-4 after:size-3 after:rounded-full\"\n        ref={hubRef}\n      />\n      <div className=\"flex flex-col gap-8\">\n        <div className={node} ref={topRef} />\n        <div className={node} ref={middleRef} />\n        <div className={node} ref={bottomRef} />\n      </div>\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={hubRef}\n        toRef={topRef}\n        duration={2.5}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={hubRef}\n        toRef={middleRef}\n        duration={2.5}\n      />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={hubRef}\n        toRef={bottomRef}\n        duration={2.5}\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-curvature": {
+      "path": "examples/animated-beam-curvature.tsx",
+      "filename": "animated-beam-curvature.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamCurvature() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-48 w-full max-w-md items-center justify-between\"\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      {[136, 0, -136].map((curvature) => (\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={curvature}\n          curvature={curvature}\n          duration={2.5}\n        />\n      ))}\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-speed": {
+      "path": "examples/animated-beam-speed.tsx",
+      "filename": "animated-beam-speed.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nfunction SpeedLane({ duration }: { duration: number }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-12 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        duration={duration}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamSpeed() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      <SpeedLane duration={1} />\n      <SpeedLane duration={2} />\n      <SpeedLane duration={4} />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-relay": {
+      "path": "examples/animated-beam-relay.tsx",
+      "filename": "animated-beam-relay.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nfunction Segment({ delay }: { delay: number }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-24 flex-1 items-center justify-between\"\n    >\n      <div\n        ref={fromRef}\n        className=\"bg-background after:bg-foreground z-10 -ml-4 grid size-8 place-items-center rounded-full border shadow-sm after:size-2 after:rounded-full\"\n      />\n      <div ref={toRef} className=\"absolute right-0 size-0\" />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        delay={delay}\n        duration={1.6}\n        repeatDelay={1.1}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamRelay() {\n  return (\n    <div className=\"flex w-full max-w-md items-center px-4\">\n      <Segment delay={0} />\n      <Segment delay={0.75} />\n      <Segment delay={1.5} />\n      <span className=\"bg-foreground ring-foreground/5 z-10 -mx-4 size-8 shrink-0 rounded-full border ring-4\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-pulse": {
+      "path": "examples/animated-beam-pulse.tsx",
+      "filename": "animated-beam-pulse.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamPulse() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-24 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      {[0, 0.55, 1.1].map((delay) => (\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={delay}\n          duration={1.5}\n          delay={delay}\n          repeatDelay={1.5}\n          pathOpacity={delay === 0 ? 0.2 : 0}\n        />\n      ))}\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-offsets": {
+      "path": "examples/animated-beam-offsets.tsx",
+      "filename": "animated-beam-offsets.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 h-24 w-10 rounded-full border bg-background shadow-sm flex flex-col items-center justify-around\"\n\nconst lanes = [\n  { offset: -32, color: \"#0284c7\" },\n  { offset: 0, color: \"#8b5cf6\" },\n  { offset: 32, color: \"#f97316\" },\n]\n\nexport default function AnimatedBeamOffsets() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-32 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef}>\n        {lanes.map(({ offset, color }) => (\n          <span\n            key={offset}\n            style={{ backgroundColor: color }}\n            className=\"size-2 rounded-full\"\n          />\n        ))}\n      </div>\n      <div className={node} ref={toRef}>\n        {lanes.toReversed().map(({ offset, color }) => (\n          <span\n            key={offset}\n            style={{ backgroundColor: color }}\n            className=\"size-2 rounded-full\"\n          />\n        ))}\n      </div>\n      {lanes.map(({ offset, color }) => (\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          key={offset}\n          startXOffset={20}\n          endXOffset={-20}\n          startYOffset={offset}\n          endYOffset={-offset}\n          gradientStartColor={color}\n          gradientStopColor={color}\n          duration={2.5}\n        />\n      ))}\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-glow": {
+      "path": "examples/animated-beam-glow.tsx",
+      "filename": "animated-beam-glow.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamGlow() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const beam = {\n    containerRef,\n    fromRef,\n    toRef,\n    curvature: 64,\n    duration: 2.8,\n    gradientStartColor: \"#22d3ee\",\n    gradientStopColor: \"#8b5cf6\",\n  }\n\n  return (\n    <div\n      className=\"relative flex h-36 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        {...beam}\n        className=\"blur-sm\"\n        pathWidth={10}\n        pathOpacity={0}\n      />\n      <AnimatedBeam\n        {...beam}\n        pathWidth={2}\n        pathColor=\"currentColor\"\n        pathOpacity={0.18}\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-gradient": {
+      "path": "examples/animated-beam-gradient.tsx",
+      "filename": "animated-beam-gradient.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nfunction GradientLane({ start, stop }: { start: string; stop: string }) {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n\n  return (\n    <div\n      className=\"relative flex h-12 w-full max-w-md items-center justify-between\"\n      ref={containerRef}\n    >\n      <div className={node} ref={fromRef} />\n      <div className={node} ref={toRef} />\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        duration={2.5}\n        gradientStartColor={start}\n        gradientStopColor={stop}\n      />\n    </div>\n  )\n}\n\nexport default function AnimatedBeamGradient() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-5\">\n      <GradientLane start=\"#22d3ee\" stop=\"#2563eb\" />\n      <GradientLane start=\"#a78bfa\" stop=\"#db2777\" />\n      <GradientLane start=\"#fbbf24\" stop=\"#ea580c\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-routing": {
+      "path": "examples/animated-beam-routing.tsx",
+      "filename": "animated-beam-routing.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState } from \"react\"\nimport { useInView, useReducedMotion } from \"motion/react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground data-[active=true]:bg-foreground data-[active=true]:after:bg-background\"\n\nconst destinations = [\"top\", \"middle\", \"bottom\"]\n\nexport default function AnimatedBeamRouting() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const [target, setTarget] = useState(0)\n  const inView = useInView(containerRef)\n  const reducedMotion = useReducedMotion()\n  const active = destinations.at(target)\n\n  useEffect(() => {\n    if (!inView || reducedMotion) return\n\n    const timer = window.setInterval(() => {\n      setTarget((current) => (current + 1) % destinations.length)\n    }, 1800)\n    return () => window.clearInterval(timer)\n  }, [inView, reducedMotion])\n\n  return (\n    <div\n      ref={containerRef}\n      className=\"relative flex h-56 w-full max-w-md items-center justify-between\"\n    >\n      <div className={node} ref={fromRef} />\n      <div className=\"flex flex-col gap-8\">\n        {destinations.map((name) => (\n          <div\n            key={name}\n            ref={active === name ? toRef : null}\n            data-active={active === name}\n            className={node}\n          />\n        ))}\n      </div>\n      <AnimatedBeam\n        containerRef={containerRef}\n        fromRef={fromRef}\n        toRef={toRef}\n        key={inView ? target : \"idle\"}\n        duration={1.8}\n        repeat={0}\n      />\n    </div>\n  )\n}\n"
+    },
+    "animated-beam-responsive": {
+      "path": "examples/animated-beam-responsive.tsx",
+      "filename": "animated-beam-responsive.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\n\nimport { AnimatedBeam } from \"@/components/chilun/animated-beam\"\n\nconst node =\n  \"relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5 after:size-2.5 after:rounded-full after:bg-foreground\"\n\nexport default function AnimatedBeamResponsive() {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const fromRef = useRef<HTMLDivElement>(null)\n  const toRef = useRef<HTMLDivElement>(null)\n  const reducedMotion = useReducedMotion()\n\n  return (\n    <div className=\"flex w-full max-w-md justify-center\">\n      <motion.div\n        ref={containerRef}\n        className=\"relative flex h-40 items-center justify-between rounded-xl border border-dashed px-3\"\n        initial={false}\n        style={{ width: \"100%\" }}\n        whileInView={\n          reducedMotion\n            ? undefined\n            : {\n                width: \"60%\",\n                transition: {\n                  duration: 1.6,\n                  repeat: Infinity,\n                  repeatType: \"reverse\",\n                  repeatDelay: 1.2,\n                  ease: \"easeInOut\",\n                },\n              }\n        }\n      >\n        <div className={node} ref={fromRef} />\n        <div className={node} ref={toRef} />\n        <AnimatedBeam\n          containerRef={containerRef}\n          fromRef={fromRef}\n          toRef={toRef}\n          curvature={84}\n          duration={2.5}\n        />\n      </motion.div>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "AnimatedBeam",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name for the component."
+        },
+        {
+          "name": "containerRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": true,
+          "description": "The container ref."
+        },
+        {
+          "name": "fromRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": true,
+          "description": "The ref of the element from which the beam should start."
+        },
+        {
+          "name": "toRef",
+          "type": "RefObject<HTMLElement | null>",
+          "required": true,
+          "description": "The ref of the element to which the beam should end."
+        },
+        {
+          "name": "curvature",
+          "type": "number",
+          "required": false,
+          "description": "The curvature of the beam.",
+          "default": "0"
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the beam should be reversed.",
+          "default": "false"
+        },
+        {
+          "name": "pathColor",
+          "type": "string",
+          "required": false,
+          "description": "The color of the beam.",
+          "default": "\"gray\""
+        },
+        {
+          "name": "pathWidth",
+          "type": "number",
+          "required": false,
+          "description": "The width of the beam.",
+          "default": "2"
+        },
+        {
+          "name": "pathOpacity",
+          "type": "number",
+          "required": false,
+          "description": "The opacity of the beam.",
+          "default": "0.2"
+        },
+        {
+          "name": "gradientStartColor",
+          "type": "string",
+          "required": false,
+          "description": "The start color of the gradient.",
+          "default": "\"#ffaa40\""
+        },
+        {
+          "name": "gradientStopColor",
+          "type": "string",
+          "required": false,
+          "description": "The stop color of the gradient.",
+          "default": "\"#9c40ff\""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "description": "The delay of the beam.",
+          "default": "0"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "The duration of the beam.",
+          "default": "5"
+        },
+        {
+          "name": "repeat",
+          "type": "number",
+          "required": false,
+          "description": "The number of times the beam animation should repeat.",
+          "default": "Infinity"
+        },
+        {
+          "name": "repeatDelay",
+          "type": "number",
+          "required": false,
+          "description": "The delay between repeated beam animation cycles.",
+          "default": "0"
+        },
+        {
+          "name": "startXOffset",
+          "type": "number",
+          "required": false,
+          "description": "The start x offset of the beam.",
+          "default": "0"
+        },
+        {
+          "name": "startYOffset",
+          "type": "number",
+          "required": false,
+          "description": "The start y offset of the beam.",
+          "default": "0"
+        },
+        {
+          "name": "endXOffset",
+          "type": "number",
+          "required": false,
+          "description": "The end x offset of the beam.",
+          "default": "0"
+        },
+        {
+          "name": "endYOffset",
+          "type": "number",
+          "required": false,
+          "description": "The end y offset of the beam.",
+          "default": "0"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「路径光束连线（AnimatedBeam）」组件：在节点间沿贝塞尔曲线流动的彩色光束，常用于集成架构图。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n3. 借助 `ResizeObserver` / `IntersectionObserver` 自适应容器尺寸或在进入视口时按需触发动效。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `containerRef: RefObject<HTMLElement | null>`\n- `fromRef: RefObject<HTMLElement | null>`\n- `toRef: RefObject<HTMLElement | null>`\n- `curvature?: number`（默认 `0`）\n- `reverse?: boolean`（默认 `false`） — 是否反向播放\n- `pathColor?: string`（默认 `\"gray\"`）\n- `pathWidth?: number`（默认 `2`）\n\n### 交付要求\n输出完整可直接运行的 `animated-beam.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「路径光束连线（AnimatedBeam）」：在节点间沿贝塞尔曲线流动的彩色光束，常用于集成架构图。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Animated Beam\" (AnimatedBeam) component in React + TypeScript + Tailwind CSS + motion/react: Combine three inputs and one output at a shared node.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n3. Uses `ResizeObserver` / `IntersectionObserver` to measure container bounds or trigger entrance animations only when visible in viewport.\n\n### Key Props\n- `className?: string` — The class name for the component.\n- `containerRef: RefObject<HTMLElement | null>` — The container ref.\n- `fromRef: RefObject<HTMLElement | null>` — The ref of the element from which the beam should start.\n- `toRef: RefObject<HTMLElement | null>` — The ref of the element to which the beam should end.\n- `curvature?: number` (default: `0`) — The curvature of the beam.\n- `reverse?: boolean` (default: `false`) — Whether the beam should be reversed.\n- `pathColor?: string` (default: `\"gray\"`) — The color of the beam.\n- `pathWidth?: number` (default: `2`) — The width of the beam.\n\n### Delivery\nProvide complete drop-in `animated-beam.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

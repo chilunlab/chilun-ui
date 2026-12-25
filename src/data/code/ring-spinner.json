@@ -1,0 +1,24 @@
+{
+  "name": "ring-spinner",
+  "files": [
+    {
+      "path": "components/chilun/ring-spinner.tsx",
+      "filename": "ring-spinner.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\ninterface SpinnerProps {\r\n  className?: string;\r\n  outerSize?: string;\r\n  childSize?: string;\r\n}\r\nexport default function Spinner({ className, outerSize, childSize }: SpinnerProps) {\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"m-2 h-8 w-8 animate-spin items-center justify-center rounded-full bg-linear-to-bl from-accent to-foreground p-0.5\",\r\n        className,\r\n        outerSize,\r\n      )}\r\n    >\r\n      <div className={cn(\"h-6 w-6 rounded-full bg-background\", childSize)} />\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "ring-spinner-demo": {
+      "path": "examples/ring-spinner-demo.tsx",
+      "filename": "ring-spinner-demo.tsx",
+      "content": "import Spinner from \"@/components/chilun/ring-spinner\"\n\nexport default function RingSpinnerDemo() {\n  return <Spinner outerSize=\"h-12 w-12\" childSize=\"h-9 w-9\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「渐变极简环形加载（RingSpinner）」组件：纯 CSS 渐变描边平滑旋转的轻盈现代加载指示器。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `outerSize?: string`\n- `childSize?: string`\n\n### 交付要求\n输出完整可直接运行的 `ring-spinner.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「渐变极简环形加载（RingSpinner）」：纯 CSS 渐变描边平滑旋转的轻盈现代加载指示器。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Ring Spinner\" (RingSpinner) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Lightweight pure-CSS conic gradient ring loader with smooth continuous rotation.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string`\n- `outerSize?: string`\n- `childSize?: string`\n\n### Delivery\nProvide complete drop-in `ring-spinner.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

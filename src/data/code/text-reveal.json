@@ -1,0 +1,42 @@
+{
+  "name": "text-reveal",
+  "files": [
+    {
+      "path": "components/chilun/text-reveal.tsx",
+      "filename": "text-reveal.tsx",
+      "content": "\"use client\"\n\nimport {\n  useRef,\n  type ComponentPropsWithoutRef,\n  type FC,\n  type ReactNode,\n} from \"react\"\nimport { motion, MotionValue, useScroll, useTransform } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface TextRevealProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** Text to reveal as the user scrolls. */\n  children: string\n}\n\nexport const TextReveal: FC<TextRevealProps> = ({ children, className }) => {\n  const sectionRef = useRef<HTMLDivElement | null>(null)\n  const { scrollYProgress } = useScroll({\n    target: sectionRef,\n  })\n\n  if (typeof children !== \"string\") {\n    throw new Error(\"TextReveal: children must be a string\")\n  }\n\n  const words = children.split(\" \")\n\n  return (\n    <div ref={sectionRef} className={cn(\"relative z-0 h-[200vh]\", className)}>\n      <div\n        className={\n          \"sticky top-0 mx-auto flex h-[50%] max-w-4xl items-center bg-transparent px-4 py-20\"\n        }\n      >\n        <span\n          className={\n            \"flex flex-wrap p-5 text-2xl font-bold text-black/20 md:p-8 md:text-3xl lg:p-10 lg:text-4xl xl:text-5xl dark:text-white/20\"\n          }\n        >\n          {words.map((word, i) => {\n            const start = i / words.length\n            const end = start + 1 / words.length\n            return (\n              <Word key={i} progress={scrollYProgress} range={[start, end]}>\n                {word}\n              </Word>\n            )\n          })}\n        </span>\n      </div>\n    </div>\n  )\n}\n\ninterface WordProps {\n  children: ReactNode\n  progress: MotionValue<number>\n  range: [number, number]\n}\n\nconst Word: FC<WordProps> = ({ children, progress, range }) => {\n  const opacity = useTransform(progress, range, [0, 1])\n  return (\n    <span className=\"xl:lg-3 relative mx-1 lg:mx-1.5\">\n      <span className=\"absolute opacity-30\">{children}</span>\n      <motion.span\n        style={{ opacity: opacity }}\n        className={\"text-black dark:text-white\"}\n      >\n        {children}\n      </motion.span>\n    </span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "text-reveal-demo": {
+      "path": "examples/text-reveal-demo.tsx",
+      "filename": "text-reveal-demo.tsx",
+      "content": "import { TextReveal } from \"@/components/chilun/text-reveal\"\n\nexport default function TextRevealDemo() {\n  return <TextReveal>Chilun will change the way you design.</TextReveal>\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "TextReveal",
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true,
+          "description": "Text to reveal as the user scrolls."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「滚动渐显文字（TextReveal）」组件：随页面垂直滚动进度逐词点亮显示的沉浸式叙事文案。\n\n### 核心机制\n1. 基于 `motion/react`（`useScroll`, `useTransform`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `children: string` — 内部渲染内容\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `text-reveal.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「滚动渐显文字（TextReveal）」：随页面垂直滚动进度逐词点亮显示的沉浸式叙事文案。 核心做法：基于 `motion/react`（`useScroll`, `useTransform`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Reveal\" (TextReveal) component in React + TypeScript + Tailwind CSS + motion/react: Example showing text that fades in on scroll.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useScroll`, `useTransform`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `children: string` — Text to reveal as the user scrolls.\n- `className?: string` — Additional CSS classes for the component.\n\n### Delivery\nProvide complete drop-in `text-reveal.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

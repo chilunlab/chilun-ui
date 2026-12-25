@@ -1,0 +1,56 @@
+{
+  "name": "kinetic-text",
+  "files": [
+    {
+      "path": "components/chilun/kinetic-text.tsx",
+      "filename": "kinetic-text.tsx",
+      "content": "import React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype As = \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"\n\ntype KineticTextProps = React.HTMLAttributes<HTMLElement> & {\n  /** The text content to render with the kinetic effect. */\n  text: string\n  /** The HTML element to render as. */\n  as?: As\n}\n\nexport function KineticText({\n  text,\n  as: Tag = \"h1\",\n  className = \"\",\n  style,\n  ...rest\n}: KineticTextProps) {\n  const mergedStyle = {\n    \"--hover-padding\": \"calc(1em / 12)\",\n    \"--text-stroke-width\": \"calc(1em * 125 / 6000)\",\n    ...(style as React.CSSProperties | undefined),\n  } as React.CSSProperties\n\n  return (\n    <Tag\n      {...rest}\n      className={cn(\"flex flex-wrap font-[300]\", className)}\n      style={mergedStyle}\n    >\n      {text.split(\"\").map((letter, i) => (\n        <span\n          key={i}\n          aria-hidden=\"true\"\n          className=\"[will-change:font-weight,-webkit-text-stroke-width,padding] [-webkit-text-stroke-color:transparent] [-webkit-text-stroke-width:var(--text-stroke-width)] [transition:font-weight_0.4s,_-webkit-text-stroke-color_0.4s,_padding_0.4s] hover:[padding-inline:var(--hover-padding)] hover:font-[900] hover:[-webkit-text-stroke-color:currentcolor] hover:[-webkit-text-stroke-width:calc(var(--text-stroke-width)*2)] has-[+span+span:hover]:font-[400] has-[+span:hover]:[padding-inline:var(--hover-padding)] has-[+span:hover]:font-[600] [:hover+&]:[padding-inline:var(--hover-padding)] [:hover+&]:font-[600] [:hover+span+&]:font-[400]\"\n        >\n          {letter === \" \" ? \"\\u00A0\" : letter}\n        </span>\n      ))}\n      <span className=\"sr-only\">{text}</span>\n    </Tag>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "kinetic-text-demo": {
+      "path": "examples/kinetic-text-demo.tsx",
+      "filename": "kinetic-text-demo.tsx",
+      "content": "import { KineticText } from \"@/components/chilun/kinetic-text\"\n\nexport default function KineticTextDemo() {\n  return (\n    <div className=\"relative justify-center\">\n      <KineticText\n        text=\"Nostalgia\"\n        className=\"text-[6rem] tracking-[-5%] [font-optical-sizing:auto]\"\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "KineticText",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component.",
+          "default": "\"\""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "The text content to render with the kinetic effect."
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"",
+          "required": false,
+          "description": "The HTML element to render as.",
+          "default": "\"h1\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「悬停字重动态文字（KineticText）」组件：鼠标滑过字符时呈现波浪式字重与缩放律动的交互标题。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string`（默认 `\"\"`） — 自定义容器类名\n- `text: string` — 展示文本内容\n- `as?: \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"`（默认 `\"h1\"`）\n\n### 交付要求\n输出完整可直接运行的 `kinetic-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「悬停字重动态文字（KineticText）」：鼠标滑过字符时呈现波浪式字重与缩放律动的交互标题。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Kinetic Text\" (KineticText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An example of the kinetic text component.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string` (default: `\"\"`) — Additional CSS classes for the component.\n- `text: string` — The text content to render with the kinetic effect.\n- `as?: \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"p\" | \"span\"` (default: `\"h1\"`) — The HTML element to render as.\n\n### Delivery\nProvide complete drop-in `kinetic-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "mirror-text",
+  "files": [
+    {
+      "path": "components/chilun/mirror-text.tsx",
+      "filename": "mirror-text.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\nexport default function MirrorText({\r\n  text = \"This is a text\",\r\n  className,\r\n  direction = \"up\",\r\n  containerClassName,\r\n}: {\r\n  text: string;\r\n  className?: string;\r\n  /**\r\n   * The direction of the animation\r\n   * @default \"up\"\r\n   */\r\n  direction?: \"up\" | \"down\" | \"left\" | \"right\";\r\n\r\n  containerClassName?: string;\r\n}) {\r\n  const animation = cn(\"transition-transform duration-500 ease-slow\", {\r\n    \"group-hover/mirror:-translate-y-4\": direction === \"up\",\r\n    \"group-hover/mirror:translate-y-4\": direction === \"down\",\r\n    \"group-hover/mirror:-translate-x-4\": direction === \"left\",\r\n    \"group-hover/mirror:translate-x-4\": direction === \"right\",\r\n  });\r\n\r\n  const content = (\r\n    <div className={cn(\"inline-block text-4xl font-light uppercase leading-none\", className)}>\r\n      {text}\r\n    </div>\r\n  );\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"group/mirror relative w-fit justify-end overflow-hidden p-6 text-foreground\",\r\n        containerClassName,\r\n      )}\r\n    >\r\n      <div className={cn(\"h-3 overflow-hidden delay-200\", animation)}>{content}</div>\r\n      <div className={cn(\"h-3 overflow-hidden delay-100\", animation)}>{content}</div>\r\n      <div className={cn(\"h-3 overflow-hidden delay-75\", animation)}>{content}</div>\r\n      <div className={animation}>{content}</div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "mirror-text-demo": {
+      "path": "examples/mirror-text-demo.tsx",
+      "filename": "mirror-text-demo.tsx",
+      "content": "import MirrorText from \"@/components/chilun/mirror-text\"\n\nexport default function MirrorTextDemo() {\n  return <MirrorText text=\"CHILUN UI\" className=\"text-2xl font-bold\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「三层镜像折叠文字（MirrorText）」组件：悬停时文字沿上下展开三层对称镜像轮廓的时尚排版动效。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `mirror-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「三层镜像折叠文字（MirrorText）」：悬停时文字沿上下展开三层对称镜像轮廓的时尚排版动效。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Mirror Text\" (MirrorText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Editorial headline that unfolds three symmetrical mirrored text layers vertically on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `mirror-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

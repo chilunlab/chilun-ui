@@ -1,0 +1,398 @@
+[
+  {
+    "id": "u-tooltips-001",
+    "zhTitle": "悬浮气泡 #001",
+    "title": "Hover Tooltip #001",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "button",
+      "color"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Hello</span>\r\n  <span class=\"text\">Let me Pop up</span>\r\n</div>",
+    "css": ".tooltip-container { color: #ffffff; --background: #00a36d; position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; border-radius: 50px; } .tooltip { background-color: #00a36d; position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; border-radius: 50px; } .tooltip::before { background-color: #00a36d; position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-002",
+    "zhTitle": "立方体·悬浮气泡 #002",
+    "title": "Hover Tooltip #002",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "smooth",
+      "cube",
+      "colorful"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #ee6d22; position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; border-radius: 15px; font-size: 25px; padding: 0.7em 1.8em; } .tooltip { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; border-radius: 15px; font-size: 50px; margin-top: 90%; background: black; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: 1.8em; left: 50%; transform: translate(-50%) rotate(180deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; color: white; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-003",
+    "zhTitle": "悬浮气泡·悬停微动气泡 #003",
+    "title": "Hover Tooltip #003",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "button",
+      "button hover effect"
+    ],
+    "html": "<div class=\"tooltip\">\r\n  Hover me\r\n  <div class=\"tooltiptext\">Hi there !</div>\r\n</div>",
+    "css": ".tooltip { position: relative; display: inline-block; cursor: pointer; background-color: #282828; color: #f1f1f1; padding: 1em 3em; border-radius: 1em; } .tooltip .tooltiptext { visibility: hidden; width: 200px; background-color: #28282817; color: #282828; text-align: center; border-radius: 5px; padding: 10px; position: absolute; z-index: 1; bottom: 125%; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s; } .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; } .tooltip .tooltiptext::after { content: \"\"; position: absolute; top: 100%; left: 50%; border-width: 8px; border-style: solid; border-color: #28282817 transparent transparent transparent; transform: translateX(-50%); }"
+  },
+  {
+    "id": "u-tooltips-004",
+    "zhTitle": "渐变流光·暗夜质感悬浮气泡 #004",
+    "title": "Hover Tooltip #004",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "gradient",
+      "dark",
+      "hover effect"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <div class=\"tooltip\">\r\n    LET'S CREATE!\r\n    <span class=\"tooltip-item\">1 - Explore</span>\r\n    <span class=\"tooltip-item\">2 - Have fun!</span>\r\n  </div>\r\n  <button class=\"btn\">Chilun</button>\r\n</div>",
+    "css": ".tooltip-container { --background: linear-gradient(144deg, #af40ff, #5b42f3 50%, #00ddeb); position: relative; color: aliceblue; cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; border-radius: 16px; } .tooltip { position: absolute; display: flex; flex-direction: column; gap: 6px; width: 100px; height: 120px; z-index: -1; top: 0; left: 50%; background-color: #212121; color: antiquewhite; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); font-weight: bold; font-size: 12px; overflow: hidden; } .tooltip-item { z-index: 5; background-color: #171717; border-radius: 4px; padding: 4px; font-weight: bolder; font-size: 6px; } .tooltip::before { position: absolute; content: \"\"; height: 0.5em; width: 0.5em; top: 0.8em; left: 85%; border-radius: 2px; transform: rotate(45deg); background: var(--background); animation: tooltipBeforeAnimation 4s infinite alternate; } .tooltip::after { position: absolute; content: \"\"; height: 3.6em; width: 3.6em; bottom: -0.8em; border-radius: 999px; filter: blur(8px); right: -5%; background: var(--background); animation: tooltipAnimation 5s infinite alternate; } .btn { background: var(--background); border: none; color: aliceblue; cursor: pointer; background-size: 100%; transition: all 0.2s; font-size: 12px; padding: 0.7em 1.8em; border-radius: 16px; font-weight: 700; } .btn:hover { background-size: 150%; background-position-x: right; } @keyframes tooltipAnimation { 0% { transform: scale(1); } 100% { transform: scale(1.8); } } @keyframes tooltipBeforeAnimation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } } .tooltip-container:hover .tooltip { transform: scale(2); } .tooltip-container:hover .tooltip { top: -210%; left: 43%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-005",
+    "zhTitle": "悬浮气泡 #005",
+    "title": "Hover Tooltip #005",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "animation"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: linear-gradient(45deg, #22d3ee, #1f9df5); position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); color: #fff; } .tooltip { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) scale(0.8); transform-origin: bottom; padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; background: var(--background); border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -45px; opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) scale(1); } .tooltip-container:hover { transform: scale(0.9); }"
+  },
+  {
+    "id": "u-tooltips-006",
+    "zhTitle": "悬浮气泡·悬停微动气泡 #006",
+    "title": "Hover Tooltip #006",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "hover",
+      "transition"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Hey There!</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #7579e7; background: var(--background); position: relative; cursor: pointer; transition: all 0.2s; font-size: 17px; border-radius: 10px; width: 8em; display: flex; justify-content: center; align-items: center; } .tooltip { position: absolute; top: 0; left: 30%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; background: var(--background); border-radius: 5px; width: 7em; text-align: center; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; animation: shake 500ms ease-in-out forwards; } @keyframes shake { 0% { transform: rotate(2deg); } 50% { transform: rotate(-3deg); } 70% { transform: rotate(3deg); } 100% { transform: rotate(0deg); } } .text { position: relative; padding: 0.7em 1.8em; overflow: hidden; } .text::before { content: \"(^_^)/\"; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding: inherit; background-color: var(--background); transition: 0.3s; } .tooltip-container:hover .text::before { top: 0; }"
+  },
+  {
+    "id": "u-tooltips-007",
+    "zhTitle": "极简线条·悬浮气泡 #007",
+    "title": "Hover Tooltip #007",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "animation",
+      "minimalist"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <div class=\"tooltip\">\r\n    <p>This is a test</p>\r\n    <button>Got It</button>\r\n    <div class=\"line\"></div>\r\n  </div>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { position: relative; height: 50px; display: flex; background-color: darkgray; border-radius: 5px; box-shadow: 0 3px 0 rgb(0 0 0 / 80%); width: 200px; cursor: pointer; align-items: center; justify-content: center; } .tooltip { position: absolute; top: -110px; left: 50%; opacity: 0; transition: 300ms ease; background-color: #000; color: #fff; border-radius: 5px; display: flex; gap: 10px 0; cursor: auto; box-shadow: 0 0 10px rgb(0 0 0 / 50%); font-style: oblique; flex-direction: column; padding: 10px; width: 200px; animation: opacity; transform: translateX(-50%); } .tooltip button { outline: none; border: 1px solid #fff; background-color: transparent; color: #fff; width: 70px; height: 30px; border-radius: 5px; font-family: inherit; font-size: 1rem; align-self: flex-end; cursor: pointer; } .line { position: absolute; width: 3px; height: 25px; background-color: #000; top: 100%; left: 50%; display: flex; align-items: flex-end; justify-content: center; transform: translateX(-50%); } .line::before { content: \"\"; position: absolute; bottom: -5px; width: 10px; height: 10px; background-color: #000; border-radius: 50%; } .tooltip-container:hover > .tooltip { opacity: 1; } .tooltip-container:hover > .tooltip > .line { animation: HeightUP 400ms ease; } @keyframes HeightUP { 0% { height: 0; } 100% { height: 25px; } } @keyframes opcaityUp { 0% { opacity: 0; } 100% { opacity: 1; } }"
+  },
+  {
+    "id": "u-tooltips-008",
+    "zhTitle": "悬浮气泡 #008",
+    "title": "Hover Tooltip #008",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "transition"
+    ],
+    "html": "<div class=\"container\">\r\n  <span class=\"hover-me\">Hover me !</span>\r\n  <div class=\"tooltip\">\r\n    <p>Heyy👋</p>\r\n  </div>\r\n</div>",
+    "css": ".container { font-size: 18px; color: #333; position: relative; cursor: pointer; display: inline-block; } .hover-me { position: relative; z-index: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #333; } .tooltip { width: 100%; height: 10px; background: #ffffff; padding: 0.25em; text-align: center; position: absolute; top: 40px; left: 0; opacity: 0; visibility: hidden; transform-origin: center top; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05); transition: opacity 0.3s ease-in-out; } .tooltip::before { content: \"\"; position: absolute; bottom: -8px; left: 80%; transform: translateX(-50%); border-width: 8px 7px 0; border-style: solid; border-color: #ffffff transparent transparent transparent; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05); } .tooltip p { margin: 0; color: #333; font-weight: 600; } .container:hover .tooltip { top: -10px; opacity: 1; visibility: visible; animation: goPopup 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; } .container:hover .tooltip p { animation: bounce 2s ease-in-out infinite; } @keyframes goPopup { 0% { transform: translateY(0) scaleY(0); opacity: 0; } 50% { transform: translateY(-50%) scaleY(1.2); opacity: 1; } 100% { transform: translateY(-100%) scaleY(1); border-radius: 8px; opacity: 1; height: 40px; } } @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 60% { transform: translateY(-2px); } }"
+  },
+  {
+    "id": "u-tooltips-009",
+    "zhTitle": "悬浮气泡 #009",
+    "title": "Hover Tooltip #009",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "circle"
+    ],
+    "html": "<div class=\"tooltip\">\r\n  <span>Hover me</span>\r\n  <div class=\"tooltip-text\">\r\n    Ceci est un tooltip moderne et animé avec des bulles autour.\r\n  </div>\r\n  <div class=\"tooltip-bubble\"></div>\r\n  <div class=\"tooltip-bubble\"></div>\r\n  <div class=\"tooltip-bubble\"></div>\r\n</div>",
+    "css": ".tooltip { position: relative; display: inline-block; cursor: pointer; } .tooltip-text { visibility: hidden; width: 200px; background-color: #3498db; color: #fff; text-align: center; border-radius: 4px; padding: 10px; position: absolute; z-index: 1; top: -65px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity 0.3s, transform 0.3s; } .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; transform: translate(-50%, -60px); } .tooltip-text::after { content: \"\"; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #3498db transparent transparent transparent; } .tooltip:hover .tooltip-bubble { display: block; } .tooltip-bubble { position: absolute; width: 20px; height: 20px; background: #3498db; border-radius: 50%; display: none; } .tooltip-bubble:nth-child(3) { bottom: 170px; left: 43%; } .tooltip-bubble:nth-child(4) { bottom: 170px; left: 90%; } .tooltip-bubble:nth-child(5) { bottom: 170px; left: -10%; } .tooltip span { display: inline-block; padding: 5px 10px; background: #3498db; color: #fff; border-radius: 4px; transition: background 0.3s; } .tooltip:hover span { background: #ff6b6b; }"
+  },
+  {
+    "id": "u-tooltips-010",
+    "zhTitle": "悬浮气泡 #010",
+    "title": "Hover Tooltip #010",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { position: relative; transition: all 0.2s; font-size: 17px; padding: 1rem 0; width: fit-content; box-sizing: border-box; --bg: linear-gradient(135deg, #a940fd, #5b46e8); --color: #fff; --tooltip-bg: #303030; --tooltip-color: #fff; --margin: 0.5rem; } .text { z-index: 9; background: var(--bg); color: var(--color); padding: 0.7em 1.8em; border-radius: 0.75rem; height: fit-content; cursor: pointer; font-weight: 600; box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.15); } .tooltip { position: absolute; top: calc(-1 * var(--margin)); left: 50%; transform: translateX(-50%) translateY(0%) scale(0); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.2s; background: var(--tooltip-bg); color: var(--tooltip-color); border-radius: 0.5rem; z-index: 99999; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--tooltip-bg); border-bottom-right-radius: 0.175rem; } .tooltip-container:hover .tooltip { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(-100%) scale(1); }"
+  },
+  {
+    "id": "u-tooltips-011",
+    "zhTitle": "创意悬浮气泡 #011",
+    "title": "Hover Tooltip #011",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "neumorphism",
+      "skeuomorphism",
+      "flashy"
+    ],
+    "html": "<div class=\"tooltip\">\r\n  <div class=\"icon\">i</div>\r\n  <div class=\"tooltiptext\">This is a cool tooltip!</div>\r\n</div>",
+    "css": ".tooltip { position: relative; display: inline-block; cursor: pointer; font-family: \"Arial\", sans-serif; } .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; } .tooltiptext { visibility: hidden; width: 200px; background-color: #333; color: #fff; text-align: center; border-radius: 5px; padding: 10px; position: absolute; z-index: 1; top: 125%; left: 50%; margin-left: -100px; opacity: 0; transition: opacity 0.3s; } .tooltiptext::after { content: \"\"; position: absolute; top: -10px; left: 50%; margin-left: -10px; border-width: 10px; border-style: solid; border-color: transparent transparent #333 transparent; } .tooltip .icon { display: inline-block; width: 20px; height: 20px; background-color: #4caf50; color: #fff; border-radius: 50%; text-align: center; line-height: 20px; }"
+  },
+  {
+    "id": "u-tooltips-012",
+    "zhTitle": "悬浮气泡 #012",
+    "title": "Hover Tooltip #012",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "animation",
+      "text animation"
+    ],
+    "html": "<div class=\"payment-button\">\r\n  <span class=\"label\">Pay Now</span>\r\n  <span class=\"price\">$49.99</span>\r\n</div>",
+    "css": ".payment-button { --background: #007bff; --text-color: #fff; --hover-background: #0056b3; --hover-text-color: #fff; --border-radius: 4px; --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); display: inline-block; cursor: pointer; font-size: 18px; padding: 0.5em 1.5em; background: var(--background); color: var(--text-color); border: none; border-radius: var(--border-radius); box-shadow: var(--box-shadow); transition: transform 0.2s ease-in-out, background 0.3s ease-in-out, color 0.3s ease-in-out, box-shadow 0.3s ease-in-out; text-transform: uppercase; font-weight: 600; position: relative; overflow: hidden; } .label { z-index: 1; } .price { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: grid; place-items: center; transform-origin: 100%; transform: scale(1); transition: transform 0.3s ease-in-out, color 0.3s ease-in-out, background 0.3s ease-in-out; color: var(--background); background: var(--text-color); border-radius: var(--border-radius); font-weight: bold; font-size: 14px; overflow: hidden; } .payment-button:hover { transform: scale(1.05); background: var(--hover-background); color: var(--hover-text-color); box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2); } .payment-button:hover .price { transform: scale(0); }"
+  },
+  {
+    "id": "u-tooltips-013",
+    "zhTitle": "投影悬浮·悬浮气泡 #013",
+    "title": "Hover Tooltip #013",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "material design",
+      "tooltip",
+      "shadow",
+      "md"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">\r\n    <p class=\"title\">Title</p>\r\n    <p class=\"content\">\r\n      Lorem ipsum dolor sit amet consectetur adipisicing elit.\r\n    </p>\r\n  </span>\r\n  <span class=\"text\">Material Design Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { position: relative; background: #e8def8; color: #1d192b; cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; font-family: Montserrat, sans-serif; border-radius: 50px; } .tooltip-container .text { font-weight: bold; } .tooltip { transform-origin: center left; scale: 0; position: absolute; top: 130%; left: 50%; transform: translate(-50%, -10px); transition: all 0.25s; background: #f3edf7; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 6px 2px rgba(0, 0, 0, 0.15); padding: 17px; border-radius: 12px; color: #49454f; min-width: 312px; } .tooltip-container:hover .tooltip { scale: 1; } .tooltip .title { font-weight: bold; font-size: 1em; } .tooltip .content { font-size: 0.85em; font-weight: semibold; }"
+  },
+  {
+    "id": "u-tooltips-014",
+    "zhTitle": "悬浮气泡 #014",
+    "title": "Hover Tooltip #014",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "material design",
+      "tooltip",
+      "subscription"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #22d3ee; position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; border-radius: 10px; color: white; box-shadow: 0 0 10px var(--background); } .tooltip { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; background: var(--background); border-radius: 10px; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; animation: 1s animated infinite alternate; } @keyframes animated { from { transform: translate(0) translateY(10px); } to { transform: translate(-100%) translateY(0); } }"
+  },
+  {
+    "id": "u-tooltips-015",
+    "zhTitle": "悬浮气泡 #015",
+    "title": "Hover Tooltip #015",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "icon",
+      "message",
+      "custom"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">@</span>\r\n</div>",
+    "css": ".tooltip-container { height: 70px; width: 110px; border-radius: 5px; background-color: #fff; background-image: linear-gradient( to left bottom, #f2f5f8, #ecf1f2, #e7eceb, #e3e7e4, #e1e2de ); border: 1px solid white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.151); position: relative; transition: transform 0.3s ease; } .tooltip-container::before { position: absolute; content: \"\"; top: -50%; clip-path: polygon(50% 0, 0 100%, 100% 100%); border-radius: 5px; background-color: fff; background-image: linear-gradient( to left bottom, #f2f5f8, #e4eaec, #d8dfde, #cdd3cf, #c5c7c1 ); width: 100%; height: 50%; transform-style: preserve-3d; transform: perspective(1000px) rotateX(-150deg) translateY(-110%); transition: transform 0.3s ease; } .tooltip-container .text { color: rgb(32, 30, 30); font-weight: bold; font-size: 40px; } .tooltip { position: absolute; top: -20px; opacity: 0; background: linear-gradient(-90deg, rgba(0, 0, 0, 0.05) 1px, white 1px), linear-gradient(rgba(0, 0, 0, 0.05) 1px, white 1px), linear-gradient(-90deg, rgba(0, 0, 0, 0.04) 1px, white 1px), linear-gradient(rgba(0, 0, 0, 0.04) 1px, white 1px), linear-gradient(white 3px, #f2f2f2 3px, #f2f2f2 78px, white 78px), linear-gradient(-90deg, #aaa 1px, white 1px), linear-gradient(-90deg, white 3px, #f2f2f2 3px, #f2f2f2 78px, white 78px), linear-gradient(#aaa 1px, white 1px), #f2f2f2; background-size: 4px 4px, 4px 4px, 80px 80px, 80px 80px, 80px 80px, 80px 80px, 80px 80px, 80px 80px; padding: 5px 10px; border: 1px solid rgb(206, 204, 204); height: 70px; width: 110px; border-radius: 5px; display: flex; align-items: center; justify-content: center; transition-duration: 0.2s; pointer-events: none; letter-spacing: 0.5px; font-size: 18px; font-weight: 600; text-shadow: 10px salmon; } .tooltip-container:hover { border-top-left-radius: 0; border-top-right-radius: 0; } .tooltip-container:hover::before { transform: rotateY(0); background-image: none; background-color: white; } .tooltip-container:hover .tooltip { top: -90px; opacity: 1; transition-duration: 0.3s; }"
+  },
+  {
+    "id": "u-tooltips-016",
+    "zhTitle": "悬浮气泡 #016",
+    "title": "Hover Tooltip #016",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "colorful",
+      "color",
+      "html"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip-1\">Create your own designs.</span>\r\n  <span class=\"tooltip-2\">Find creative elements.</span>\r\n  <span class=\"tooltip-3\">Participate in challenges.</span>\r\n  <span>Chilun</span>\r\n</div>",
+    "css": ".tooltip-container { position: relative; background: #f80254; cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 14px 26px; border-radius: 5px; text-align: center; box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.62), inset 0px -2px 3px rgba(0, 0, 0, 0.48), inset 1px 1px 4px #ffffff, rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; } .tooltip-1, .tooltip-2, .tooltip-3 { position: absolute; transform: translateX(-50%); font-weight: 800; opacity: 0; pointer-events: none; transition: all 0.3s; border-radius: 8px 8px 8px 8px; background: #ffdb0f; box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.62), inset 0px -2px 3px rgba(0, 0, 0, 0.48), inset 1px 1px 4px #ffffff, rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px; min-width: 180px; padding: 8px; color: #ac0039; font-size: 11px; } .tooltip-1 { top: 0%; left: 50%; width: 200px; } .tooltip-2 { left: 100%; } .tooltip-3 { left: 0; } .tooltip-container:hover .tooltip-1 { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; } .tooltip-container:hover .tooltip-2 { left: -100%; opacity: 1; visibility: visible; pointer-events: auto; } .tooltip-container:hover .tooltip-3 { left: 200%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-017",
+    "zhTitle": "悬浮气泡 #017",
+    "title": "Hover Tooltip #017",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "animation",
+      "action",
+      "green"
+    ],
+    "html": "<div class=\"container\">\r\n  <input type=\"checkbox\" id=\"showCheckbox\" class=\"toggle-checkbox\" />\r\n  <label for=\"showCheckbox\" class=\"toggle-label\">Show Tooltip</label>\r\n\r\n  <div id=\"popup\" class=\"popup\">\r\n    <label for=\"showCheckbox\" class=\"close-label\"></label>\r\n    <p>I am looking for a job. Trainee/junior React dev. <br />📍Ukraine.</p>\r\n  </div>\r\n</div>",
+    "css": ".container { position: relative; --main-color: #19e68c; --dark-color: #222; --bg-light: #fff; --dark-alternative: #666; } .popup { display: none; padding: 10px 20px; position: absolute; width: 200px; top: -100%; left: -25%; background-color: var(--bg-light); border: 1.5px solid var(--dark-alternative); border-radius: 2px; animation: slideIn 1s; } .toggle-checkbox { display: none; } .toggle-label { position: relative; padding: 10px; background-color: var(--main-color); color: var(--dark-color); font-weight: 600; cursor: help; display: inline-block; border: 2px solid var(--dark-color); border-radius: 3px; box-shadow: 2px 2px var(--dark-color); transition: 0.5s; } .toggle-label::before { content: \"\"; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; animation: pulsate 0.7s infinite; } .toggle-label:hover::before { animation: none; } .toggle-label:active { transform: translate(2px, 2px); box-shadow: 0px 0px var(--dark-color); } .close-label { position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; } .close-label::before { content: \"⊗\"; font-size: 22px; position: absolute; top: -7px; left: 0; color: var(--dark-alternative); cursor: pointer; } .toggle-checkbox:checked ~ .popup { display: block; } .toggle-checkbox:checked ~ .toggle-label { opacity: 0; } @keyframes slideIn { 0% { transform: translateX(200%); opacity: 0; } 50% { transform: translateX(200%); opacity: 0; } 70% { transform: translateX(-10%); opacity: 0.5; } 80% { transform: translateX(5%); } 90% { transform: translateX(-5%); } 100% { transform: translateY(0); opacity: 1; } } @keyframes pulsate { 0% { box-shadow: 0 0 -5px rgba(255, 255, 255, 1); } 50% { box-shadow: 0 0 10px var(--dark-color); } 100% { box-shadow: 0 0 -5px rgb(255, 255, 255); } }"
+  },
+  {
+    "id": "u-tooltips-018",
+    "zhTitle": "极简线条·悬浮气泡 #018",
+    "title": "Hover Tooltip #018",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "green",
+      "minimalist"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">8 contributions on March 8th.</span>\r\n  <span class=\"text\"></span>\r\n</div>",
+    "css": ".tooltip-container { --background-tooltip-container: #2ea44f; position: relative; background: var(--background-tooltip-container); cursor: pointer; transition: all 0.2s; width: 16px; height: 16px; border-radius: 6px; font-size: 17px; } .tooltip { --background-tooltip: #6e7681; position: absolute; top: -39px; left: 50%; transform: translateX(-50%); padding: 0.5em; opacity: 0; pointer-events: none; transition: all 0.3s; background: var(--background-tooltip); color: white; border-radius: 5px; width: 210px; height: 30px; font-size: 13px; text-align: center; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var( --background-tooltip ); } .tooltip-container:hover .tooltip { opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-019",
+    "zhTitle": "悬浮气泡 #019",
+    "title": "Hover Tooltip #019",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "animation",
+      "blue"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #22d3ee; position: relative; background: var(--background); cursor: pointer; transition: background 0.3s; font-size: 17px; padding: 0.7em 1.8em; } .tooltip { position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(-10%); opacity: 0; pointer-events: none; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); background: var(--background); color: #fff; border-radius: 0.3em; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); text-align: center; font-size: 14px; width: 120%; padding: 0.5em 1em; white-space: nowrap; } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }"
+  },
+  {
+    "id": "u-tooltips-020",
+    "zhTitle": "弹性跳动·悬浮气泡 #020",
+    "title": "Hover Tooltip #020",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "animation",
+      "hover",
+      "bounce"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip 👆</span>\r\n  <span>Hello! 👋</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #333333; --color: #e8e8e8; position: relative; cursor: pointer; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); font-size: 18px; font-weight: 600; color: var(--color); padding: 0.7em 1.8em; border-radius: 8px; text-transform: uppercase; height: 60px; width: 180px; display: grid; place-items: center; border: 2px solid var(--color); } .text { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: grid; place-items: center; transform-origin: -100%; transform: scale(1); transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); } .tooltip-container span:last-child { position: absolute; top: 0%; left: 100%; width: 100%; height: 100%; border-radius: 8px; opacity: 1; background-color: var(--background); z-index: -1; border: 2px solid var(--background); transform: scale(0); transform-origin: 0; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); display: grid; place-items: center; } .tooltip { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); background: var(--background); z-index: -1; border-radius: 8px; scale: 0; transform-origin: 0 0; text-transform: capitalize; font-weight: 400; font-size: 16px; box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; scale: 1; animation: shake 0.5s ease-in-out both; } .tooltip-container:hover { box-shadow: rgba(0, 0, 0, 0.25) 0 8px 15px; color: white; border-color: transparent; } .tooltip-container:hover span:last-child { transform: scale(1); left: 0; } .tooltip-container:hover .text { opacity: 0; top: 0%; left: 100%; transform: scale(0); } @keyframes shake { 0% { rotate: 0; } 25% { rotate: 7deg; } 50% { rotate: -7deg; } 75% { rotate: 1deg; } 100% { rotate: 0; } }"
+  },
+  {
+    "id": "u-tooltips-021",
+    "zhTitle": "悬浮气泡·悬停微动气泡 #021",
+    "title": "Hover Tooltip #021",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "red",
+      "hover",
+      "color"
+    ],
+    "html": "<div class=\"tooltip\">\r\n  <button>Hover Me!</button>\r\n  <div class=\"tooltiptext\">You Hovered Me!</div>\r\n</div>",
+    "css": ".tooltip { position: relative; display: inline-block; cursor: pointer; } .tooltip button { background-color: #db3434; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; font-size: 16px; cursor: pointer; transition: background-color 0.3s, transform 0.2s ease-out; } .tooltip button:hover { background-color: #b92929; transform: scale(1.05); } .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; } .tooltiptext { visibility: hidden; width: 160px; background-color: #333; color: #fff; text-align: center; border-radius: 8px; padding: 5px; position: absolute; z-index: 1; bottom: 125%; left: 50%; margin-left: -80px; opacity: 0; transition: opacity 0.3s; } .tooltiptext::after { content: \"\"; position: absolute; top: 100%; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #333 transparent transparent transparent; }"
+  },
+  {
+    "id": "u-tooltips-022",
+    "zhTitle": "悬浮气泡 #022",
+    "title": "Hover Tooltip #022",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "flashy",
+      "tooltip",
+      "button"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background-light: #ff5555; --background-dark: #000000; --text-color-light: #ffffff; --text-color-dark: #ffffff; --bubble-size: 12px; --glow-color: rgba(255, 255, 255, 0.5); position: relative; background: var(--background-light); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; color: var(--text-color-light); border-radius: 8px; } .tooltip { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); padding: 0.6em 1em; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.3s; border-radius: var(--bubble-size); background: var(--background-light); box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); } .tooltip::before { content: \"\"; position: absolute; top: 100%; left: 50%; transform: translate(-50%); border-style: solid; border-width: 8px 8px 0; border-color: var(--background-light) transparent transparent; } .tooltip-container:hover { background: var(--background-dark); color: var(--text-color-dark); box-shadow: 0 0 20px var(--glow-color); } .tooltip-container:hover .tooltip { top: -120%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-023",
+    "zhTitle": "悬浮气泡 #023",
+    "title": "Hover Tooltip #023",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "action",
+      "alert"
+    ],
+    "html": "<div class=\"Tooltip\">\r\n  Tooltip\r\n  <div class=\"Tip\">Chilun</div>\r\n</div>",
+    "css": ".Tooltip { color: #ebebeb; border-radius: 0.8em; padding: 1em 4em; position: relative; display: inline-block; cursor: pointer; background-color: #00641e; -webkit-transition: background-color 2s ease-out; -moz-transition: background-color 2s ease-out; -o-transition: background-color 2s ease-out; transition: background-color 2s ease-out; } .Tooltip .Tip { color: #003b12; text-align: center; border-radius: 5px; visibility: hidden; width: 100px; left: 100%; transform: translateX(-50%); opacity: 0; background-color: #28282817; padding: 10px; position: absolute; z-index: 1; bottom: 125%; transition: opacity 0.3s; } .Tooltip:hover .Tip { opacity: 1; visibility: visible; } .Tooltip:hover { background-color: rgb(100, 100, 100); } .Tooltip .Tip::after { left: 10%; border-width: 8px; border-style: solid; content: \"\"; position: absolute; top: 100%; border-color: #28282817 transparent transparent transparent; }"
+  },
+  {
+    "id": "u-tooltips-024",
+    "zhTitle": "磨砂玻璃·悬浮气泡 #024",
+    "title": "Hover Tooltip #024",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "neumorphism",
+      "glassmorphism",
+      "tooltip"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">@</span>\r\n</div>",
+    "css": ".tooltip-container { height: 70px; width: 110px; border-radius: 5px; background-color: #fff; background-image: linear-gradient( to left bottom, #f2f5f8, #ecf1f2, #e7eceb, #e3e7e4, #e1e2de ); border: 1px solid white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.151); position: relative; transition: transform 0.3s ease; z-index: 1; } .tooltip-container::before { position: absolute; content: \"\"; top: -50%; clip-path: polygon(50% 0, 0 100%, 100% 100%); border-radius: 5px; background-color: fff; background-image: linear-gradient( to left bottom, #1288ff, #e4eaec, #d8dfde, #cdd3cf, #c5c7c1 ); width: 100%; height: 50%; transform-style: preserve-3d; transform: perspective(1000px) rotateX(-150deg) translateY(-110%); transition: transform 0.3s ease; z-index: -1; } .tooltip-container .text { color: rgb(32, 30, 30); font-weight: bold; font-size: 40px; } .tooltip { position: absolute; top: -20px; opacity: 0; background: linear-gradient(-90deg, rgba(0, 0, 0, 0.05) 1px, white 1px), linear-gradient(rgba(0, 0, 0, 0.05) 1px, white 1px), linear-gradient(-90deg, rgba(0, 0, 0, 0.04) 1px, white 1px), linear-gradient(rgba(0, 0, 0, 0.04) 1px, white 1px), linear-gradient(white 3px, #f2f2f2 3px, #f2f2f2 78px, white 78px), linear-gradient(-90deg, #aaa 1px, white 1px), linear-gradient(-90deg, white 3px, #f2f2f2 3px, #f2f2f2 78px, white 78px), linear-gradient(#aaa 1px, white 1px), #f2f2f2; background-size: 4px 4px, 4px 4px, 80px 80px, 80px 80px, 80px 80px, 80px 80px, 80px 80px, 80px 80px; padding: 5px 10px; border: 1px solid rgb(206, 204, 204); height: 70px; width: 110px; border-radius: 5px; display: flex; align-items: center; justify-content: center; transition-duration: 0.2s; pointer-events: none; letter-spacing: 0.5px; font-size: 18px; font-weight: 600; text-shadow: 10px salmon; z-index: ; } .tooltip-container:hover { border-top-left-radius: 0; border-top-right-radius: 0; } .tooltip-container:hover::before { transform: rotateY(0); background-image: none; background-color: white; } .tooltip-container:hover .tooltip { top: -90px; opacity: 1; transition-duration: 0.3s; }"
+  },
+  {
+    "id": "u-tooltips-025",
+    "zhTitle": "磨砂玻璃悬浮气泡 #025",
+    "title": "Hover Tooltip #025",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "material design",
+      "glassmorphism",
+      "flashy"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">this is a test</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #053c85; position: relative; background: linear-gradient(100deg, #9b40fc, #0acbec); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; border-radius: 10px; } .tooltip-container > * { border-radius: 10px; } .tooltip { position: absolute; width: 8rem; top: 1rem; left: 50%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.4s; background: linear-gradient(-100deg, #9b40fc, #0acbec); } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.9em; left: 50%; transform: translate(-50%) rotate(45deg); background: #4b5ef1; box-shadow: 0px 0px 7px #0acbec; } .tooltip-container:hover .tooltip { top: -120%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-026",
+    "zhTitle": "悬浮气泡 #026",
+    "title": "Hover Tooltip #026",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "pink"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">Chilun</span>\r\n  <span class=\"text\">Tooltip</span>\r\n</div>",
+    "css": ".tooltip-container { border-radius: 20px; --background: #f1f; position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px; } .tooltip { border: 1px solid #f1f; border-radius: 20px; position: absolute; top: 0; left: 10%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; background: transparente; color: #f1f; box-shadow: rgba(0, 0, 0, 0.17) 0px -23px 25px 0px inset, rgba(0, 0, 0, 0.15) 0px -36px 30px 0px inset, rgba(0, 0, 0, 0.1) 0px -79px 40px 0px inset, rgba(0, 0, 0, 0.06) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px, rgba(0, 0, 0, 0.09) 0px 8px 4px, rgba(0, 0, 0, 0.09) 0px 16px 8px, rgba(0, 0, 0, 0.09) 0px 32px 16px; } .tooltip::before { position: absolute; content: \"\"; height: 0.6em; width: 0.6em; bottom: -0.2em; left: 50%; transform: translate(-50%) rotate(45deg); background: var(--background); } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; }"
+  },
+  {
+    "id": "u-tooltips-027",
+    "zhTitle": "悬浮气泡·悬停微动气泡 #027",
+    "title": "Hover Tooltip #027",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "tooltip",
+      "hover",
+      "text animation"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"tooltip\">\r\n    <div class=\"table center\">\r\n      <div class=\"monitor-wrapper center\">\r\n        <div class=\"monitor center\">\r\n          <p>\r\n            Chilun :) Lorem ipsum dolor sit amet, consectetur adipiscing\r\n            elit, sed do eiusmod tempor incididunt ut labore et dolore magna\r\n            aliqua.\r\n          </p>\r\n        </div>\r\n      </div>\r\n    </div>\r\n  </span>\r\n  <span class=\"text\">Hover Me</span>\r\n</div>",
+    "css": ".tooltip-container { --background: #050321; position: relative; background: var(--background); cursor: pointer; transition: all 0.2s; font-size: 17px; padding: 0.7em 1.8em; color: white; border: 5px solid #344151; -webkit-transition: border 0.3s ease; -moz-transition: border 0.1s ease; -o-transition: border 0.3s ease; -ms-transition: border 0.3s ease; font-family: monospace; border-radius: 1px; } .tooltip { position: absolute; top: 0; right: 135%; transform: translateX(-50%); padding: 0.3em 0.6em; opacity: 0; pointer-events: none; transition: all 0.3s; } .tooltip-container:hover { border: 5px solid #cacdd0; } .text { font-weight: 600; } .tooltip-container:hover .tooltip { top: -100%; opacity: 1; visibility: visible; pointer-events: auto; } .center { position: absolute; top: 0; left: 0; right: 0; bottom: 0; margin: auto; } .table { width: 290px; height: 20px; } .table .monitor-wrapper { background: #050321; width: 270px; height: 30px; box-shadow: 0px 2px 2px 2px rgba(0, 0, 0, 0.3); } .table .monitor-wrapper .monitor { width: 200px; height: 22px; background-color: #344151; overflow: hidden; white-space: nowrap; box-shadow: inset 0px 5px 10px 2px rgba(0, 0, 0, 0.3); } .table .monitor-wrapper .monitor p { font-family: \"VT323\", monospace; font-size: 18px; position: relative; display: inline-block; color: #ebb55f; } .tooltip-container:hover .table .monitor-wrapper .monitor p { animation: move 30s infinite linear; } @keyframes move { from { left: 250px; } to { left: -4800px; } }"
+  },
+  {
+    "id": "u-tooltips-028",
+    "zhTitle": "悬浮气泡 #028",
+    "title": "Hover Tooltip #028",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "action",
+      "light"
+    ],
+    "html": "<div class=\"tooltip-container\">\r\n  <span class=\"text\">Tooltip</span>\r\n  <span class=\"tooltip\">Chilun</span>\r\n</div>",
+    "css": ".tooltip-container { position: relative; display: inline-block; margin: 20px; } .text { color: #333; font-size: 18px; cursor: pointer; } .tooltip { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); opacity: 0; visibility: hidden; background: #0b798a; color: #fff; padding: 10px; border-radius: 4px; transition: opacity 0.3s, visibility 0.3s, top 0.3s, background 0.3s; z-index: 1; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); } .tooltip::before { content: \"\"; position: absolute; bottom: 100%; left: 50%; border-width: 8px; border-style: solid; border-color: transparent transparent #0b798a transparent; transform: translateX(-50%); } .tooltip-container:hover .tooltip { top: 120%; opacity: 1; visibility: visible; background: #0e94a0; transform: translate(-50%, -5px); }"
+  },
+  {
+    "id": "u-tooltips-029",
+    "zhTitle": "悬浮气泡 #029",
+    "title": "Hover Tooltip #029",
+    "category": "悬浮提示气泡",
+    "tags": [
+      "simple",
+      "tooltip",
+      "animation",
+      "black"
+    ],
+    "html": "<div class=\"item-hints\">\r\n  <div class=\"hint\" data-position=\"4\">\r\n    <span class=\"hint-radius\"></span>\r\n    <span class=\"hint-dot\">Tip</span>\r\n    <div class=\"hint-content do--split-children\">\r\n      <p>Use Navbar to navigate the website quickly and easily.</p>\r\n    </div>\r\n  </div>\r\n</div>",
+    "css": ".item-hints { --purple: #720c8f; cursor: pointer; display: flex; justify-content: flex-start; padding-right: 170px; } .item-hints .hint { margin: 150px auto; position: relative; display: flex; justify-content: center; align-items: center; } .item-hints .hint-dot { z-index: 3; border: 1px solid #ffe4e4; border-radius: 50%; width: 60px; height: 60px; -webkit-transform: translate(-0%, -0%) scale(0.95); transform: translate(-0%, -0%) scale(0.95); margin: auto; display: flex; align-items: center; justify-content: center; color: white; } .item-hints .hint-radius { background-color: rgba(255, 255, 255, 0.1); border-radius: 50%; position: absolute; top: 50%; left: 50%; margin: -125px 0 0 -125px; opacity: 0; visibility: hidden; -webkit-transform: scale(0); transform: scale(0); } .item-hints .hint[data-position=\"1\"] .hint-content { top: 85px; left: 50%; margin-left: 56px; } .item-hints .hint-content { width: 300px; position: absolute; z-index: 5; padding: 35px 0; opacity: 0; transition: opacity 0.7s ease, visibility 0.7s ease; color: #fff; visibility: hidden; pointer-events: none; } .item-hints .hint:hover .hint-content { position: absolute; z-index: 5; padding: 35px 0; opacity: 1; -webkit-transition: opacity 0.7s ease, visibility 0.7s ease; transition: opacity 0.7s ease, visibility 0.7s ease; color: #fff; visibility: visible; pointer-events: none; } .item-hints .hint-content::before { width: 0px; bottom: 29px; left: 0; content: \"\"; background-color: #fff; height: 1px; position: absolute; transition: width 0.4s; } .item-hints .hint:hover .hint-content::before { width: 180px; transition: width 0.4s; } .item-hints .hint-content::after { -webkit-transform-origin: 0 50%; transform-origin: 0 50%; -webkit-transform: rotate(-225deg); transform: rotate(-225deg); bottom: 29px; left: 0; width: 80px; content: \"\"; background-color: #fff; height: 1px; position: absolute; opacity: 1; -webkit-transition: opacity 0.5s ease; transition: opacity 0.5s ease; -webkit-transition-delay: 0s; transition-delay: 0s; } .item-hints .hint:hover .hint-content::after { opacity: 1; visibility: visible; } .item-hints .hint[data-position=\"4\"] .hint-content { bottom: 85px; left: 50%; margin-left: 56px; }"
+  }
+]

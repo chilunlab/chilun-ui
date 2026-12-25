@@ -1,0 +1,110 @@
+{
+  "name": "animated-theme-toggler",
+  "files": [
+    {
+      "path": "components/chilun/animated-theme-toggler.tsx",
+      "filename": "animated-theme-toggler.tsx",
+      "content": "\"use client\"\n\nimport { useCallback, useEffect, useRef, useState } from \"react\"\nimport { Moon, Sun } from \"lucide-react\"\nimport { flushSync } from \"react-dom\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type TransitionVariant =\n  | \"circle\"\n  | \"square\"\n  | \"triangle\"\n  | \"diamond\"\n  | \"hexagon\"\n  | \"rectangle\"\n  | \"star\"\n\ninterface AnimatedThemeTogglerProps extends React.ComponentPropsWithoutRef<\"button\"> {\n  /** Duration of the theme transition animation in milliseconds. */\n  duration?: number\n  /**\n   * Shape used for the view-transition clip-path reveal.\n   * @default \"circle\"\n   */\n  variant?: TransitionVariant\n  /** When true, the transition expands from the viewport center instead of the button center. */\n  fromCenter?: boolean\n  /**\n   * Controlled theme value. When provided, the parent owns persistence\n   * (e.g. `next-themes`) and this component will not write to localStorage.\n   */\n  theme?: \"light\" | \"dark\"\n  /** Called on toggle. Pair with `theme` for controlled usage. */\n  onThemeChange?: (theme: \"light\" | \"dark\") => void\n}\n\nfunction polygonCollapsed(point: string, vertexCount: number): string {\n  const pairs = Array.from({ length: vertexCount }, () => point).join(\", \")\n  return `polygon(${pairs})`\n}\n\n// All coordinates are percentages of the snapshot reference box: Chrome 150\n// renders absolute px clip-path coordinates on ::view-transition-new(root)\n// unscaled on fractional display scales (e.g. Windows 150%) for the first\n// transition after load, so px values land at the wrong position (#989).\nfunction getThemeTransitionClipPaths(\n  variant: TransitionVariant,\n  cx: number,\n  cy: number,\n  maxRadius: number,\n  viewportWidth: number,\n  viewportHeight: number\n): [string, string] {\n  const toX = (x: number) => `${(x / viewportWidth) * 100}%`\n  const toY = (y: number) => `${(y / viewportHeight) * 100}%`\n  const point = (x: number, y: number) => `${toX(x)} ${toY(y)}`\n  // circle() percentage radii resolve against hypot(w, h) / sqrt(2) of the reference box.\n  const toRadius = (r: number) =>\n    `${(r / (Math.hypot(viewportWidth, viewportHeight) / Math.SQRT2)) * 100}%`\n\n  switch (variant) {\n    case \"circle\":\n      return [\n        `circle(0% at ${point(cx, cy)})`,\n        `circle(${toRadius(maxRadius)} at ${point(cx, cy)})`,\n      ]\n    case \"square\": {\n      const halfW = Math.max(cx, viewportWidth - cx)\n      const halfH = Math.max(cy, viewportHeight - cy)\n      const halfSide = Math.max(halfW, halfH) * 1.05\n      const end = [\n        point(cx - halfSide, cy - halfSide),\n        point(cx + halfSide, cy - halfSide),\n        point(cx + halfSide, cy + halfSide),\n        point(cx - halfSide, cy + halfSide),\n      ].join(\", \")\n      return [polygonCollapsed(point(cx, cy), 4), `polygon(${end})`]\n    }\n    case \"triangle\": {\n      const scale = maxRadius * 2.2\n      const dx = (Math.sqrt(3) / 2) * scale\n      const verts = [\n        point(cx, cy - scale),\n        point(cx + dx, cy + 0.5 * scale),\n        point(cx - dx, cy + 0.5 * scale),\n      ].join(\", \")\n      return [polygonCollapsed(point(cx, cy), 3), `polygon(${verts})`]\n    }\n    case \"diamond\": {\n      // Slightly larger than the view-transition circle radius so axis-aligned coverage matches the circle reveal.\n      const R = maxRadius * Math.SQRT2\n      const end = [\n        point(cx, cy - R),\n        point(cx + R, cy),\n        point(cx, cy + R),\n        point(cx - R, cy),\n      ].join(\", \")\n      return [polygonCollapsed(point(cx, cy), 4), `polygon(${end})`]\n    }\n    case \"hexagon\": {\n      const R = maxRadius * Math.SQRT2\n      const verts: string[] = []\n      for (let i = 0; i < 6; i++) {\n        const a = -Math.PI / 2 + (i * Math.PI) / 3\n        verts.push(point(cx + R * Math.cos(a), cy + R * Math.sin(a)))\n      }\n      return [\n        polygonCollapsed(point(cx, cy), 6),\n        `polygon(${verts.join(\", \")})`,\n      ]\n    }\n    case \"rectangle\": {\n      const halfW = Math.max(cx, viewportWidth - cx)\n      const halfH = Math.max(cy, viewportHeight - cy)\n      const end = [\n        point(cx - halfW, cy - halfH),\n        point(cx + halfW, cy - halfH),\n        point(cx + halfW, cy + halfH),\n        point(cx - halfW, cy + halfH),\n      ].join(\", \")\n      return [polygonCollapsed(point(cx, cy), 4), `polygon(${end})`]\n    }\n    case \"star\": {\n      // Small overscan so the last frames never leave a 1px seam before the transition group ends.\n      const R = maxRadius * Math.SQRT2 * 1.03\n      const innerRatio = 0.42\n      const starPolygon = (radius: number) => {\n        const verts: string[] = []\n        for (let i = 0; i < 5; i++) {\n          const outerA = -Math.PI / 2 + (i * 2 * Math.PI) / 5\n          verts.push(\n            point(\n              cx + radius * Math.cos(outerA),\n              cy + radius * Math.sin(outerA)\n            )\n          )\n          const innerA = outerA + Math.PI / 5\n          verts.push(\n            point(\n              cx + radius * innerRatio * Math.cos(innerA),\n              cy + radius * innerRatio * Math.sin(innerA)\n            )\n          )\n        }\n        return `polygon(${verts.join(\", \")})`\n      }\n      const startR = Math.max(2, R * 0.025)\n      return [starPolygon(startR), starPolygon(R)]\n    }\n    default:\n      return [\n        `circle(0% at ${point(cx, cy)})`,\n        `circle(${toRadius(maxRadius)} at ${point(cx, cy)})`,\n      ]\n  }\n}\n\nexport const AnimatedThemeToggler = ({\n  className,\n  duration = 400,\n  variant,\n  fromCenter = false,\n  theme,\n  onThemeChange,\n  onClick,\n  ...props\n}: AnimatedThemeTogglerProps) => {\n  const shape = variant ?? \"circle\"\n  const isControlled = theme !== undefined\n  const [internalIsDark, setInternalIsDark] = useState(false)\n  const isDark = isControlled ? theme === \"dark\" : internalIsDark\n  const buttonRef = useRef<HTMLButtonElement>(null)\n  const isTransitioningRef = useRef(false)\n  const activeAnimRef = useRef<Animation | null>(null)\n\n  const cancelAnim = useCallback(() => {\n    activeAnimRef.current?.cancel()\n    activeAnimRef.current = null\n  }, [])\n\n  useEffect(() => {\n    return () => {\n      cancelAnim()\n      if (!isTransitioningRef.current) return\n      isTransitioningRef.current = false\n      const root = document.documentElement\n      if (root.dataset.chilunThemeVt !== \"active\") return\n      delete root.dataset.chilunThemeVt\n      root.style.removeProperty(\"--chilun-theme-toggle-vt-duration\")\n      root.style.removeProperty(\"--chilun-theme-vt-clip-from\")\n    }\n  }, [cancelAnim])\n\n  useEffect(() => {\n    if (isControlled) return\n\n    const updateTheme = () => {\n      setInternalIsDark(document.documentElement.classList.contains(\"dark\"))\n    }\n\n    updateTheme()\n\n    const observer = new MutationObserver(updateTheme)\n    observer.observe(document.documentElement, {\n      attributes: true,\n      attributeFilter: [\"class\"],\n    })\n\n    return () => observer.disconnect()\n  }, [isControlled])\n\n  const toggleTheme = useCallback(() => {\n    const button = buttonRef.current\n    if (\n      !button ||\n      isTransitioningRef.current ||\n      document.documentElement.dataset.chilunThemeVt === \"active\"\n    )\n      return\n\n    let applied = false\n    const applyTheme = () => {\n      if (applied) return\n      applied = true\n      const newTheme = !isDark\n      // Always sync the class synchronously so the View Transitions API\n      // snapshots the new theme inside the startViewTransition callback.\n      document.documentElement.classList.toggle(\"dark\", newTheme)\n      if (isControlled) {\n        onThemeChange?.(newTheme ? \"dark\" : \"light\")\n      } else {\n        setInternalIsDark(newTheme)\n        try {\n          localStorage.setItem(\"theme\", newTheme ? \"dark\" : \"light\")\n        } catch {\n          // Ignore storage access errors (e.g. private browsing or restricted iframes).\n        }\n      }\n    }\n\n    const prefersReducedMotion =\n      typeof window !== \"undefined\" &&\n      typeof window.matchMedia === \"function\" &&\n      window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches\n\n    // innerWidth/innerHeight (not visualViewport): percentages must resolve\n    // against the snapshot reference box, which includes classic scrollbars.\n    const viewportWidth = window.innerWidth\n    const viewportHeight = window.innerHeight\n\n    if (\n      prefersReducedMotion ||\n      typeof document.startViewTransition !== \"function\" ||\n      viewportWidth <= 0 ||\n      viewportHeight <= 0\n    ) {\n      applyTheme()\n      return\n    }\n\n    let x: number\n    let y: number\n    if (fromCenter) {\n      x = viewportWidth / 2\n      y = viewportHeight / 2\n    } else {\n      const { top, left, width, height } = button.getBoundingClientRect()\n      x = left + width / 2\n      y = top + height / 2\n    }\n\n    const maxRadius = Math.hypot(\n      Math.max(x, viewportWidth - x),\n      Math.max(y, viewportHeight - y)\n    )\n\n    const clipPath = getThemeTransitionClipPaths(\n      shape,\n      x,\n      y,\n      maxRadius,\n      viewportWidth,\n      viewportHeight\n    )\n\n    const root = document.documentElement\n    root.dataset.chilunThemeVt = \"active\"\n    root.style.setProperty(\n      \"--chilun-theme-toggle-vt-duration\",\n      `${duration}ms`\n    )\n    // Pin the collapsed clip-path via CSS so Firefox does not paint the new\n    // theme unclipped between snapshot and the ready.then() JS animation.\n    root.style.setProperty(\"--chilun-theme-vt-clip-from\", clipPath[0])\n    const cleanup = () => {\n      isTransitioningRef.current = false\n      delete root.dataset.chilunThemeVt\n      root.style.removeProperty(\"--chilun-theme-toggle-vt-duration\")\n      root.style.removeProperty(\"--chilun-theme-vt-clip-from\")\n      cancelAnim()\n    }\n\n    isTransitioningRef.current = true\n    let transition: ReturnType<Document[\"startViewTransition\"]>\n    try {\n      transition = document.startViewTransition(() => {\n        flushSync(applyTheme)\n      })\n    } catch {\n      cleanup()\n      applyTheme()\n      return\n    }\n    if (typeof transition?.finished?.finally === \"function\") {\n      transition.finished.finally(cleanup).catch(() => {})\n    } else {\n      cleanup()\n    }\n\n    const ready = transition?.ready\n    if (ready && typeof ready.then === \"function\") {\n      ready\n        .then(() => {\n          if (!isTransitioningRef.current) return\n          const anim = document.documentElement.animate(\n            {\n              clipPath,\n            },\n            {\n              duration,\n              // Star: linear avoids easing overshoot that fights polygon interpolation at t→1; VT group duration is synced above.\n              easing: shape === \"star\" ? \"linear\" : \"ease-in-out\",\n              fill: \"forwards\",\n              pseudoElement: \"::view-transition-new(root)\",\n            }\n          )\n          activeAnimRef.current = anim\n        })\n        .catch(() => {})\n    }\n  }, [\n    shape,\n    fromCenter,\n    duration,\n    isDark,\n    isControlled,\n    onThemeChange,\n    cancelAnim,\n  ])\n\n  const handleClick = useCallback(\n    (event: React.MouseEvent<HTMLButtonElement>) => {\n      onClick?.(event)\n      if (event.defaultPrevented) return\n      toggleTheme()\n    },\n    [onClick, toggleTheme]\n  )\n\n  return (\n    <button\n      type=\"button\"\n      aria-pressed={isDark}\n      {...props}\n      ref={buttonRef}\n      onClick={handleClick}\n      className={cn(className)}\n    >\n      {isDark ? <Sun aria-hidden=\"true\" /> : <Moon aria-hidden=\"true\" />}\n      <span className=\"sr-only\">Toggle dark mode</span>\n    </button>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "animated-theme-toggler-demo": {
+      "path": "examples/animated-theme-toggler-demo.tsx",
+      "filename": "animated-theme-toggler-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-square-demo": {
+      "path": "examples/animated-theme-toggler-square-demo.tsx",
+      "filename": "animated-theme-toggler-square-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerSquareDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"square\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-diamond-demo": {
+      "path": "examples/animated-theme-toggler-diamond-demo.tsx",
+      "filename": "animated-theme-toggler-diamond-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerDiamondDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"diamond\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-rectangle-demo": {
+      "path": "examples/animated-theme-toggler-rectangle-demo.tsx",
+      "filename": "animated-theme-toggler-rectangle-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerRectangleDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"rectangle\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-hexagon-demo": {
+      "path": "examples/animated-theme-toggler-hexagon-demo.tsx",
+      "filename": "animated-theme-toggler-hexagon-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerHexagonDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"hexagon\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-triangle-demo": {
+      "path": "examples/animated-theme-toggler-triangle-demo.tsx",
+      "filename": "animated-theme-toggler-triangle-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerTriangleDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"triangle\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-star-demo": {
+      "path": "examples/animated-theme-toggler-star-demo.tsx",
+      "filename": "animated-theme-toggler-star-demo.tsx",
+      "content": "import { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerStarDemo() {\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler variant=\"star\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-theme-toggler-next-themes-demo": {
+      "path": "examples/animated-theme-toggler-next-themes-demo.tsx",
+      "filename": "animated-theme-toggler-next-themes-demo.tsx",
+      "content": "\"use client\"\n\nimport { useTheme } from \"next-themes\"\n\nimport { AnimatedThemeToggler } from \"@/components/chilun/animated-theme-toggler\"\n\nexport default function AnimatedThemeTogglerNextThemesDemo() {\n  const { resolvedTheme, setTheme } = useTheme()\n\n  return (\n    <div className=\"flex justify-center p-6\">\n      <AnimatedThemeToggler\n        theme={resolvedTheme === \"dark\" ? \"dark\" : \"light\"}\n        onThemeChange={setTheme}\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "::view-transition-old(root), ::view-transition-new(root) {\n  animation: none;\n  mix-blend-mode: normal;\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-group(root) {\n  animation-duration: var(--chilun-theme-toggle-vt-duration);\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-new(root) {\n  clip-path: var(--chilun-theme-vt-clip-from);\n}",
+  "props": [
+    {
+      "exportName": "AnimatedThemeToggler",
+      "props": [
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of the theme transition animation in milliseconds.",
+          "default": "400"
+        },
+        {
+          "name": "variant",
+          "type": "\"circle\" | \"square\" | \"triangle\" | \"diamond\" | \"hexagon\" | \"rectangle\" | \"star\"",
+          "required": false,
+          "description": "Shape used for the view-transition clip-path reveal.",
+          "default": "\"circle\""
+        },
+        {
+          "name": "fromCenter",
+          "type": "boolean",
+          "required": false,
+          "description": "When true, the transition expands from the viewport center instead of the button center.",
+          "default": "false"
+        },
+        {
+          "name": "theme",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "description": "Controlled theme value. When provided, the parent owns persistence (e.g. `next-themes`) and this component will not write to localStorage."
+        },
+        {
+          "name": "onThemeChange",
+          "type": "((theme: \"light\" | \"dark\") => void)",
+          "required": false,
+          "description": "Called on toggle. Pair with `theme` for controlled usage."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "onClick",
+          "type": "MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Called when the element is clicked."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「视图过渡主题切换（AnimatedThemeToggler）」组件：基于 View Transitions API 的圆形/星形/多边形裁剪明暗切换。\n\n### 核心机制\n1. 基于 `document.startViewTransition` 与 `flushSync` 切换主题类，在 `transition.ready` 后对 `::view-transition-new(root)` 执行几何 `clip-path` 扩散动画。\n2. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n\n### 关键 Props\n- `duration?: number`（默认 `400`） — 动画周期时长\n- `variant?: \"circle\" | \"square\" | \"triangle\" | \"diamond\" | \"hexagon\" | \"rectangle\" | \"star\"`（默认 `\"circle\"`） — 视觉风格变体\n- `fromCenter?: boolean`（默认 `false`） — 是否从视口中心扩散\n- `theme?: \"light\" | \"dark\"` — 受控明暗主题\n- `onThemeChange?: ((theme: \"light\" | \"dark\") => void)` — 主题切换回调\n- `className?: string` — 自定义容器类名\n\n### 配套 CSS\n```css\n::view-transition-old(root), ::view-transition-new(root) {\n  animation: none;\n  mix-blend-mode: normal;\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-group(root) {\n  animation-duration: var(--chilun-theme-toggle-vt-duration);\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-new(root) {\n  clip-path: var(--chilun-theme-vt-clip-from);\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `animated-theme-toggler.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「视图过渡主题切换（AnimatedThemeToggler）」：基于 View Transitions API 的圆形/星形/多边形裁剪明暗切换。 核心做法：基于 `document.startViewTransition` 与 `flushSync` 切换主题类，在 `transition.ready` 后对 `::view-transition-new(root)` 执行几何 `clip-path` 扩散动画。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Theme Toggler\" (AnimatedThemeToggler) component in React + TypeScript + Tailwind CSS + lucide-react: Example showing animation while changing the theme.\n\n### Core Mechanics\n1. Uses the Browser View Transitions API (`document.startViewTransition` + `flushSync`) to animate a geometric `clip-path` expansion on `::view-transition-new(root)` from the button or viewport center.\n2. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n\n### Key Props\n- `duration?: number` (default: `400`) — Duration of the theme transition animation in milliseconds.\n- `variant?: \"circle\" | \"square\" | \"triangle\" | \"diamond\" | \"hexagon\" | \"rectangle\" | \"star\"` (default: `\"circle\"`) — Shape used for the view-transition clip-path reveal.\n- `fromCenter?: boolean` (default: `false`) — When true, the transition expands from the viewport center instead of the button center.\n- `theme?: \"light\" | \"dark\"` — Controlled theme value. When provided, the parent owns persistence (e.g. `next-themes`) an\n- `onThemeChange?: ((theme: \"light\" | \"dark\") => void)` — Called on toggle. Pair with `theme` for controlled usage.\n- `className?: string` — Additional CSS classes for the component.\n\n### Companion CSS\n```css\n::view-transition-old(root), ::view-transition-new(root) {\n  animation: none;\n  mix-blend-mode: normal;\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-group(root) {\n  animation-duration: var(--chilun-theme-toggle-vt-duration);\n}\nhtml[data-chilun-theme-vt=\"active\"]::view-transition-new(root) {\n  clip-path: var(--chilun-theme-vt-clip-from);\n}\n```\n\n### Delivery\nProvide complete drop-in `animated-theme-toggler.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

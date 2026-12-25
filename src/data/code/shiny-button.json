@@ -1,0 +1,48 @@
+{
+  "name": "shiny-button",
+  "files": [
+    {
+      "path": "components/chilun/shiny-button.tsx",
+      "filename": "shiny-button.tsx",
+      "content": "\"use client\"\n\nimport React from \"react\"\nimport { motion, useReducedMotion, type MotionProps } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst animationProps: MotionProps = {\n  initial: { \"--x\": \"100%\", scale: 0.8 },\n  animate: { \"--x\": \"-100%\", scale: 1 },\n  whileTap: { scale: 0.95 },\n  transition: {\n    repeat: Infinity,\n    repeatType: \"loop\",\n    repeatDelay: 1,\n    type: \"spring\",\n    stiffness: 20,\n    damping: 15,\n    mass: 2,\n    scale: {\n      type: \"spring\",\n      stiffness: 200,\n      damping: 5,\n      mass: 0.5,\n    },\n  },\n}\n\n// Same start values as above, so the markup matches on the server. The shine\n// stays parked where the text is fully visible and the button settles at once.\nconst reducedAnimationProps: MotionProps = {\n  ...animationProps,\n  animate: { \"--x\": \"100%\", scale: 1 },\n  transition: { duration: 0 },\n}\n\ninterface ShinyButtonProps\n  extends\n    Omit<React.HTMLAttributes<HTMLElement>, keyof MotionProps>,\n    MotionProps {\n  /** The content to be displayed inside the button. */\n  children: React.ReactNode\n  /** The class name to be applied to the component. */\n  className?: string\n}\n\nexport const ShinyButton = React.forwardRef<\n  HTMLButtonElement,\n  ShinyButtonProps\n>(({ children, className, ...props }, ref) => {\n  const reduceMotion = useReducedMotion()\n\n  return (\n    <motion.button\n      ref={ref}\n      className={cn(\n        \"relative cursor-pointer rounded-lg border px-6 py-2 font-medium backdrop-blur-xl transition-shadow duration-300 ease-in-out hover:shadow dark:bg-[radial-gradient(circle_at_50%_0%,var(--primary)/10%_0%,transparent_60%)] dark:hover:shadow-[0_0_20px_var(--primary)/10%]\",\n        className\n      )}\n      {...(reduceMotion ? reducedAnimationProps : animationProps)}\n      {...props}\n    >\n      <span\n        className=\"relative block size-full text-sm tracking-wide text-[rgb(0,0,0,65%)] uppercase dark:font-light dark:text-[rgb(255,255,255,90%)]\"\n        style={{\n          maskImage:\n            \"linear-gradient(-75deg,var(--primary) calc(var(--x) + 20%),transparent calc(var(--x) + 30%),var(--primary) calc(var(--x) + 100%))\",\n        }}\n      >\n        {children}\n      </span>\n      <span\n        style={{\n          mask: \"linear-gradient(rgb(0,0,0), rgb(0,0,0)) content-box exclude,linear-gradient(rgb(0,0,0), rgb(0,0,0))\",\n          WebkitMask:\n            \"linear-gradient(rgb(0,0,0), rgb(0,0,0)) content-box exclude,linear-gradient(rgb(0,0,0), rgb(0,0,0))\",\n          backgroundImage:\n            \"linear-gradient(-75deg,var(--primary)/10% calc(var(--x)+20%),var(--primary)/50% calc(var(--x)+25%),var(--primary)/10% calc(var(--x)+100%))\",\n        }}\n        className=\"absolute inset-0 z-10 block rounded-[inherit] p-px\"\n      />\n    </motion.button>\n  )\n})\n\nShinyButton.displayName = \"ShinyButton\"\n"
+    }
+  ],
+  "demos": {
+    "shiny-button-demo": {
+      "path": "examples/shiny-button-demo.tsx",
+      "filename": "shiny-button-demo.tsx",
+      "content": "import { ShinyButton } from \"@/components/chilun/shiny-button\"\n\nexport default function ShinyButtonDemo() {\n  return <ShinyButton>Shiny Button</ShinyButton>\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "ShinyButton",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The content to be displayed inside the button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name to be applied to the component."
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<HTMLButtonElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「金属光泽按钮（ShinyButton）」组件：带有动态高光斜掠与明暗自适应样式的精巧按钮。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `children: React.ReactNode` — 内部渲染内容\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `shiny-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「金属光泽按钮（ShinyButton）」：带有动态高光斜掠与明暗自适应样式的精巧按钮。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Shiny Button\" (ShinyButton) component in React + TypeScript + Tailwind CSS + motion/react: A shiny button with dynamic styles.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `children: React.ReactNode` — The content to be displayed inside the button.\n- `className?: string` — The class name to be applied to the component.\n\n### Delivery\nProvide complete drop-in `shiny-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

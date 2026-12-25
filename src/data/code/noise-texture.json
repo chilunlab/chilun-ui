@@ -1,0 +1,85 @@
+{
+  "name": "noise-texture",
+  "files": [
+    {
+      "path": "components/chilun/noise-texture.tsx",
+      "filename": "noise-texture.tsx",
+      "content": "\"use client\"\n\nimport { useId, type ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface NoiseTextureProps extends ComponentProps<\"svg\"> {\n  /** Extra classes merged onto the root `svg` element. */\n  className?: string\n  /**\n   * `baseFrequency` for `feTurbulence`; higher values yield finer-grained noise.\n   * @default 0.4\n   */\n  frequency?: number\n  /**\n   * `numOctaves` for `feTurbulence`; more octaves add detail at smaller scales.\n   * @default 6\n   */\n  octaves?: number\n  /**\n   * Linear slope on each channel after desaturation; adjusts contrast of the noise.\n   * @default 0.15\n   */\n  slope?: number\n  /**\n   * Opacity of the filled noise layer (`rect`).\n   * @default 0.6\n   */\n  noiseOpacity?: number\n}\n\nexport const NoiseTexture = ({\n  className,\n  frequency = 0.4,\n  octaves = 6,\n  slope = 0.15,\n  noiseOpacity = 0.6,\n  ...props\n}: NoiseTextureProps) => {\n  const filterId = useId()\n\n  return (\n    <svg\n      className={cn(\n        \"pointer-events-none absolute inset-0 z-0 size-full opacity-50 select-none dark:opacity-[0.75]\",\n        className\n      )}\n      xmlns=\"http://www.w3.org/2000/svg\"\n      {...props}\n    >\n      <filter id={filterId}>\n        <feTurbulence\n          type=\"fractalNoise\"\n          baseFrequency={frequency}\n          numOctaves={octaves}\n          stitchTiles=\"stitch\"\n        />\n        <feColorMatrix type=\"saturate\" values=\"0\" />\n        <feComponentTransfer>\n          <feFuncR type=\"linear\" slope={slope} />\n          <feFuncG type=\"linear\" slope={slope} />\n          <feFuncB type=\"linear\" slope={slope} />\n        </feComponentTransfer>\n      </filter>\n      <rect\n        width=\"100%\"\n        height=\"100%\"\n        filter={`url(#${filterId})`}\n        opacity={noiseOpacity}\n      />\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "noise-texture-demo": {
+      "path": "examples/noise-texture-demo.tsx",
+      "filename": "noise-texture-demo.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { NoiseTexture } from \"@/components/chilun/noise-texture\"\n\nexport default function NoiseTextureDemo() {\n  return (\n    <div className=\"relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border bg-neutral-100/80 dark:bg-neutral-950\">\n      <NoiseTexture\n        className={cn(\n          \"absolute inset-0\",\n          \"mask-[radial-gradient(420px_circle_at_center,white,transparent)]\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    },
+    "noise-texture-demo-2": {
+      "path": "examples/noise-texture-demo-2.tsx",
+      "filename": "noise-texture-demo-2.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { NoiseTexture } from \"@/components/chilun/noise-texture\"\n\nexport default function NoiseTextureDemo2() {\n  return (\n    <div className=\"flex justify-center p-4\">\n      <Card className=\"bg-card/80 relative w-full max-w-md overflow-hidden border\">\n        <NoiseTexture noiseOpacity={0.45} />\n        <CardHeader className=\"relative z-10 space-y-1 pb-4\">\n          <CardTitle className=\"text-xl\">The weekly digest</CardTitle>\n          <CardDescription>\n            One email on Sundays—new components, tips, and changelog highlights.\n            No spam, unsubscribe anytime.\n          </CardDescription>\n        </CardHeader>\n        <CardContent className=\"relative z-10 space-y-4 pt-0\">\n          <div className=\"space-y-2\">\n            <Label htmlFor=\"newsletter-email\">Email</Label>\n            <Input\n              id=\"newsletter-email\"\n              autoComplete=\"email\"\n              placeholder=\"you@company.com\"\n              type=\"email\"\n            />\n          </div>\n          <Button className=\"w-full\" type=\"button\">\n            Subscribe\n          </Button>\n        </CardContent>\n      </Card>\n    </div>\n  )\n}\n"
+    },
+    "noise-texture-demo-3": {
+      "path": "examples/noise-texture-demo-3.tsx",
+      "filename": "noise-texture-demo-3.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport { NoiseTexture } from \"@/components/chilun/noise-texture\"\n\nexport default function NoiseTextureDemo3() {\n  return (\n    <div className=\"flex justify-center p-8\">\n      <Button\n        className=\"group/button relative cursor-pointer overflow-hidden px-8 active:scale-98\"\n        type=\"button\"\n        variant=\"secondary\"\n      >\n        <span className=\"relative z-10 font-medium\">Subscribe</span>\n        <NoiseTexture\n          noiseOpacity={0.45}\n          className=\"transition-all group-hover/button:opacity-100\"\n        />\n      </Button>\n    </div>\n  )\n}\n"
+    },
+    "noise-texture-demo-4": {
+      "path": "examples/noise-texture-demo-4.tsx",
+      "filename": "noise-texture-demo-4.tsx",
+      "content": "import { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { NoiseTexture } from \"@/components/chilun/noise-texture\"\n\nexport default function NoiseTextureDemo4() {\n  return (\n    <div className=\"mx-auto flex max-w-sm flex-col gap-3 p-4\">\n      <Label className=\"text-muted-foreground\" htmlFor=\"noise-input-demo\">\n        Search with texture\n      </Label>\n      <div className=\"bg-muted/30 relative overflow-hidden rounded-lg border\">\n        <NoiseTexture noiseOpacity={0.45} />\n        <Input\n          className=\"relative z-10 border-0 bg-transparent shadow-none focus-visible:ring-2\"\n          id=\"noise-input-demo\"\n          placeholder=\"Try typing…\"\n          type=\"search\"\n        />\n      </div>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "NoiseTexture",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra classes merged onto the root `svg` element."
+        },
+        {
+          "name": "frequency",
+          "type": "number",
+          "required": false,
+          "description": "`baseFrequency` for `feTurbulence`; higher values yield finer-grained noise.",
+          "default": "0.4"
+        },
+        {
+          "name": "octaves",
+          "type": "number",
+          "required": false,
+          "description": "`numOctaves` for `feTurbulence`; more octaves add detail at smaller scales.",
+          "default": "6"
+        },
+        {
+          "name": "slope",
+          "type": "number",
+          "required": false,
+          "description": "Linear slope on each channel after desaturation; adjusts contrast of the noise.",
+          "default": "0.15"
+        },
+        {
+          "name": "noiseOpacity",
+          "type": "number",
+          "required": false,
+          "description": "Opacity of the filled noise layer (`rect`).",
+          "default": "0.6"
+        },
+        {
+          "name": "ref",
+          "type": "Ref<SVGSVGElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「分形噪点纹理（NoiseTexture）」组件：基于 feTurbulence 的胶片颗粒噪点纹理叠加层，提升界面质感。\n\n### 核心机制\n1. 结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `frequency?: number`（默认 `0.4`）\n- `octaves?: number`（默认 `6`）\n- `slope?: number`（默认 `0.15`）\n- `noiseOpacity?: number`（默认 `0.6`）\n\n### 交付要求\n输出完整可直接运行的 `noise-texture.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「分形噪点纹理（NoiseTexture）」：基于 feTurbulence 的胶片颗粒噪点纹理叠加层，提升界面质感。 核心做法：结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Noise Texture\" (NoiseTexture) component in React + TypeScript + Tailwind CSS (zero extra animation deps): The SVG noise texture in a framed panel with a radial mask.\n\n### Core Mechanics\n1. Combines inline SVG filter primitives (`feTurbulence` / `feDisplacementMap` / blur) with CSS `backdrop-filter` for optical refraction or gooey blending.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string` — Extra classes merged onto the root `svg` element.\n- `frequency?: number` (default: `0.4`) — `baseFrequency` for `feTurbulence`; higher values yield finer-grained noise.\n- `octaves?: number` (default: `6`) — `numOctaves` for `feTurbulence`; more octaves add detail at smaller scales.\n- `slope?: number` (default: `0.15`) — Linear slope on each channel after desaturation; adjusts contrast of the noise.\n- `noiseOpacity?: number` (default: `0.6`) — Opacity of the filled noise layer (`rect`).\n\n### Delivery\nProvide complete drop-in `noise-texture.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

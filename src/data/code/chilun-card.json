@@ -1,0 +1,161 @@
+{
+  "name": "chilun-card",
+  "files": [
+    {
+      "path": "components/chilun/chilun-card.tsx",
+      "filename": "chilun-card.tsx",
+      "content": "\"use client\"\n\nimport React, { useCallback, useEffect, useRef } from \"react\"\nimport {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useReducedMotion,\n  useSpring,\n  type HTMLMotionProps,\n  type MotionStyle,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface ChilunCardBaseProps extends Omit<HTMLMotionProps<\"div\">, \"children\"> {\n  /** The content to be rendered inside the card. */\n  children?: React.ReactNode\n  /** Additional CSS classes to apply to the card. */\n  className?: string\n  /** Size of the gradient effect. */\n  gradientSize?: number\n  /** Start color of the gradient border. */\n  gradientFrom?: string\n  /** End color of the gradient border. */\n  gradientTo?: string\n}\n\ninterface ChilunCardGradientProps extends ChilunCardBaseProps {\n  /** Display mode: gradient or orb effect. */\n  mode?: \"gradient\"\n\n  /** Color of the gradient effect (gradient mode only). */\n  gradientColor?: string\n  /** Opacity of the gradient effect (gradient mode only). */\n  gradientOpacity?: number\n\n  glowFrom?: never\n  glowTo?: never\n  glowAngle?: never\n  glowSize?: never\n  glowBlur?: never\n  glowOpacity?: never\n}\n\ninterface ChilunCardOrbProps extends ChilunCardBaseProps {\n  mode: \"orb\"\n\n  /**\n   * Start color of the orb glow effect (orb mode only).\n   * @default \"#ee4f27\"\n   */\n  glowFrom?: string\n  /**\n   * End color of the orb glow effect (orb mode only).\n   * @default \"#6b21ef\"\n   */\n  glowTo?: string\n  /**\n   * Angle of the orb glow gradient (orb mode only).\n   * @default 90\n   */\n  glowAngle?: number\n  /**\n   * Size of the orb glow effect (orb mode only).\n   * @default 420\n   */\n  glowSize?: number\n  /**\n   * Blur amount of the orb glow effect (orb mode only).\n   * @default 60\n   */\n  glowBlur?: number\n  /**\n   * Opacity of the orb glow effect (orb mode only).\n   * @default 0.9\n   */\n  glowOpacity?: number\n\n  gradientColor?: never\n  gradientOpacity?: never\n}\n\ntype ChilunCardProps = ChilunCardGradientProps | ChilunCardOrbProps\ntype ResetReason = \"enter\" | \"leave\" | \"global\" | \"init\"\n\nfunction isOrbMode(props: ChilunCardProps): props is ChilunCardOrbProps {\n  return props.mode === \"orb\"\n}\n\n/**\n * @param props.onPointerMove - Called when the pointer moves across the card.\n * @param props.onPointerEnter - Called when the pointer enters the card.\n * @param props.onPointerLeave - Called when the pointer leaves the card.\n */\nexport function ChilunCard(props: ChilunCardProps) {\n  const {\n    children,\n    className,\n    gradientSize = 200,\n    gradientColor = \"#262626\",\n    gradientOpacity = 0.8,\n    gradientFrom = \"#9E7AFF\",\n    gradientTo = \"#FE8BBB\",\n    mode = \"gradient\",\n    glowFrom: rawGlowFrom,\n    glowTo: rawGlowTo,\n    glowAngle: rawGlowAngle,\n    glowSize: rawGlowSize,\n    glowBlur: rawGlowBlur,\n    glowOpacity: rawGlowOpacity,\n    style,\n    onPointerMove,\n    onPointerEnter,\n    onPointerLeave,\n    ...rest\n  } = props\n\n  const glowFrom = isOrbMode(props) ? (rawGlowFrom ?? \"#ee4f27\") : \"#ee4f27\"\n  const glowTo = isOrbMode(props) ? (rawGlowTo ?? \"#6b21ef\") : \"#6b21ef\"\n  const glowAngle = isOrbMode(props) ? (rawGlowAngle ?? 90) : 90\n  const glowSize = isOrbMode(props) ? (rawGlowSize ?? 420) : 420\n  const glowBlur = isOrbMode(props) ? (rawGlowBlur ?? 60) : 60\n  const glowOpacity = isOrbMode(props) ? (rawGlowOpacity ?? 0.9) : 0.9\n\n  const prefersReducedMotion = useReducedMotion()\n\n  const mouseX = useMotionValue(-gradientSize)\n  const mouseY = useMotionValue(-gradientSize)\n\n  const orbX = useSpring(mouseX, { stiffness: 250, damping: 30, mass: 0.6 })\n  const orbY = useSpring(mouseY, { stiffness: 250, damping: 30, mass: 0.6 })\n  const orbVisible = useSpring(0, { stiffness: 300, damping: 35 })\n\n  const borderBackground = useMotionTemplate`\n    linear-gradient(var(--color-background) 0 0) padding-box,\n    radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,\n      ${gradientFrom},\n      ${gradientTo},\n      var(--color-border) 100%\n    ) border-box\n  `\n\n  const gradientBackground = useMotionTemplate`\n    radial-gradient(${gradientSize}px circle at ${mouseX}px ${mouseY}px,\n      ${gradientColor},\n      transparent 100%\n    )\n  `\n\n  const modeRef = useRef(mode)\n  const glowOpacityRef = useRef(glowOpacity)\n  const gradientSizeRef = useRef(gradientSize)\n  const prefersReducedMotionRef = useRef(prefersReducedMotion)\n  const detachGlobalListenersRef = useRef<(() => void) | null>(null)\n\n  useEffect(() => {\n    modeRef.current = mode\n  }, [mode])\n\n  useEffect(() => {\n    glowOpacityRef.current = glowOpacity\n  }, [glowOpacity])\n\n  useEffect(() => {\n    gradientSizeRef.current = gradientSize\n  }, [gradientSize])\n\n  useEffect(() => {\n    prefersReducedMotionRef.current = prefersReducedMotion\n  }, [prefersReducedMotion])\n\n  const detachGlobalListeners = useCallback(() => {\n    detachGlobalListenersRef.current?.()\n    detachGlobalListenersRef.current = null\n  }, [])\n\n  const reset = useCallback(\n    (reason: ResetReason = \"leave\") => {\n      if (reason !== \"enter\") {\n        detachGlobalListeners()\n      }\n\n      const currentMode = modeRef.current\n\n      if (currentMode === \"orb\") {\n        if (reason === \"enter\" && !prefersReducedMotionRef.current) {\n          orbVisible.set(glowOpacityRef.current)\n        } else {\n          orbVisible.set(0)\n        }\n        return\n      }\n\n      const off = -gradientSizeRef.current\n      mouseX.set(off)\n      mouseY.set(off)\n    },\n    [detachGlobalListeners, mouseX, mouseY, orbVisible]\n  )\n\n  const attachGlobalListeners = useCallback(() => {\n    if (detachGlobalListenersRef.current) return\n\n    const handleGlobalPointerOut = (e: PointerEvent) => {\n      if (!e.relatedTarget) reset(\"global\")\n    }\n    const handleBlur = () => reset(\"global\")\n    const handleVisibility = () => {\n      if (document.visibilityState !== \"visible\") reset(\"global\")\n    }\n\n    window.addEventListener(\"pointerout\", handleGlobalPointerOut)\n    window.addEventListener(\"blur\", handleBlur)\n    document.addEventListener(\"visibilitychange\", handleVisibility)\n\n    detachGlobalListenersRef.current = () => {\n      window.removeEventListener(\"pointerout\", handleGlobalPointerOut)\n      window.removeEventListener(\"blur\", handleBlur)\n      document.removeEventListener(\"visibilitychange\", handleVisibility)\n    }\n  }, [reset])\n\n  const updatePointerPosition = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      const rect = e.currentTarget.getBoundingClientRect()\n      mouseX.set(e.clientX - rect.left)\n      mouseY.set(e.clientY - rect.top)\n    },\n    [mouseX, mouseY]\n  )\n\n  const handlePointerMove = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      onPointerMove?.(e)\n      if (prefersReducedMotionRef.current) return\n      updatePointerPosition(e)\n    },\n    [onPointerMove, updatePointerPosition]\n  )\n\n  const handlePointerEnter = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      onPointerEnter?.(e)\n      if (prefersReducedMotionRef.current) return\n      updatePointerPosition(e)\n      attachGlobalListeners()\n      if (modeRef.current === \"orb\") {\n        orbVisible.set(glowOpacityRef.current)\n      }\n    },\n    [attachGlobalListeners, onPointerEnter, orbVisible, updatePointerPosition]\n  )\n\n  const handlePointerLeave = useCallback(\n    (e: React.PointerEvent<HTMLDivElement>) => {\n      onPointerLeave?.(e)\n      reset(\"leave\")\n    },\n    [onPointerLeave, reset]\n  )\n\n  useEffect(() => {\n    reset(\"init\")\n    if (prefersReducedMotion) {\n      orbVisible.jump(0)\n    }\n    return detachGlobalListeners\n  }, [detachGlobalListeners, orbVisible, prefersReducedMotion, reset])\n\n  const gradientStyle: MotionStyle & { \"--gradient-opacity\"?: number } = {\n    background: gradientBackground,\n    \"--gradient-opacity\": gradientOpacity,\n  }\n\n  return (\n    <motion.div\n      {...rest}\n      className={cn(\n        \"group focus-visible:ring-ring relative isolate overflow-hidden rounded-[inherit] border border-transparent focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset\",\n        className\n      )}\n      onPointerMove={handlePointerMove}\n      onPointerLeave={handlePointerLeave}\n      onPointerEnter={handlePointerEnter}\n      style={{\n        ...style,\n        background: borderBackground,\n      }}\n    >\n      <div\n        aria-hidden=\"true\"\n        className=\"bg-background absolute inset-px z-20 rounded-[inherit]\"\n      />\n\n      {mode === \"gradient\" && (\n        <motion.div\n          aria-hidden=\"true\"\n          suppressHydrationWarning\n          className=\"pointer-events-none absolute inset-px z-30 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-(--gradient-opacity) motion-reduce:transition-none\"\n          style={gradientStyle}\n        />\n      )}\n\n      {mode === \"orb\" && (\n        <motion.div\n          suppressHydrationWarning\n          aria-hidden=\"true\"\n          className=\"pointer-events-none absolute z-30 mix-blend-multiply dark:mix-blend-screen\"\n          style={{\n            width: glowSize,\n            height: glowSize,\n            x: orbX,\n            y: orbY,\n            translateX: \"-50%\",\n            translateY: \"-50%\",\n            borderRadius: 9999,\n            filter: `blur(${glowBlur}px)`,\n            opacity: orbVisible,\n            background: `linear-gradient(${glowAngle}deg, ${glowFrom}, ${glowTo})`,\n            willChange: \"transform, opacity\",\n          }}\n        />\n      )}\n      <div className=\"relative z-40\">{children}</div>\n    </motion.div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "chilun-card-demo": {
+      "path": "examples/chilun-card-demo.tsx",
+      "filename": "chilun-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { useSyncExternalStore } from \"react\"\nimport { useTheme } from \"next-themes\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\nimport { ChilunCard } from \"@/components/chilun/chilun-card\"\n\nconst emptySubscribe = () => () => {}\n\nexport default function ChilunCardDemo() {\n  const { resolvedTheme } = useTheme()\n  const mounted = useSyncExternalStore(\n    emptySubscribe,\n    () => true,\n    () => false\n  )\n\n  return (\n    <Card className=\"w-full max-w-sm border-none p-0 shadow-none\">\n      <ChilunCard\n        gradientColor={\n          mounted && resolvedTheme === \"dark\" ? \"#262626\" : \"#D9D9D955\"\n        }\n        className=\"p-0\"\n      >\n        <CardHeader className=\"border-border border-b p-4 [.border-b]:pb-4\">\n          <CardTitle>Login</CardTitle>\n          <CardDescription>\n            Enter your credentials to access your account\n          </CardDescription>\n        </CardHeader>\n        <CardContent className=\"p-4\">\n          <form>\n            <div className=\"grid gap-4\">\n              <div className=\"grid gap-2\">\n                <Label htmlFor=\"email\">Email</Label>\n                <Input id=\"email\" type=\"email\" placeholder=\"name@example.com\" />\n              </div>\n              <div className=\"grid gap-2\">\n                <Label htmlFor=\"password\">Password</Label>\n                <Input id=\"password\" type=\"password\" />\n              </div>\n            </div>\n          </form>\n        </CardContent>\n        <CardFooter className=\"border-border border-t p-4 [.border-t]:pt-4\">\n          <Button type=\"button\" className=\"w-full\">\n            Sign In\n          </Button>\n        </CardFooter>\n      </ChilunCard>\n    </Card>\n  )\n}\n"
+    },
+    "chilun-card-demo-2": {
+      "path": "examples/chilun-card-demo2.tsx",
+      "filename": "chilun-card-demo2.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\nimport Link from \"next/link\"\nimport { useTheme } from \"next-themes\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { AvatarCircles } from \"@/components/chilun/avatar-circles\"\nimport { ChilunCard } from \"@/components/chilun/chilun-card\"\n\nexport default function ChilunCardDemo() {\n  const { theme, systemTheme } = useTheme()\n  const [mounted, setMounted] = useState(false)\n\n  useEffect(() => {\n    setMounted(true)\n  }, [])\n\n  const isDark = mounted\n    ? (theme === \"system\" ? systemTheme : theme) === \"dark\"\n    : true\n\n  return (\n    <Card className=\"w-full max-w-sm border-none p-0 shadow-none\">\n      <ChilunCard\n        mode=\"orb\"\n        glowFrom={isDark ? \"#ee4f27\" : \"#E9D5FF\"}\n        glowTo={isDark ? \"#6b21ef\" : \"#FBCFE8\"}\n        className=\"p-0\"\n      >\n        <CardHeader className=\"border-border border-b p-4 [.border-b]:pb-4\">\n          <div className=\"flex items-center gap-3\">\n            <AvatarCircles\n              avatarUrls={[\n                {\n                  imageUrl: \"https://avatars.githubusercontent.com/u/81306489\",\n                  profileUrl: \"https://github.com/Yeom-JinHo\",\n                  alt: \"Yeom JinHo\",\n                },\n              ]}\n            />\n            <div className=\"flex-1\">\n              <CardTitle>Yeom JinHo</CardTitle>\n              <CardDescription className=\"mt-1\">\n                Frontend Developer\n              </CardDescription>\n            </div>\n          </div>\n        </CardHeader>\n        <CardContent className=\"space-y-2 p-4\">\n          <p className=\"text-sm font-medium\">\n            Frontend Developer focused on Interactive UI &amp; Performance\n          </p>\n          <p className=\"text-muted-foreground text-sm leading-relaxed\">\n            I&apos;m passionate about visual presentation and currently focusing\n            on interactive UI.\n          </p>\n        </CardContent>\n        <CardFooter className=\"border-border border-t p-4 [.border-t]:pt-4\">\n          <Button asChild className=\"w-full\">\n            <Link\n              href=\"https://github.com/Yeom-JinHo\"\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n              className=\"flex items-center justify-center gap-2\"\n            >\n              <svg\n                aria-hidden=\"true\"\n                viewBox=\"0 0 438.549 438.549\"\n                className=\"size-4\"\n              >\n                <path\n                  fill=\"currentColor\"\n                  d=\"M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z\"\n                ></path>\n              </svg>\n              View on GitHub\n            </Link>\n          </Button>\n        </CardFooter>\n      </ChilunCard>\n    </Card>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "ChilunCard",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"orb\" | \"gradient\"",
+          "required": false,
+          "description": "Display mode: gradient or orb effect.",
+          "default": "\"gradient\""
+        },
+        {
+          "name": "gradientColor",
+          "type": "string",
+          "required": false,
+          "description": "Color of the gradient effect (gradient mode only).",
+          "default": "\"#262626\""
+        },
+        {
+          "name": "gradientOpacity",
+          "type": "number",
+          "required": false,
+          "description": "Opacity of the gradient effect (gradient mode only).",
+          "default": "0.8"
+        },
+        {
+          "name": "glowFrom",
+          "type": "string",
+          "required": false,
+          "description": "Start color of the orb glow effect (orb mode only).",
+          "default": "\"#ee4f27\""
+        },
+        {
+          "name": "glowTo",
+          "type": "string",
+          "required": false,
+          "description": "End color of the orb glow effect (orb mode only).",
+          "default": "\"#6b21ef\""
+        },
+        {
+          "name": "glowAngle",
+          "type": "number",
+          "required": false,
+          "description": "Angle of the orb glow gradient (orb mode only).",
+          "default": "90"
+        },
+        {
+          "name": "glowSize",
+          "type": "number",
+          "required": false,
+          "description": "Size of the orb glow effect (orb mode only).",
+          "default": "420"
+        },
+        {
+          "name": "glowBlur",
+          "type": "number",
+          "required": false,
+          "description": "Blur amount of the orb glow effect (orb mode only).",
+          "default": "60"
+        },
+        {
+          "name": "glowOpacity",
+          "type": "number",
+          "required": false,
+          "description": "Opacity of the orb glow effect (orb mode only).",
+          "default": "0.9"
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "The content to be rendered inside the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes to apply to the card."
+        },
+        {
+          "name": "gradientSize",
+          "type": "number",
+          "required": false,
+          "description": "Size of the gradient effect.",
+          "default": "200"
+        },
+        {
+          "name": "gradientFrom",
+          "type": "string",
+          "required": false,
+          "description": "Start color of the gradient border.",
+          "default": "\"#9E7AFF\""
+        },
+        {
+          "name": "gradientTo",
+          "type": "string",
+          "required": false,
+          "description": "End color of the gradient border.",
+          "default": "\"#FE8BBB\""
+        },
+        {
+          "name": "style",
+          "type": "MotionStyle",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<HTMLDivElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        },
+        {
+          "name": "onPointerMove",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": "Called when the pointer moves across the card."
+        },
+        {
+          "name": "onPointerEnter",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": "Called when the pointer enters the card."
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": "Called when the pointer leaves the card."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「齿轮聚光卡片（ChilunCard）」组件：聚光灯和渐变高光边框实时跟随鼠标移动的交互卡片。\n\n### 核心机制\n1. 基于 `motion/react`（`useSpring`, `useMotionValue`, `useMotionTemplate`）驱动物理弹簧与状态过渡。\n2. 通过 `getBoundingClientRect()` 实时计算指针相对容器中心的坐标向量，动态驱动偏移、倾斜或光斑定位。\n\n### 关键 Props\n- `mode?: \"orb\" | \"gradient\"`（默认 `\"gradient\"`）\n- `gradientColor?: string`（默认 `\"#262626\"`）\n- `gradientOpacity?: number`（默认 `0.8`）\n- `glowFrom?: string`（默认 `\"#ee4f27\"`）\n- `glowTo?: string`（默认 `\"#6b21ef\"`）\n- `glowAngle?: number`（默认 `90`）\n- `glowSize?: number`（默认 `420`）\n- `glowBlur?: number`（默认 `60`）\n\n### 交付要求\n输出完整可直接运行的 `chilun-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「齿轮聚光卡片（ChilunCard）」：聚光灯和渐变高光边框实时跟随鼠标移动的交互卡片。 核心做法：基于 `motion/react`（`useSpring`, `useMotionValue`, `useMotionTemplate`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Chilun Card\" (ChilunCard) component in React + TypeScript + Tailwind CSS + motion/react: A spotlight effect that follows your mouse cursor and highlights borders on hover.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useSpring`, `useMotionValue`, `useMotionTemplate`).\n2. Tracks pointer position relative to `getBoundingClientRect()` to compute dynamic coordinates, radial masks, or interactive offsets.\n\n### Key Props\n- `mode?: \"orb\" | \"gradient\"` (default: `\"gradient\"`) — Display mode: gradient or orb effect.\n- `gradientColor?: string` (default: `\"#262626\"`) — Color of the gradient effect (gradient mode only).\n- `gradientOpacity?: number` (default: `0.8`) — Opacity of the gradient effect (gradient mode only).\n- `glowFrom?: string` (default: `\"#ee4f27\"`) — Start color of the orb glow effect (orb mode only).\n- `glowTo?: string` (default: `\"#6b21ef\"`) — End color of the orb glow effect (orb mode only).\n- `glowAngle?: number` (default: `90`) — Angle of the orb glow gradient (orb mode only).\n- `glowSize?: number` (default: `420`) — Size of the orb glow effect (orb mode only).\n- `glowBlur?: number` (default: `60`) — Blur amount of the orb glow effect (orb mode only).\n\n### Delivery\nProvide complete drop-in `chilun-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

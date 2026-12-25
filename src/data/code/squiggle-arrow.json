@@ -1,0 +1,24 @@
+{
+  "name": "squiggle-arrow",
+  "files": [
+    {
+      "path": "components/chilun/squiggle-arrow.tsx",
+      "filename": "squiggle-arrow.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\ninterface SquigglyArrowProps {\n  width?: number\n  height?: number\n  strokeWidth?: number\n  className?: string\n  direction?: \"right\" | \"left\" | \"up\" | \"down\"\n  variant?: \"wavy\" | \"bouncy\" | \"smooth\"\n}\n\nexport default function SquigglyArrow({\n  width = 200,\n  height = 100,\n  strokeWidth = 2.5,\n  className,\n  direction = \"right\",\n  variant = \"wavy\",\n}: SquigglyArrowProps) {\n  const paths = {\n    wavy: {\n      body: \"M 15 50 Q 35 35, 55 48 T 95 52 Q 115 48, 135 50 Q 145 52, 155 48\",\n      head: \"M 155 48 Q 147 44, 143 42 M 155 48 Q 148 53, 144 56\",\n    },\n    bouncy: {\n      body: \"M 15 50 Q 45 32, 65 50 Q 85 68, 105 50 Q 125 32, 145 50 Q 152 54, 158 50\",\n      head: \"M 158 50 Q 149 45, 145 43 M 158 50 Q 150 56, 146 59\",\n    },\n    smooth: {\n      body: \"M 15 50 Q 60 38, 100 48 Q 135 56, 158 50\",\n      head: \"M 158 50 Q 149 45, 145 43 M 158 50 Q 150 56, 146 59\",\n    },\n  }\n\n  const rotations = {\n    right: \"rotate(0)\",\n    left: \"rotate(180 100 50)\",\n    down: \"rotate(90 100 50)\",\n    up: \"rotate(-90 100 50)\",\n  }\n\n  const selectedPath = paths[variant]\n  const rotation = rotations[direction]\n\n  return (\n    <svg\n      width={width}\n      height={height}\n      viewBox=\"-10 -10 220 120\"\n      fill=\"none\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      className={cn(\"text-foreground\", className)}\n    >\n      <title>Squiggly arrow</title>\n      <g transform={rotation}>\n        {/* Squiggly arrow body */}\n        <path\n          d={selectedPath.body}\n          stroke=\"currentColor\"\n          strokeWidth={strokeWidth}\n          strokeLinecap=\"round\"\n          fill=\"none\"\n        />\n\n        {/* Arrow head */}\n        <path\n          d={selectedPath.head}\n          stroke=\"currentColor\"\n          strokeWidth={strokeWidth}\n          strokeLinecap=\"round\"\n        />\n      </g>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "squiggle-arrow-demo": {
+      "path": "examples/squiggle-arrow-demo.tsx",
+      "filename": "squiggle-arrow-demo.tsx",
+      "content": "import SquigglyArrow from \"@/components/chilun/squiggle-arrow\"\n\nexport default function SquiggleArrowDemo() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <span className=\"text-sm font-medium text-muted-foreground\">点这里复制提示词</span>\n      <SquigglyArrow width={120} height={60} variant=\"bouncy\" className=\"text-foreground\" />\n      <span className=\"rounded-full bg-foreground px-3.5 py-1.5 text-xs font-medium text-background\">\n        Chilun CTA\n      </span>\n    </div>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「手绘波浪指示箭头（SquiggleArrow）」组件：支持上下左右四个方向与多种手绘曲线风格的引导指向箭头 SVG 组件。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `width?: number`（默认 `200`） — 宽度\n- `height?: number`（默认 `100`） — 高度\n- `strokeWidth?: number`（默认 `2.5`）\n- `className?: string` — 自定义容器类名\n- `direction?: \"right\" | \"left\" | \"up\" | \"down\"`（默认 `\"right\"`） — 运动或展开方向\n- `variant?: \"wavy\" | \"bouncy\" | \"smooth\"`（默认 `\"wavy\"`） — 视觉风格变体\n\n### 交付要求\n输出完整可直接运行的 `squiggle-arrow.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「手绘波浪指示箭头（SquiggleArrow）」：支持上下左右四个方向与多种手绘曲线风格的引导指向箭头 SVG 组件。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Squiggle Arrow\" (SquiggleArrow) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Hand-drawn wavy SVG directional arrow supporting four orientations and organic curve variants.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `width?: number` (default: `200`)\n- `height?: number` (default: `100`)\n- `strokeWidth?: number` (default: `2.5`)\n- `className?: string`\n- `direction?: \"right\" | \"left\" | \"up\" | \"down\"` (default: `\"right\"`)\n- `variant?: \"wavy\" | \"bouncy\" | \"smooth\"` (default: `\"wavy\"`)\n\n### Delivery\nProvide complete drop-in `squiggle-arrow.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

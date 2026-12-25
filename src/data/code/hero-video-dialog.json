@@ -1,0 +1,67 @@
+{
+  "name": "hero-video-dialog",
+  "files": [
+    {
+      "path": "components/chilun/hero-video-dialog.tsx",
+      "filename": "hero-video-dialog.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState } from \"react\"\nimport { Play, XIcon } from \"lucide-react\"\nimport { AnimatePresence, motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype AnimationStyle =\n  | \"from-bottom\"\n  | \"from-center\"\n  | \"from-top\"\n  | \"from-left\"\n  | \"from-right\"\n  | \"fade\"\n  | \"top-in-bottom-out\"\n  | \"left-in-right-out\"\n\ninterface HeroVideoProps {\n  /** Animation style for the dialog. */\n  animationStyle?: AnimationStyle\n  /** URL of the video to be played. */\n  videoSrc: string\n  /** URL of the thumbnail image. */\n  thumbnailSrc: string\n  /** Alt text for the thumbnail image. */\n  thumbnailAlt?: string\n  /** Additional CSS classes for the container. */\n  className?: string\n}\n\nconst animationVariants = {\n  \"from-bottom\": {\n    initial: { y: \"100%\", opacity: 0 },\n    animate: { y: 0, opacity: 1 },\n    exit: { y: \"100%\", opacity: 0 },\n  },\n  \"from-center\": {\n    initial: { scale: 0.5, opacity: 0 },\n    animate: { scale: 1, opacity: 1 },\n    exit: { scale: 0.5, opacity: 0 },\n  },\n  \"from-top\": {\n    initial: { y: \"-100%\", opacity: 0 },\n    animate: { y: 0, opacity: 1 },\n    exit: { y: \"-100%\", opacity: 0 },\n  },\n  \"from-left\": {\n    initial: { x: \"-100%\", opacity: 0 },\n    animate: { x: 0, opacity: 1 },\n    exit: { x: \"-100%\", opacity: 0 },\n  },\n  \"from-right\": {\n    initial: { x: \"100%\", opacity: 0 },\n    animate: { x: 0, opacity: 1 },\n    exit: { x: \"100%\", opacity: 0 },\n  },\n  fade: {\n    initial: { opacity: 0 },\n    animate: { opacity: 1 },\n    exit: { opacity: 0 },\n  },\n  \"top-in-bottom-out\": {\n    initial: { y: \"-100%\", opacity: 0 },\n    animate: { y: 0, opacity: 1 },\n    exit: { y: \"100%\", opacity: 0 },\n  },\n  \"left-in-right-out\": {\n    initial: { x: \"-100%\", opacity: 0 },\n    animate: { x: 0, opacity: 1 },\n    exit: { x: \"100%\", opacity: 0 },\n  },\n}\n\nexport function HeroVideoDialog({\n  animationStyle = \"from-center\",\n  videoSrc,\n  thumbnailSrc,\n  thumbnailAlt = \"Video thumbnail\",\n  className,\n}: HeroVideoProps) {\n  const [isVideoOpen, setIsVideoOpen] = useState(false)\n  const selectedAnimation = animationVariants[animationStyle]\n  const playButtonRef = useRef<HTMLButtonElement>(null)\n  const closeButtonRef = useRef<HTMLButtonElement>(null)\n\n  useEffect(() => {\n    if (!isVideoOpen) return\n    const playButton = playButtonRef.current\n    closeButtonRef.current?.focus()\n    return () => playButton?.focus()\n  }, [isVideoOpen])\n\n  return (\n    <div className={cn(\"relative\", className)}>\n      <button\n        ref={playButtonRef}\n        type=\"button\"\n        aria-label=\"Play video\"\n        className=\"group relative cursor-pointer border-0 bg-transparent p-0\"\n        onClick={() => setIsVideoOpen(true)}\n      >\n        <img\n          src={thumbnailSrc}\n          alt={thumbnailAlt}\n          width={1920}\n          height={1080}\n          className=\"w-full rounded-md border shadow-lg transition-all duration-200 ease-out group-hover:brightness-[0.8]\"\n        />\n        <div className=\"absolute inset-0 flex scale-[0.9] items-center justify-center rounded-2xl transition-all duration-200 ease-out group-hover:scale-100\">\n          <div className=\"bg-primary/10 flex size-28 items-center justify-center rounded-full backdrop-blur-md\">\n            <div\n              className={`from-primary/30 to-primary relative flex size-20 scale-100 items-center justify-center rounded-full bg-linear-to-b shadow-md transition-all duration-200 ease-out group-hover:scale-[1.2]`}\n            >\n              <Play\n                className=\"size-8 scale-100 fill-white text-white transition-transform duration-200 ease-out group-hover:scale-105\"\n                style={{\n                  filter:\n                    \"drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06))\",\n                }}\n              />\n            </div>\n          </div>\n        </div>\n      </button>\n      <AnimatePresence>\n        {isVideoOpen && (\n          <motion.div\n            initial={{ opacity: 0 }}\n            animate={{ opacity: 1 }}\n            role=\"dialog\"\n            aria-label=\"Video\"\n            onKeyDown={(e) => {\n              if (e.key === \"Escape\") setIsVideoOpen(false)\n            }}\n            onClick={() => setIsVideoOpen(false)}\n            exit={{ opacity: 0 }}\n            className=\"fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-md\"\n          >\n            <motion.div\n              {...selectedAnimation}\n              transition={{ type: \"spring\", damping: 30, stiffness: 300 }}\n              className=\"relative mx-4 aspect-video w-full max-w-4xl md:mx-0\"\n            >\n              <motion.button\n                ref={closeButtonRef}\n                type=\"button\"\n                aria-label=\"Close video\"\n                onClick={() => setIsVideoOpen(false)}\n                className=\"absolute -top-16 right-0 rounded-full bg-neutral-900/50 p-2 text-xl text-white ring-1 backdrop-blur-md dark:bg-neutral-100/50 dark:text-black\"\n              >\n                <XIcon className=\"size-5\" />\n              </motion.button>\n              <div className=\"relative isolate z-1 size-full overflow-hidden rounded-2xl border-2 border-white\">\n                <iframe\n                  src={videoSrc}\n                  title=\"Hero Video player\"\n                  className=\"mt-0 size-full rounded-2xl\"\n                  allowFullScreen\n                  allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n                ></iframe>\n              </div>\n            </motion.div>\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "hero-video-dialog-demo": {
+      "path": "examples/hero-video-dialog-demo.tsx",
+      "filename": "hero-video-dialog-demo.tsx",
+      "content": "import { HeroVideoDialog } from \"@/components/chilun/hero-video-dialog\"\n\nexport default function HeroVideoDialogDemo() {\n  return (\n    <div className=\"relative\">\n      <HeroVideoDialog\n        className=\"block dark:hidden\"\n        animationStyle=\"from-center\"\n        videoSrc=\"https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb\"\n        thumbnailSrc=\"https://startup-template-sage.vercel.app/hero-light.png\"\n        thumbnailAlt=\"Hero Video\"\n      />\n      <HeroVideoDialog\n        className=\"hidden dark:block\"\n        animationStyle=\"from-center\"\n        videoSrc=\"https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb\"\n        thumbnailSrc=\"https://startup-template-sage.vercel.app/hero-dark.png\"\n        thumbnailAlt=\"Hero Video\"\n      />\n    </div>\n  )\n}\n"
+    },
+    "hero-video-dialog-demo-top-in-bottom-out": {
+      "path": "examples/hero-video-dialog-demo-top-in-bottom-out.tsx",
+      "filename": "hero-video-dialog-demo-top-in-bottom-out.tsx",
+      "content": "import { HeroVideoDialog } from \"@/components/chilun/hero-video-dialog\"\n\nexport default function HeroVideoDialogDemoTopInBottomOut() {\n  return (\n    <div className=\"relative\">\n      <HeroVideoDialog\n        className=\"block dark:hidden\"\n        animationStyle=\"top-in-bottom-out\"\n        videoSrc=\"https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb\"\n        thumbnailSrc=\"https://startup-template-sage.vercel.app/hero-light.png\"\n        thumbnailAlt=\"Hero Video\"\n      />\n      <HeroVideoDialog\n        className=\"hidden dark:block\"\n        animationStyle=\"top-in-bottom-out\"\n        videoSrc=\"https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb\"\n        thumbnailSrc=\"https://startup-template-sage.vercel.app/hero-dark.png\"\n        thumbnailAlt=\"Hero Video\"\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "HeroVideoDialog",
+      "props": [
+        {
+          "name": "animationStyle",
+          "type": "\"from-bottom\" | \"from-center\" | \"from-top\" | \"from-left\" | \"from-right\" | \"fade\" | \"top-in-bottom-out\" | \"left-in-right-out\"",
+          "required": false,
+          "description": "Animation style for the dialog.",
+          "default": "\"from-center\""
+        },
+        {
+          "name": "videoSrc",
+          "type": "string",
+          "required": true,
+          "description": "URL of the video to be played."
+        },
+        {
+          "name": "thumbnailSrc",
+          "type": "string",
+          "required": true,
+          "description": "URL of the thumbnail image."
+        },
+        {
+          "name": "thumbnailAlt",
+          "type": "string",
+          "required": false,
+          "description": "Alt text for the thumbnail image.",
+          "default": "\"Video thumbnail\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the container."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react + motion/react 实现「视效视频弹窗（HeroVideoDialog）」组件：带多种优雅缩放过渡动画的视频预览卡片与弹窗播放器。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n\n### 关键 Props\n- `animationStyle?: \"from-bottom\" | \"from-center\" | \"from-top\" | \"from-left\" | \"from-right\" | \"fade\" | \"top-in-bottom-out\" | \"left-in-right-out\"`（默认 `\"from-center\"`）\n- `videoSrc: string`\n- `thumbnailSrc: string`\n- `thumbnailAlt?: string`（默认 `\"Video thumbnail\"`）\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `hero-video-dialog.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react + motion/react 实现「视效视频弹窗（HeroVideoDialog）」：带多种优雅缩放过渡动画的视频预览卡片与弹窗播放器。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Hero Video Dialog\" (HeroVideoDialog) component in React + TypeScript + Tailwind CSS + lucide-react + motion/react: A hero video dialog component.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`).\n2. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n\n### Key Props\n- `animationStyle?: \"from-bottom\" | \"from-center\" | \"from-top\" | \"from-left\" | \"from-right\" | \"fade\" | \"top-in-bottom-out\" | \"left-in-right-out\"` (default: `\"from-center\"`) — Animation style for the dialog.\n- `videoSrc: string` — URL of the video to be played.\n- `thumbnailSrc: string` — URL of the thumbnail image.\n- `thumbnailAlt?: string` (default: `\"Video thumbnail\"`) — Alt text for the thumbnail image.\n- `className?: string` — Additional CSS classes for the container.\n\n### Delivery\nProvide complete drop-in `hero-video-dialog.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

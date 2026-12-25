@@ -1,0 +1,24 @@
+{
+  "name": "work-button",
+  "files": [
+    {
+      "path": "components/chilun/work-button.tsx",
+      "filename": "work-button.tsx",
+      "content": "export default function WorkButton() {\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      className=\"group/work relative h-12 overflow-hidden rounded-full bg-purple-950 px-6 text-sm transition-[colors,scale] duration-150 ease-out active:scale-95 motion-reduce:active:scale-100\"\r\n    >\r\n      <span className=\"absolute bottom-0 left-0 h-48 w-full origin-bottom translate-y-full transform overflow-hidden rounded-full bg-white/15 transition-transform duration-300 ease-out group-hover/work:translate-y-14 group-active/work:translate-y-6 group-active/work:bg-white/25\"></span>\r\n      <span className=\"font-semibold text-purple-200\">Work with us</span>\r\n    </button>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "work-button-demo": {
+      "path": "examples/work-button-demo.tsx",
+      "filename": "work-button-demo.tsx",
+      "content": "import WorkButton from \"@/components/chilun/work-button\"\n\nexport default function WorkButtonDemo() {\n  return <WorkButton />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「双层波浪填充按钮（WorkButton）」组件：悬停时柔和填充层自下而上涌入的极简品牌按钮。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `work-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「双层波浪填充按钮（WorkButton）」：悬停时柔和填充层自下而上涌入的极简品牌按钮。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Work Button\" (WorkButton) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Minimal brand button with a layered bottom-up wave fill on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `work-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "text-border-animation",
+  "files": [
+    {
+      "path": "components/chilun/text-border-animation.tsx",
+      "filename": "text-border-animation.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useEffect, useState } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface TextProps {\r\n  /**\r\n   * Text to display\r\n   */\r\n  text: string;\r\n\r\n  className?: string;\r\n}\r\n\r\nexport default function TextBorderAnimation({ text = \"Programming\", className }: TextProps) {\r\n  const [isHoveredIn, setIsHoveredIn] = useState(false);\r\n  const [isHoveredOut, setIsHoveredOut] = useState(false);\r\n\r\n  const handleHover = () => {\r\n    setIsHoveredIn(true);\r\n  };\r\n\r\n  const handleHoverExit = () => {\r\n    setIsHoveredIn(false);\r\n    setIsHoveredOut(true);\r\n  };\r\n\r\n  useEffect(() => {\r\n    if (isHoveredOut) {\r\n      const timer = setTimeout(() => {\r\n        setIsHoveredOut(false);\r\n      }, 300);\r\n\r\n      return () => clearTimeout(timer);\r\n    }\r\n  }, [isHoveredOut]);\r\n\r\n  return (\r\n    <div\r\n      onMouseEnter={handleHover}\r\n      onMouseLeave={handleHoverExit}\r\n      className=\"overflow-hidden\"\r\n      aria-hidden\r\n    >\r\n      <span className={cn(\"text-xl xl:text-5xl font-medium text-foreground\", className)}>\r\n        {text}\r\n      </span>\r\n      <div className=\"relative mt-1 h-1 w-full\">\r\n        <div\r\n          className={cn(\r\n            \"absolute left-0 top-0 h-full w-full bg-yellow-500 transition-transform duration-300\",\r\n            isHoveredIn\r\n              ? \"translate-x-0 transform opacity-100\"\r\n              : \"-translate-x-full transform opacity-0\",\r\n          )}\r\n        ></div>\r\n        <div\r\n          className={cn(\r\n            \"absolute left-0 top-0 h-full w-full translate-x-0 transform bg-yellow-500 opacity-0 transition-transform duration-300\",\r\n            isHoveredOut && \"translate-x-full opacity-100\",\r\n          )}\r\n        ></div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "text-border-animation-demo": {
+      "path": "examples/text-border-animation-demo.tsx",
+      "filename": "text-border-animation-demo.tsx",
+      "content": "import TextBorderAnimation from \"@/components/chilun/text-border-animation\"\n\nexport default function TextBorderAnimationDemo() {\n  return <TextBorderAnimation text=\"齿轮动效提示词\" className=\"text-2xl font-bold\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「文字底边流光扫线（TextBorderAnimation）」组件：悬停时底部高光线条自左向右迅速扫过并收尾的极简链接标题。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string`（默认 `\"Programming\"`） — 展示文本内容\n- `className?: string`（默认 `\"overflow-hidden\"`） — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `text-border-animation.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「文字底边流光扫线（TextBorderAnimation）」：悬停时底部高光线条自左向右迅速扫过并收尾的极简链接标题。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Border Sweep\" (TextBorderAnimation) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Minimalist heading swept left-to-right by a crisp bottom highlight line on hover.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string` (default: `\"Programming\"`)\n- `className?: string` (default: `\"overflow-hidden\"`)\n\n### Delivery\nProvide complete drop-in `text-border-animation.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

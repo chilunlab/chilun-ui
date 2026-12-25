@@ -1,0 +1,93 @@
+{
+  "name": "particles",
+  "files": [
+    {
+      "path": "components/chilun/particles.tsx",
+      "filename": "particles.tsx",
+      "content": "\"use client\"\n\nimport React, {\n  useEffect,\n  useLayoutEffect,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface MousePosition {\n  x: number\n  y: number\n}\n\nfunction MousePosition(): MousePosition {\n  const [mousePosition, setMousePosition] = useState<MousePosition>({\n    x: 0,\n    y: 0,\n  })\n\n  useEffect(() => {\n    const handleMouseMove = (event: MouseEvent) => {\n      setMousePosition({ x: event.clientX, y: event.clientY })\n    }\n\n    window.addEventListener(\"mousemove\", handleMouseMove)\n\n    return () => {\n      window.removeEventListener(\"mousemove\", handleMouseMove)\n    }\n  }, [])\n\n  return mousePosition\n}\n\ninterface ParticlesProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** The class name for the component. */\n  className?: string\n  /** The number of particles. */\n  quantity?: number\n  /** The staticity of the particles. */\n  staticity?: number\n  /** The ease of the particles. */\n  ease?: number\n  /** The size of the particles. */\n  size?: number\n  /** Whether to refresh the particles. */\n  refresh?: boolean\n  /** The color of the particles. */\n  color?: string\n  /** The x velocity of the particles. */\n  vx?: number\n  /** The y velocity of the particles. */\n  vy?: number\n}\n\nfunction hexToRgb(hex: string): number[] {\n  hex = hex.replace(\"#\", \"\")\n\n  if (hex.length === 3) {\n    hex = hex\n      .split(\"\")\n      .map((char) => char + char)\n      .join(\"\")\n  }\n\n  const hexInt = parseInt(hex, 16)\n  const red = (hexInt >> 16) & 255\n  const green = (hexInt >> 8) & 255\n  const blue = hexInt & 255\n  return [red, green, blue]\n}\n\ntype Circle = {\n  x: number\n  y: number\n  translateX: number\n  translateY: number\n  size: number\n  alpha: number\n  targetAlpha: number\n  dx: number\n  dy: number\n  magnetism: number\n}\n\nexport const Particles: React.FC<ParticlesProps> = ({\n  className = \"\",\n  quantity = 100,\n  staticity = 50,\n  ease = 50,\n  size = 0.4,\n  refresh = false,\n  color = \"#ffffff\",\n  vx = 0,\n  vy = 0,\n  ...props\n}) => {\n  const canvasRef = useRef<HTMLCanvasElement>(null)\n  const canvasContainerRef = useRef<HTMLDivElement>(null)\n  const context = useRef<CanvasRenderingContext2D | null>(null)\n  const circles = useRef<Circle[]>([])\n  const mousePosition = MousePosition()\n  const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 })\n  const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 })\n  const dpr = typeof window !== \"undefined\" ? window.devicePixelRatio : 1\n  const rafID = useRef<number | null>(null)\n  const resizeTimeout = useRef<NodeJS.Timeout | null>(null)\n  const initCanvasRef = useRef<() => void>(() => {})\n  const onMouseMoveRef = useRef<() => void>(() => {})\n  const animateRef = useRef<() => void>(() => {})\n\n  useEffect(() => {\n    if (canvasRef.current) {\n      context.current = canvasRef.current.getContext(\"2d\")\n    }\n    initCanvasRef.current()\n    animateRef.current()\n\n    const handleResize = () => {\n      if (resizeTimeout.current) {\n        clearTimeout(resizeTimeout.current)\n      }\n      resizeTimeout.current = setTimeout(() => {\n        initCanvasRef.current()\n      }, 200)\n    }\n\n    window.addEventListener(\"resize\", handleResize)\n\n    return () => {\n      if (rafID.current != null) {\n        window.cancelAnimationFrame(rafID.current)\n      }\n      if (resizeTimeout.current) {\n        clearTimeout(resizeTimeout.current)\n      }\n      window.removeEventListener(\"resize\", handleResize)\n    }\n  }, [color])\n\n  useEffect(() => {\n    onMouseMoveRef.current()\n  }, [mousePosition.x, mousePosition.y])\n\n  useEffect(() => {\n    initCanvasRef.current()\n  }, [refresh])\n\n  const initCanvas = () => {\n    resizeCanvas()\n    drawParticles()\n  }\n\n  const onMouseMove = () => {\n    if (canvasRef.current) {\n      const rect = canvasRef.current.getBoundingClientRect()\n      const { w, h } = canvasSize.current\n      const x = mousePosition.x - rect.left - w / 2\n      const y = mousePosition.y - rect.top - h / 2\n      const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2\n      if (inside) {\n        mouse.current.x = x\n        mouse.current.y = y\n      }\n    }\n  }\n\n  const resizeCanvas = () => {\n    if (canvasContainerRef.current && canvasRef.current && context.current) {\n      canvasSize.current.w = canvasContainerRef.current.offsetWidth\n      canvasSize.current.h = canvasContainerRef.current.offsetHeight\n\n      canvasRef.current.width = canvasSize.current.w * dpr\n      canvasRef.current.height = canvasSize.current.h * dpr\n      canvasRef.current.style.width = `${canvasSize.current.w}px`\n      canvasRef.current.style.height = `${canvasSize.current.h}px`\n      context.current.scale(dpr, dpr)\n\n      // Clear existing particles and create new ones with exact quantity\n      circles.current = []\n      for (let i = 0; i < quantity; i++) {\n        const circle = circleParams()\n        drawCircle(circle)\n      }\n    }\n  }\n\n  const circleParams = (): Circle => {\n    const x = Math.floor(Math.random() * canvasSize.current.w)\n    const y = Math.floor(Math.random() * canvasSize.current.h)\n    const translateX = 0\n    const translateY = 0\n    const pSize = Math.floor(Math.random() * 2) + size\n    const alpha = 0\n    const targetAlpha = parseFloat((Math.random() * 0.6 + 0.1).toFixed(1))\n    const dx = (Math.random() - 0.5) * 0.1\n    const dy = (Math.random() - 0.5) * 0.1\n    const magnetism = 0.1 + Math.random() * 4\n    return {\n      x,\n      y,\n      translateX,\n      translateY,\n      size: pSize,\n      alpha,\n      targetAlpha,\n      dx,\n      dy,\n      magnetism,\n    }\n  }\n\n  const rgb = hexToRgb(color)\n\n  const drawCircle = (circle: Circle, update = false) => {\n    if (context.current) {\n      const { x, y, translateX, translateY, size, alpha } = circle\n      context.current.translate(translateX, translateY)\n      context.current.beginPath()\n      context.current.arc(x, y, size, 0, 2 * Math.PI)\n      context.current.fillStyle = `rgba(${rgb.join(\", \")}, ${alpha})`\n      context.current.fill()\n      context.current.setTransform(dpr, 0, 0, dpr, 0, 0)\n\n      if (!update) {\n        circles.current.push(circle)\n      }\n    }\n  }\n\n  const clearContext = () => {\n    if (context.current) {\n      context.current.clearRect(\n        0,\n        0,\n        canvasSize.current.w,\n        canvasSize.current.h\n      )\n    }\n  }\n\n  const drawParticles = () => {\n    clearContext()\n    const particleCount = quantity\n    for (let i = 0; i < particleCount; i++) {\n      const circle = circleParams()\n      drawCircle(circle)\n    }\n  }\n\n  const remapValue = (\n    value: number,\n    start1: number,\n    end1: number,\n    start2: number,\n    end2: number\n  ): number => {\n    const remapped =\n      ((value - start1) * (end2 - start2)) / (end1 - start1) + start2\n    return remapped > 0 ? remapped : 0\n  }\n\n  const animate = () => {\n    clearContext()\n    circles.current.forEach((circle: Circle, i: number) => {\n      // Handle the alpha value\n      const edge = [\n        circle.x + circle.translateX - circle.size, // distance from left edge\n        canvasSize.current.w - circle.x - circle.translateX - circle.size, // distance from right edge\n        circle.y + circle.translateY - circle.size, // distance from top edge\n        canvasSize.current.h - circle.y - circle.translateY - circle.size, // distance from bottom edge\n      ]\n      const closestEdge = edge.reduce((a, b) => Math.min(a, b))\n      const remapClosestEdge = parseFloat(\n        remapValue(closestEdge, 0, 20, 0, 1).toFixed(2)\n      )\n      if (remapClosestEdge > 1) {\n        circle.alpha += 0.02\n        if (circle.alpha > circle.targetAlpha) {\n          circle.alpha = circle.targetAlpha\n        }\n      } else {\n        circle.alpha = circle.targetAlpha * remapClosestEdge\n      }\n      circle.x += circle.dx + vx\n      circle.y += circle.dy + vy\n      circle.translateX +=\n        (mouse.current.x / (staticity / circle.magnetism) - circle.translateX) /\n        ease\n      circle.translateY +=\n        (mouse.current.y / (staticity / circle.magnetism) - circle.translateY) /\n        ease\n\n      drawCircle(circle, true)\n\n      // circle gets out of the canvas\n      if (\n        circle.x < -circle.size ||\n        circle.x > canvasSize.current.w + circle.size ||\n        circle.y < -circle.size ||\n        circle.y > canvasSize.current.h + circle.size\n      ) {\n        // remove the circle from the array\n        circles.current.splice(i, 1)\n        // create a new circle\n        const newCircle = circleParams()\n        drawCircle(newCircle)\n      }\n    })\n    rafID.current = window.requestAnimationFrame(animateRef.current)\n  }\n\n  // Layout effects run before the passive effects above that call these.\n  useLayoutEffect(() => {\n    initCanvasRef.current = initCanvas\n    onMouseMoveRef.current = onMouseMove\n    animateRef.current = animate\n  })\n\n  return (\n    <div\n      className={cn(\"pointer-events-none\", className)}\n      ref={canvasContainerRef}\n      aria-hidden=\"true\"\n      {...props}\n    >\n      <canvas ref={canvasRef} className=\"size-full\" />\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "particles-demo": {
+      "path": "examples/particles-demo.tsx",
+      "filename": "particles-demo.tsx",
+      "content": "\"use client\"\n\nimport { useTheme } from \"next-themes\"\n\nimport { Particles } from \"@/components/chilun/particles\"\n\nexport default function ParticlesDemo() {\n  const { resolvedTheme } = useTheme()\n  const color = resolvedTheme === \"dark\" ? \"#ffffff\" : \"#000000\"\n\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <span className=\"pointer-events-none z-10 text-center text-8xl leading-none font-semibold whitespace-pre-wrap\">\n        Particles\n      </span>\n      <Particles\n        className=\"absolute inset-0 z-0\"\n        quantity={100}\n        ease={80}\n        color={color}\n        refresh\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Particles",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name for the component.",
+          "default": "\"\""
+        },
+        {
+          "name": "quantity",
+          "type": "number",
+          "required": false,
+          "description": "The number of particles.",
+          "default": "100"
+        },
+        {
+          "name": "staticity",
+          "type": "number",
+          "required": false,
+          "description": "The staticity of the particles.",
+          "default": "50"
+        },
+        {
+          "name": "ease",
+          "type": "number",
+          "required": false,
+          "description": "The ease of the particles.",
+          "default": "50"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "description": "The size of the particles.",
+          "default": "0.4"
+        },
+        {
+          "name": "refresh",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to refresh the particles.",
+          "default": "false"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "The color of the particles.",
+          "default": "\"#ffffff\""
+        },
+        {
+          "name": "vx",
+          "type": "number",
+          "required": false,
+          "description": "The x velocity of the particles.",
+          "default": "0"
+        },
+        {
+          "name": "vy",
+          "type": "number",
+          "required": false,
+          "description": "The y velocity of the particles.",
+          "default": "0"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「交互式星空粒子（Particles）」组件：响应鼠标引力与视差偏移的 Canvas 动态悬浮粒子场。\n\n### 核心机制\n1. 使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。\n2. 通过 `getBoundingClientRect()` 实时计算指针相对容器中心的坐标向量，动态驱动偏移、倾斜或光斑定位。\n\n### 关键 Props\n- `className?: string`（默认 `\"\"`） — 自定义容器类名\n- `quantity?: number`（默认 `100`） — 粒子或元素数量\n- `staticity?: number`（默认 `50`）\n- `ease?: number`（默认 `50`）\n- `size?: number`（默认 `0.4`） — 元素或光束尺寸\n- `refresh?: boolean`（默认 `false`）\n- `color?: string`（默认 `\"#ffffff\"`） — 主色调\n- `vx?: number`（默认 `0`）\n\n### 交付要求\n输出完整可直接运行的 `particles.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「交互式星空粒子（Particles）」：响应鼠标引力与视差偏移的 Canvas 动态悬浮粒子场。 核心做法：使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Particles\" (Particles) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing interactive particle effects.\n\n### Core Mechanics\n1. Draws real-time frames on an HTML5 2D `<canvas>` scaled by `devicePixelRatio` inside a `requestAnimationFrame` loop, updating automatically on resize.\n2. Tracks pointer position relative to `getBoundingClientRect()` to compute dynamic coordinates, radial masks, or interactive offsets.\n\n### Key Props\n- `className?: string` (default: `\"\"`) — The class name for the component.\n- `quantity?: number` (default: `100`) — The number of particles.\n- `staticity?: number` (default: `50`) — The staticity of the particles.\n- `ease?: number` (default: `50`) — The ease of the particles.\n- `size?: number` (default: `0.4`) — The size of the particles.\n- `refresh?: boolean` (default: `false`) — Whether to refresh the particles.\n- `color?: string` (default: `\"#ffffff\"`) — The color of the particles.\n- `vx?: number` (default: `0`) — The x velocity of the particles.\n\n### Delivery\nProvide complete drop-in `particles.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

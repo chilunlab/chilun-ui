@@ -1,0 +1,94 @@
+{
+  "name": "bento-grid",
+  "files": [
+    {
+      "path": "components/chilun/bento-grid.tsx",
+      "filename": "bento-grid.tsx",
+      "content": "import { type ComponentPropsWithoutRef, type ReactNode } from \"react\"\nimport { ArrowRightIcon } from \"@radix-ui/react-icons\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Button } from \"@/components/ui/button\"\n\ninterface BentoGridProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** The `BentoCard` elements rendered inside the grid. */\n  children: ReactNode\n  /** Additional CSS classes for the grid container. */\n  className?: string\n}\n\ninterface BentoCardProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** The heading title of the card. */\n  name: string\n  /** Additional CSS classes for sizing and placement. */\n  className?: string\n  /** Background visual rendered behind the card content. */\n  background: ReactNode\n  /** Icon component rendered above the title. */\n  Icon: React.ElementType\n  /** Supporting copy displayed below the title. */\n  description: string\n  /** Destination URL for the call-to-action link. */\n  href: string\n  /** Label for the call-to-action link. */\n  cta: string\n}\n\nconst BentoGrid = ({ children, className, ...props }: BentoGridProps) => {\n  return (\n    <div\n      className={cn(\n        \"grid w-full auto-rows-[22rem] grid-cols-3 gap-4\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n}\n\nconst BentoCard = ({\n  name,\n  className,\n  background,\n  Icon,\n  description,\n  href,\n  cta,\n  ...props\n}: BentoCardProps) => (\n  <div\n    className={cn(\n      \"group relative col-span-3 flex flex-col justify-between overflow-hidden rounded-xl\",\n      // light styles\n      \"bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]\",\n      // dark styles\n      \"dark:bg-background transform-gpu dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset] dark:[border:1px_solid_rgba(255,255,255,.1)]\",\n      className\n    )}\n    {...props}\n  >\n    <div>{background}</div>\n    <div className=\"p-4\">\n      <div className=\"pointer-events-none z-10 flex transform-gpu flex-col gap-1 transition-all duration-300 motion-reduce:transition-none lg:group-focus-within:-translate-y-10 lg:group-hover:-translate-y-10\">\n        <Icon\n          aria-hidden=\"true\"\n          className=\"h-12 w-12 origin-left transform-gpu text-neutral-700 transition-all duration-300 ease-in-out group-focus-within:scale-75 group-hover:scale-75 motion-reduce:transition-none motion-reduce:group-focus-within:scale-100 motion-reduce:group-hover:scale-100\"\n        />\n        <h3 className=\"text-xl font-semibold text-neutral-700 dark:text-neutral-300\">\n          {name}\n        </h3>\n        <p className=\"max-w-lg text-neutral-400\">{description}</p>\n      </div>\n\n      <div\n        className={cn(\n          \"pointer-events-none flex w-full translate-y-0 transform-gpu flex-row items-center transition-all duration-300 motion-reduce:transition-none lg:absolute lg:bottom-0 lg:left-0 lg:z-10 lg:translate-y-10 lg:p-4 lg:opacity-0 lg:group-focus-within:translate-y-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-y-0 lg:group-hover:opacity-100\"\n        )}\n      >\n        <Button\n          variant=\"link\"\n          asChild\n          size=\"sm\"\n          className=\"pointer-events-auto p-0\"\n        >\n          <a href={href}>\n            {cta}\n            <ArrowRightIcon\n              aria-hidden=\"true\"\n              className=\"ms-2 h-4 w-4 rtl:rotate-180\"\n            />\n          </a>\n        </Button>\n      </div>\n    </div>\n\n    <div className=\"pointer-events-none absolute inset-0 transform-gpu transition-all duration-300 group-focus-within:bg-black/3 group-hover:bg-black/3 motion-reduce:transition-none group-focus-within:dark:bg-neutral-800/10 group-hover:dark:bg-neutral-800/10\" />\n  </div>\n)\n\nexport { BentoCard, BentoGrid }\n"
+    }
+  ],
+  "demos": {
+    "bento-demo": {
+      "path": "examples/bento-demo.tsx",
+      "filename": "bento-demo.tsx",
+      "content": "import { CalendarIcon, FileTextIcon } from \"@radix-ui/react-icons\"\nimport { BellIcon, Share2Icon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { Calendar } from \"@/components/ui/calendar\"\nimport AnimatedBeamMultipleOutputDemo from \"@/examples/animated-beam-multiple-outputs\"\nimport AnimatedListDemo from \"@/examples/animated-list-demo\"\nimport { BentoCard, BentoGrid } from \"@/components/chilun/bento-grid\"\nimport { Marquee } from \"@/components/chilun/marquee\"\n\nconst files = [\n  {\n    name: \"bitcoin.pdf\",\n    body: \"Bitcoin is a cryptocurrency invented in 2008 by an unknown person or group of people using the name Satoshi Nakamoto.\",\n  },\n  {\n    name: \"finances.xlsx\",\n    body: \"A spreadsheet or worksheet is a file made of rows and columns that help sort data, arrange data easily, and calculate numerical data.\",\n  },\n  {\n    name: \"logo.svg\",\n    body: \"Scalable Vector Graphics is an Extensible Markup Language-based vector image format for two-dimensional graphics with support for interactivity and animation.\",\n  },\n  {\n    name: \"keys.gpg\",\n    body: \"GPG keys are used to encrypt and decrypt email, files, directories, and whole disk partitions and to authenticate messages.\",\n  },\n  {\n    name: \"seed.txt\",\n    body: \"A seed phrase, seed recovery phrase or backup seed phrase is a list of words which store all the information needed to recover Bitcoin funds on-chain.\",\n  },\n]\n\nconst features = [\n  {\n    Icon: FileTextIcon,\n    name: \"Save your files\",\n    description: \"We automatically save your files as you type.\",\n    href: \"#\",\n    cta: \"Learn more\",\n    className: \"col-span-3 lg:col-span-1\",\n    background: (\n      <Marquee\n        pauseOnHover\n        className=\"absolute top-10 [mask-image:linear-gradient(to_top,transparent_40%,#000_100%)] [--duration:20s]\"\n      >\n        {files.map((f, idx) => (\n          <figure\n            key={idx}\n            className={cn(\n              \"relative w-32 cursor-pointer overflow-hidden rounded-xl border p-4\",\n              \"border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]\",\n              \"dark:border-gray-50/[.1] dark:bg-gray-50/[.10] dark:hover:bg-gray-50/[.15]\",\n              \"transform-gpu blur-[1px] transition-all duration-300 ease-out hover:blur-none\"\n            )}\n          >\n            <div className=\"flex flex-row items-center gap-2\">\n              <div className=\"flex flex-col\">\n                <figcaption className=\"text-sm font-medium dark:text-white\">\n                  {f.name}\n                </figcaption>\n              </div>\n            </div>\n            <blockquote className=\"mt-2 text-xs\">{f.body}</blockquote>\n          </figure>\n        ))}\n      </Marquee>\n    ),\n  },\n  {\n    Icon: BellIcon,\n    name: \"Notifications\",\n    description: \"Get notified when something happens.\",\n    href: \"#\",\n    cta: \"Learn more\",\n    className: \"col-span-3 lg:col-span-2\",\n    background: (\n      <AnimatedListDemo className=\"absolute top-4 right-2 h-[300px] w-full scale-75 border-none [mask-image:linear-gradient(to_top,transparent_10%,#000_100%)] transition-all duration-300 ease-out group-hover:scale-90\" />\n    ),\n  },\n  {\n    Icon: Share2Icon,\n    name: \"Integrations\",\n    description: \"Supports 100+ integrations and counting.\",\n    href: \"#\",\n    cta: \"Learn more\",\n    className: \"col-span-3 lg:col-span-2\",\n    background: (\n      <AnimatedBeamMultipleOutputDemo className=\"absolute top-4 right-2 h-[300px] border-none [mask-image:linear-gradient(to_top,transparent_10%,#000_100%)] transition-all duration-300 ease-out group-hover:scale-105\" />\n    ),\n  },\n  {\n    Icon: CalendarIcon,\n    name: \"Calendar\",\n    description: \"Use the calendar to filter your files by date.\",\n    className: \"col-span-3 lg:col-span-1\",\n    href: \"#\",\n    cta: \"Learn more\",\n    background: (\n      <Calendar\n        mode=\"single\"\n        selected={new Date(2022, 4, 11, 0, 0, 0)}\n        className=\"absolute top-10 right-0 origin-top scale-75 rounded-md border [mask-image:linear-gradient(to_top,transparent_40%,#000_100%)] transition-all duration-300 ease-out group-hover:scale-90\"\n      />\n    ),\n  },\n]\n\nexport default function BentoDemo() {\n  return (\n    <BentoGrid>\n      {features.map((feature, idx) => (\n        <BentoCard key={idx} {...feature} />\n      ))}\n    </BentoGrid>\n  )\n}\n"
+    },
+    "bento-demo-vertical": {
+      "path": "examples/bento-demo-vertical.tsx",
+      "filename": "bento-demo-vertical.tsx",
+      "content": "import {\n  BellIcon,\n  CalendarIcon,\n  FileTextIcon,\n  GlobeIcon,\n  InputIcon,\n} from \"@radix-ui/react-icons\"\n\nimport { BentoCard, BentoGrid } from \"@/components/chilun/bento-grid\"\n\nconst features = [\n  {\n    Icon: FileTextIcon,\n    name: \"Save your files\",\n    description: \"We automatically save your files as you type.\",\n    href: \"/\",\n    cta: \"Learn more\",\n    background: (\n      <img alt=\"\" className=\"absolute -top-20 -right-20 opacity-60\" />\n    ),\n    className: \"lg:row-start-1 lg:row-end-4 lg:col-start-2 lg:col-end-3\",\n  },\n  {\n    Icon: InputIcon,\n    name: \"Full text search\",\n    description: \"Search through all your files in one place.\",\n    href: \"/\",\n    cta: \"Learn more\",\n    background: (\n      <img alt=\"\" className=\"absolute -top-20 -right-20 opacity-60\" />\n    ),\n    className: \"lg:col-start-1 lg:col-end-2 lg:row-start-1 lg:row-end-3\",\n  },\n  {\n    Icon: GlobeIcon,\n    name: \"Multilingual\",\n    description: \"Supports 100+ languages and counting.\",\n    href: \"/\",\n    cta: \"Learn more\",\n    background: (\n      <img alt=\"\" className=\"absolute -top-20 -right-20 opacity-60\" />\n    ),\n    className: \"lg:col-start-1 lg:col-end-2 lg:row-start-3 lg:row-end-4\",\n  },\n  {\n    Icon: CalendarIcon,\n    name: \"Calendar\",\n    description: \"Use the calendar to filter your files by date.\",\n    href: \"/\",\n    cta: \"Learn more\",\n    background: (\n      <img alt=\"\" className=\"absolute -top-20 -right-20 opacity-60\" />\n    ),\n    className: \"lg:col-start-3 lg:col-end-3 lg:row-start-1 lg:row-end-2\",\n  },\n  {\n    Icon: BellIcon,\n    name: \"Notifications\",\n    description:\n      \"Get notified when someone shares a file or mentions you in a comment.\",\n    href: \"/\",\n    cta: \"Learn more\",\n    background: (\n      <img alt=\"\" className=\"absolute -top-20 -right-20 opacity-60\" />\n    ),\n    className: \"lg:col-start-3 lg:col-end-3 lg:row-start-2 lg:row-end-4\",\n  },\n]\n\nexport default function BentoDemo() {\n  return (\n    <BentoGrid className=\"lg:grid-rows-3\">\n      {features.map((feature) => (\n        <BentoCard key={feature.name} {...feature} />\n      ))}\n    </BentoGrid>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "BentoCard",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The heading title of the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for sizing and placement."
+        },
+        {
+          "name": "background",
+          "type": "ReactNode",
+          "required": true,
+          "description": "Background visual rendered behind the card content."
+        },
+        {
+          "name": "Icon",
+          "type": "ElementType<any, keyof JSX.IntrinsicElements>",
+          "required": true,
+          "description": "Icon component rendered above the title."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true,
+          "description": "Supporting copy displayed below the title."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": "Destination URL for the call-to-action link."
+        },
+        {
+          "name": "cta",
+          "type": "string",
+          "required": true,
+          "description": "Label for the call-to-action link."
+        }
+      ]
+    },
+    {
+      "exportName": "BentoGrid",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The `BentoCard` elements rendered inside the grid."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the grid container."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + @radix-ui 实现「便当盒网格布局（BentoCard）」组件：现代感 Bento 卡片网格布局，适合展示产品核心卖点。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `name: string`\n- `className?: string` — 自定义容器类名\n- `background: ReactNode`\n- `Icon: ElementType<any, keyof JSX.IntrinsicElements>`\n- `description: string`\n- `href: string`\n- `cta: string`\n\n### 交付要求\n输出完整可直接运行的 `bento-grid.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + @radix-ui 实现「便当盒网格布局（BentoCard）」：现代感 Bento 卡片网格布局，适合展示产品核心卖点。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Bento Grid\" (BentoCard) component in React + TypeScript + Tailwind CSS + @radix-ui: A bento grid layout for showcasing features.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `name: string` — The heading title of the card.\n- `className?: string` — Additional CSS classes for sizing and placement.\n- `background: ReactNode` — Background visual rendered behind the card content.\n- `Icon: ElementType<any, keyof JSX.IntrinsicElements>` — Icon component rendered above the title.\n- `description: string` — Supporting copy displayed below the title.\n- `href: string` — Destination URL for the call-to-action link.\n- `cta: string` — Label for the call-to-action link.\n\n### Delivery\nProvide complete drop-in `bento-grid.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "backlight",
+  "files": [
+    {
+      "path": "components/chilun/backlight.tsx",
+      "filename": "backlight.tsx",
+      "content": "import { useId, type ReactElement } from \"react\"\n\ntype BacklightProps = {\n  /** The video, image, or SVG element to apply the backlight effect to. */\n  children?: ReactElement\n  /** Additional class names for the wrapper div. */\n  className?: string\n  /** The blur intensity of the backlight glow effect. */\n  blur?: number\n}\n\nexport function Backlight({ blur = 20, children, className }: BacklightProps) {\n  const id = useId()\n\n  return (\n    <div className={className}>\n      <svg width=\"0\" height=\"0\" aria-hidden=\"true\">\n        <filter id={id} y=\"-50%\" x=\"-50%\" width=\"200%\" height=\"200%\">\n          <feGaussianBlur\n            in=\"SourceGraphic\"\n            stdDeviation={blur}\n            result=\"blurred\"\n          ></feGaussianBlur>\n          <feColorMatrix\n            type=\"saturate\"\n            in=\"blurred\"\n            values=\"4\"\n          ></feColorMatrix>\n          <feComposite in=\"SourceGraphic\" operator=\"over\"></feComposite>\n        </filter>\n      </svg>\n\n      <div style={{ filter: `url(#${id})` }}>{children}</div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "backlight-video-demo": {
+      "path": "examples/backlight-video-demo.tsx",
+      "filename": "backlight-video-demo.tsx",
+      "content": "import { Backlight } from \"@/components/chilun/backlight\"\n\nexport default function BacklightVideoDemo() {\n  return (\n    <Backlight blur={40} className=\"w-full\">\n      <iframe\n        className=\"mx-auto aspect-video w-full max-w-lg\"\n        src=\"https://www.youtube.com/embed/9CJLtzzUphU\"\n        title=\"Gradient Loop Background\"\n        allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\"\n        referrerPolicy=\"strict-origin-when-cross-origin\"\n        allowFullScreen\n      ></iframe>\n    </Backlight>\n  )\n}\n"
+    },
+    "backlight-image-demo": {
+      "path": "examples/backlight-image-demo.tsx",
+      "filename": "backlight-image-demo.tsx",
+      "content": "import { Backlight } from \"@/components/chilun/backlight\"\n\nexport default function BacklightImageDemo() {\n  return (\n    <Backlight className=\"w-full\">\n      <img\n        className=\"mx-auto h-auto w-full max-w-lg rounded-xl\"\n        src={\n          \"https://plus.unsplash.com/premium_photo-1672201106204-58e9af7a2888?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D\"\n        }\n        alt=\"fancy gradient background\"\n      />\n    </Backlight>\n  )\n}\n"
+    },
+    "backlight-svg-demo": {
+      "path": "examples/backlight-svg-demo.tsx",
+      "filename": "backlight-svg-demo.tsx",
+      "content": "import { Backlight } from \"@/components/chilun/backlight\"\n\nexport default function BacklightSVGDemo() {\n  return (\n    <Backlight blur={5}>\n      <div className=\"flex max-w-lg gap-16\">\n        <svg className=\"h-16 w-16\" viewBox=\"0 0 256 256\" fill=\"none\">\n          <rect\n            width=\"256\"\n            height=\"256\"\n            rx=\"128\"\n            fill=\"url(#chilun__paint0_linear_601_4643)\"\n          />\n          <rect\n            width=\"256\"\n            height=\"256\"\n            rx=\"128\"\n            fill=\"url(#chilun__paint1_linear_601_4643)\"\n          />\n          <path\n            d=\"M128 60L140 76L160 72L166 91L185 96L182 116L197 128L182 140L185 160L166 165L160 184L140 180L128 196L116 180L96 184L90 165L71 160L74 140L59 128L74 116L71 96L90 91L96 72L116 76L128 60ZM128 100C112.536 100 100 112.536 100 128C100 143.464 112.536 156 128 156C143.464 156 156 143.464 156 128C156 112.536 143.464 100 128 100Z\"\n            fill=\"white\"\n            fillRule=\"evenodd\"\n            clipRule=\"evenodd\"\n          />\n          <defs>\n            <linearGradient\n              id=\"chilun__paint0_linear_601_4643\"\n              x1=\"128\"\n              y1=\"0\"\n              x2=\"128\"\n              y2=\"256\"\n              gradientUnits=\"userSpaceOnUse\"\n            >\n              <stop stopColor=\"#3B82F6\" />\n              <stop offset=\"1\" stopColor=\"#6366F1\" />\n            </linearGradient>\n            <linearGradient\n              id=\"chilun__paint1_linear_601_4643\"\n              x1=\"78\"\n              y1=\"0\"\n              x2=\"236\"\n              y2=\"256\"\n              gradientUnits=\"userSpaceOnUse\"\n            >\n              <stop stopColor=\"#38BDF8\" />\n              <stop offset=\"0.5\" stopColor=\"#818CF8\" />\n              <stop offset=\"1\" stopColor=\"#C084FC\" />\n            </linearGradient>\n          </defs>\n        </svg>\n        <svg\n          className=\"h-16 w-16\"\n          preserveAspectRatio=\"xMidYMid\"\n          viewBox=\"0 -25 256 256\"\n        >\n          <path\n            fill=\"#EA4335\"\n            d=\"m170.252 56.819 22.253-22.253 1.483-9.37C153.437-11.677 88.976-7.496 52.42 33.92 42.267 45.423 34.734 59.764 30.717 74.573l7.97-1.123 44.505-7.34 3.436-3.513c19.797-21.742 53.27-24.667 76.128-6.168l7.496.39Z\"\n          />\n          <path\n            fill=\"#4285F4\"\n            d=\"M224.205 73.918a100.249 100.249 0 0 0-30.217-48.722l-31.232 31.232a55.515 55.515 0 0 1 20.379 44.037v5.544c15.35 0 27.797 12.445 27.797 27.796 0 15.352-12.446 27.485-27.797 27.485h-55.671l-5.466 5.934v33.34l5.466 5.231h55.67c39.93.311 72.553-31.494 72.864-71.424a72.303 72.303 0 0 0-31.793-60.453\"\n          />\n          <path\n            fill=\"#34A853\"\n            d=\"M71.87 205.796h55.593V161.29H71.87a27.275 27.275 0 0 1-11.399-2.498l-7.887 2.42-22.409 22.253-1.952 7.574c12.567 9.489 27.9 14.825 43.647 14.757\"\n          />\n          <path\n            fill=\"#FBBC05\"\n            d=\"M71.87 61.425C31.94 61.664-.237 94.228.001 134.159a72.301 72.301 0 0 0 28.222 56.88l32.248-32.246c-13.99-6.322-20.208-22.786-13.887-36.776 6.32-13.99 22.786-20.208 36.775-13.888a27.796 27.796 0 0 1 13.887 13.888l32.248-32.248A72.224 72.224 0 0 0 71.87 61.425\"\n          />\n        </svg>\n        <svg className=\"h-16 w-16\" viewBox=\"28 28 128 132\" fill=\"none\">\n          <path\n            fill=\"#F3B01C\"\n            d=\"M108.092 130.021c18.166-2.018 35.293-11.698 44.723-27.854-4.466 39.961-48.162 65.218-83.83 49.711-3.286-1.425-6.115-3.796-8.056-6.844-8.016-12.586-10.65-28.601-6.865-43.135 10.817 18.668 32.81 30.111 54.028 28.122Z\"\n          />\n          <path\n            fill=\"#8D2676\"\n            d=\"M53.401 90.174c-7.364 17.017-7.682 36.94 1.345 53.336-31.77-23.902-31.423-75.052-.388-98.715 2.87-2.187 6.282-3.485 9.86-3.683 14.713-.776 29.662 4.91 40.146 15.507-21.3.212-42.046 13.857-50.963 33.555Z\"\n          />\n          <path\n            fill=\"#EE342F\"\n            d=\"M114.637 61.855C103.89 46.87 87.069 36.668 68.639 36.358c35.625-16.17 79.446 10.047 84.217 48.807.444 3.598-.139 7.267-1.734 10.512-6.656 13.518-18.998 24.002-33.42 27.882 10.567-19.599 9.263-43.544-3.065-61.704Z\"\n          />\n        </svg>\n      </div>\n    </Backlight>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Backlight",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "required": false,
+          "description": "The video, image, or SVG element to apply the backlight effect to."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional class names for the wrapper div."
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "The blur intensity of the backlight glow effect.",
+          "default": "20"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「媒体背光晕染特效（Backlight）」组件：利用 SVG 滤镜为图片、视频和图形自动生成实时氛围背光。\n\n### 核心机制\n1. 结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `children?: ReactElement<unknown, string | JSXElementConstructor<any>>` — 内部渲染内容\n- `className?: string` — 自定义容器类名\n- `blur?: number`（默认 `20`）\n\n### 交付要求\n输出完整可直接运行的 `backlight.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「媒体背光晕染特效（Backlight）」：利用 SVG 滤镜为图片、视频和图形自动生成实时氛围背光。 核心做法：结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Backlight\" (Backlight) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An example of the backlight component with a video.\n\n### Core Mechanics\n1. Combines inline SVG filter primitives (`feTurbulence` / `feDisplacementMap` / blur) with CSS `backdrop-filter` for optical refraction or gooey blending.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `children?: ReactElement<unknown, string | JSXElementConstructor<any>>` — The video, image, or SVG element to apply the backlight effect to.\n- `className?: string` — Additional class names for the wrapper div.\n- `blur?: number` (default: `20`) — The blur intensity of the backlight glow effect.\n\n### Delivery\nProvide complete drop-in `backlight.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

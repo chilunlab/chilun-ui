@@ -1,0 +1,74 @@
+{
+  "name": "interactive-grid-pattern",
+  "files": [
+    {
+      "path": "components/chilun/interactive-grid-pattern.tsx",
+      "filename": "interactive-grid-pattern.tsx",
+      "content": "\"use client\"\n\nimport React, { useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * InteractiveGridPattern is a component that renders a grid pattern with interactive squares.\n *\n * @param width - The width of each square.\n * @param height - The height of each square.\n * @param squares - The number of squares in the grid. The first element is the number of horizontal squares, and the second element is the number of vertical squares.\n * @param className - The class name of the grid.\n * @param squaresClassName - The class name of the squares.\n */\ninterface InteractiveGridPatternProps extends React.SVGProps<SVGSVGElement> {\n  /** Width of each square in the grid. */\n  width?: number\n  /** Height of each square in the grid. */\n  height?: number\n  /** Number of squares in the grid. First number is horizontal squares, second is vertical squares. */\n  squares?: [number, number] // [horizontal, vertical]\n  /** Class name applied to the grid container. */\n  className?: string\n  /** Class name applied to individual squares in the grid. */\n  squaresClassName?: string\n}\n\n/**\n * The InteractiveGridPattern component.\n *\n * @see InteractiveGridPatternProps for the props interface.\n * @returns A React component.\n */\nexport function InteractiveGridPattern({\n  width = 40,\n  height = 40,\n  squares = [24, 24],\n  className,\n  squaresClassName,\n  ...props\n}: InteractiveGridPatternProps) {\n  const [horizontal, vertical] = squares\n  const [hoveredSquare, setHoveredSquare] = useState<number | null>(null)\n\n  return (\n    <svg\n      width={width * horizontal}\n      height={height * vertical}\n      className={cn(\n        \"absolute inset-0 h-full w-full border border-gray-400/30\",\n        className\n      )}\n      {...props}\n    >\n      {Array.from({ length: horizontal * vertical }).map((_, index) => {\n        const x = (index % horizontal) * width\n        const y = Math.floor(index / horizontal) * height\n        return (\n          <rect\n            key={index}\n            x={x}\n            y={y}\n            width={width}\n            height={height}\n            className={cn(\n              \"stroke-gray-400/30 transition-all duration-100 ease-in-out not-[&:hover]:duration-1000\",\n              hoveredSquare === index ? \"fill-gray-300/30\" : \"fill-transparent\",\n              squaresClassName\n            )}\n            onMouseEnter={() => setHoveredSquare(index)}\n            onMouseLeave={() => setHoveredSquare(null)}\n          />\n        )\n      })}\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "interactive-grid-pattern-demo": {
+      "path": "examples/interactive-grid-pattern-demo.tsx",
+      "filename": "interactive-grid-pattern-demo.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { InteractiveGridPattern } from \"@/components/chilun/interactive-grid-pattern\"\n\nexport default function InteractiveGridPatternDemo() {\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <InteractiveGridPattern\n        className={cn(\n          \"[mask-image:radial-gradient(400px_circle_at_center,white,transparent)]\",\n          \"inset-x-0 inset-y-[-30%] h-[200%] skew-y-12\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    },
+    "interactive-grid-pattern-demo-2": {
+      "path": "examples/interactive-grid-pattern-demo-2.tsx",
+      "filename": "interactive-grid-pattern-demo-2.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\nimport { InteractiveGridPattern } from \"@/components/chilun/interactive-grid-pattern\"\n\nexport default function InteractiveGridPatternDemo() {\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <InteractiveGridPattern\n        className={cn(\n          \"[mask-image:radial-gradient(400px_circle_at_center,white,transparent)]\"\n        )}\n        width={20}\n        height={20}\n        squares={[80, 80]}\n        squaresClassName=\"hover:fill-blue-500\"\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "InteractiveGridPattern",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "description": "Width of each square in the grid.",
+          "default": "40"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "description": "Height of each square in the grid.",
+          "default": "40"
+        },
+        {
+          "name": "squares",
+          "type": "[number, number]",
+          "required": false,
+          "description": "Number of squares in the grid. First number is horizontal squares, second is vertical squares.",
+          "default": "[24, 24]"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class name applied to the grid container."
+        },
+        {
+          "name": "squaresClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class name applied to individual squares in the grid."
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<SVGSVGElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「鼠标交互网格（InteractiveGridPattern）」组件：鼠标滑过即实时高亮响应方格的交互式 SVG 网格背景。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `width?: number`（默认 `40`） — 宽度\n- `height?: number`（默认 `40`） — 高度\n- `squares?: [number, number]`（默认 `[24, 24]`）\n- `className?: string` — 自定义容器类名\n- `squaresClassName?: string`\n\n### 交付要求\n输出完整可直接运行的 `interactive-grid-pattern.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「鼠标交互网格（InteractiveGridPattern）」：鼠标滑过即实时高亮响应方格的交互式 SVG 网格背景。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Interactive Grid Pattern\" (InteractiveGridPattern) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An interactive grid pattern background.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `width?: number` (default: `40`) — Width of each square in the grid.\n- `height?: number` (default: `40`) — Height of each square in the grid.\n- `squares?: [number, number]` (default: `[24, 24]`) — Number of squares in the grid. First number is horizontal squares, second is vertical squa\n- `className?: string` — Class name applied to the grid container.\n- `squaresClassName?: string` — Class name applied to individual squares in the grid.\n\n### Delivery\nProvide complete drop-in `interactive-grid-pattern.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

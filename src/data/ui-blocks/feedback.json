@@ -1,0 +1,119 @@
+[
+  {
+    "id": "css-ui-notifications-001",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #001",
+    "title": "Notifications Pattern #1",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"notification\">\r\n  <span>Congratulatioins Champion!</span>\r\n  <div id=\"level\">\r\n    <div class=\"one\">↑</div>\r\n    <div id=\"lvl\">Level 10</div>\r\n    <div class=\"one\">↑</div>\r\n  </div>\r\n</div>",
+    "css": "@keyframes ud { 0% { transform: translateY(-1px); opacity: 0; } 50% { transform: translateY(-5px); opacity: 1; } 100% { transform: translateY(-1px); opacity: 0; } } .notification { width: 250px; height: 60px; background: rgba(0, 0, 0, 0.5); border-radius: 14px; padding: 5px 15px; text-align: center; box-shadow: 2px 2px 0px 1px rgba(255, 0, 0, 0.5) inset, -2px -2px 0px 1px rgba(255, 0, 0, 0.8) inset, 0px 2px 5px 0px rgba(0, 0, 0, .25); } #lvl { font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 20px; } .notification > span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; } #level { display: flex; justify-content: center; margin-top: 5px; gap: 5px; } .one { display: inline-block; font-size: 25px; line-height: 25px; animation: ud 1s ease-in-out infinite; color: rgba(255, 0, 0, 0.95); }"
+  },
+  {
+    "id": "css-ui-notifications-002",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #002",
+    "title": "Notifications Pattern #2",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"notification gradient-border\">\r\n  <div class=\"icon\">\r\n    ❤️\r\n  </div>\r\n  <div class=\"message-container\">\r\n    <div class=\"title\">Congratulations!</div>\r\n    <div class=\"message\">You've reached a new level\r\n!</div>\r\n  </div>\r\n\r\n</div>",
+    "css": ".notification { width: 255px; height: 60px; background: white; border-radius: 25px; display: flex; justify-content: space-evenly; align-items: center; } .icon { height: 40px; width: 40px; border-radius: 20px; background-color: rgb(236, 236, 236); display: flex; justify-content: center; align-items: center; padding-top: 2px; } .message-container { display: flex; flex-direction: column; } .title { padding: 2px; text-transform: uppercase; color: black; font-weight: 600; } .message { padding: 2px; color: black; font-size: small; } .gradient-border { --borderSize: 3px; position: relative; border-radius: var(--borderSize); } .gradient-border:after { content: ''; position: absolute; top: calc(-1 * var(--borderSize)); left: calc(-1 * var(--borderSize)); height: calc(100% + var(--borderSize) * 2); width: calc(100% + var(--borderSize) * 2); background: linear-gradient(75deg, #E50000, #FF8D00, #FFEE00, #008121, #004CFF, #760188); border-radius: calc(2 * var(--borderSize)); z-index: -1; animation: gradientAnimation 4s ease alternate infinite; background-size: 300% 300%; } @keyframes gradientAnimation { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }"
+  },
+  {
+    "id": "css-ui-notifications-003",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #003",
+    "title": "Notifications Pattern #3",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"card\">\r\n      <svg height=\"180px\" width=\"200px\" version=\"1.1\" id=\"Layer_1\" viewBox=\"0 0 512 512\" xml:space=\"preserve\" class=\"metal\">\r\n        <path style=\"fill: #ffc61b\" d=\"M256,512c-76.231,0-138.249-62.018-138.249-138.249c0-76.232,62.018-138.25,138.249-138.25\r\n\tc23.8,0,47.273,6.151,67.886,17.79c7.033,3.971,9.515,12.892,5.544,19.927c-3.971,7.033-12.896,9.515-19.927,5.544\r\n\tc-16.232-9.166-34.733-14.009-53.503-14.009c-60.102,0-108.999,48.898-108.999,109S195.899,482.751,256,482.751\r\n\ts108.999-48.896,108.999-108.999c0-8.077,6.549-14.625,14.625-14.625c8.076,0,14.625,6.548,14.625,14.625\r\n\tC394.249,449.982,332.231,512,256,512z\"></path>\r\n        <path style=\"fill: #fee187\" d=\"M256,424.249c-27.845,0-50.498-22.653-50.498-50.498s22.653-50.499,50.498-50.499\r\n\ts50.498,22.654,50.498,50.499C306.498,401.596,283.845,424.249,256,424.249z\"></path>\r\n        <g>\r\n          <path style=\"fill: #ffc61b\" d=\"M256,438.874c-35.909,0-65.123-29.214-65.123-65.123s29.215-65.125,65.123-65.125\r\n\t\ts65.123,29.215,65.123,65.124S291.908,438.874,256,438.874z M256,337.877c-19.781,0-35.873,16.092-35.873,35.874\r\n\t\tc0,19.781,16.092,35.873,35.873,35.873s35.873-16.092,35.873-35.873C291.873,353.969,275.781,337.877,256,337.877z\"></path>\r\n          <path style=\"fill: #ffc61b\" d=\"M316.661,280.679c-2.437,0-4.905-0.61-7.178-1.893c-16.262-9.182-34.757-14.036-53.483-14.036\r\n\t\ts-37.221,4.853-53.483,14.036c-6.986,3.943-15.846,1.525-19.857-5.423l-58.24-100.876c-4.039-6.995-1.642-15.94,5.353-19.978\r\n\t\tc6.995-4.038,15.94-1.642,19.978,5.353l51.383,88.997c17.255-7.462,35.969-11.359,54.868-11.359s37.613,3.899,54.868,11.359\r\n\t\tl49.423-85.604V29.25h-25.8c-8.076,0-14.625-6.548-14.625-14.625S326.416,0,334.492,0h40.426c8.076,0,14.625,6.548,14.625,14.625\r\n\t\tv150.55c0,2.567-0.676,5.09-1.96,7.313l-58.24,100.876C326.632,278.053,321.717,280.679,316.661,280.679z\"></path>\r\n        </g>\r\n        <path style=\"fill: #fee187\" d=\"M256,250.126c0.41,0,0.812,0.026,1.22,0.031V14.625H137.084v150.55l58.242,100.876\r\n\tC213.253,255.929,233.942,250.126,256,250.126z\"></path>\r\n        <path style=\"fill: #ffc61b\" d=\"M195.338,280.679c-5.057,0-9.971-2.625-12.679-7.314l-58.24-100.876\r\n\tc-1.284-2.223-1.96-4.746-1.96-7.313V14.625C122.459,6.548,129.008,0,137.084,0H257.22c8.076,0,14.625,6.548,14.625,14.625v235.531\r\n\tc0,3.905-1.562,7.648-4.338,10.396c-2.776,2.747-6.511,4.291-10.441,4.23c-0.309-0.003-0.616-0.013-0.923-0.023l-0.211-0.007\r\n\tc-18.662,0-37.155,4.854-53.417,14.037C200.243,280.069,197.774,280.679,195.338,280.679z M151.709,161.256l49.423,85.604\r\n\tc13.161-5.691,27.171-9.309,41.462-10.706V29.25h-90.885V161.256L151.709,161.256z\"></path>\r\n      </svg>\r\n      <span class=\"text-1\">Congratulations</span>\r\n      <span class=\"text-2\">you've leveled up</span>\r\n    </div>",
+    "css": ".card { color: #090909; height: 12rem; width: 20rem; border-radius: 1rem; background: rgb(63, 94, 251); background: radial-gradient( circle, rgba(63, 94, 251, 1) 0%, rgba(252, 70, 223, 1) 100% ); border: 1px solid #e8e8e8; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; } .text-1 { margin: 0; font-family: fantasy; font-size: 35px; padding-bottom: 5px; color: transparent; -webkit-text-stroke: 1px #fff; } .text-2 { margin: 0; padding-bottom: 2rem; font-family: fantasy; font-size: 25px; color: #fff; } .text-1, .text-2 { animation: scaling 5s infinite; } @keyframes scaling { 0% { transform: scale(1); opacity: 1.8; } 50% { transform: scale(1.1); opacity: 0.8; } } .metal { margin-top: 10px; width: 60px; animation: spin 5.4s cubic-bezier(0, 0.2, 0.8, 1) infinite; } @keyframes spin { 0% { transform: rotateY(0deg); } 100% { transform: rotateY(1800deg); animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1); } }"
+  },
+  {
+    "id": "css-ui-notifications-005",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #005",
+    "title": "Notifications Pattern #5",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"level-up-content\">\r\n    <div class=\"level-up-content\">\r\n        <div class=\"level-up\">\r\n            <span class=\"leyend\">Level Up!</span>\r\n        </div>\r\n        <div class=\"progress-bar\">\r\n            <div class=\"progress\"></div>\r\n        </div>\r\n        <span class=\"world\">world 1-1</span>\r\n\r\n        \r\n        <div class=\"suggestion\">\r\n            <span>Reload or click ↓</span>\r\n        </div>\r\n        \r\n    </div>\r\n</div>",
+    "css": ".level-up-content { display: grid; width: 200px; height: 70px; padding: 10px; align-items: center; justify-items: center; align-content: center; font-weight: bold; font-family: \"Lucida Console\", \"Courier New\", monospace; margin: auto; } .progress-bar { background-color: #ddd; height: 20px; margin: 10px 0; overflow: hidden; width: 100%; display: flex; text-align: center; font-size: 1em; } .progress { animation: progress-animation 2s ease-out forwards; background-color: #000000; height: 100%; width: 0%; z-index: 1; } .progress::before { content: \"\"; display: block; color: #ddd; padding-top: 3px; height: 20px; animation: progress-xp 2.1s ease-out forwards; } .progress::after { content: \"+220xp\"; display: block; color: rgb(0, 255, 0); position: absolute; padding-top: 3px; z-index: 999; opacity: 0; animation: add-xp 2s cubic-bezier(0, 0.92, 0.05, 1.07) forwards; } .span-content::before { display: block; color: #ddd; margin-left: auto; height: 20px; } .level-up { color: white; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; } .level-up .leyend { font-size: 1.2em; animation: level-up-animation 1s cubic-bezier(0, 0.62, 0, 0.97) forwards 2s; opacity: 0; transform: translateY(100%); filter: drop-shadow(4px 4px 0px black); } .level-up-content:hover { cursor: pointer; } .level-up-content:hover .leyend { opacity: 1; transform: translateY(100%); background: #a11a1a; animation: grow-up 1s ease-in-out forwards infinite; } .leyend::before { content: \"lvl 5\"; display: block; color: #ddd; padding-top: 3px; font-size: 0.5em; height: 10px; } .level-up-content .world { font-weight: 900; animation: blink 1s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite; } @keyframes add-xp { 0% { opacity: 0; transform: translateY(-20%); } 60% { opacity: 1; } to { transform: translateY(-230%); opacity: 0; } } @keyframes blink { 0% { color: black; } to { color: white; } } @keyframes progress-animation { 0% { width: 0%; } 65% { width: 100%; } 100% { width: 100%; } } @keyframes progress-xp { 0% { content: \"0xp\"; } 5% { content: \"+5xp\"; } 10% { content: \"+10xp\"; } 15% { content: \"+35xp\"; } 22% { content: \"+52xp\"; } 25% { content: \"+75xp\"; } 30% { content: \"+90xp\"; } 38% { content: \"+118xp\"; } 40% { content: \"+162xp\"; } 45% { content: \"+195xp\"; } 50% { content: \"+200xp\"; } 65% { content: \"+220xp\"; } 80% { content: \"+220xp\"; } 100% { content: \"NEW LEVEL!\"; } } @keyframes level-up-animation { 0% { opacity: 0; transform: translateY(100%); } 100% { opacity: 1; transform: translateY(0%); background: #a11a1a; } } @keyframes grow-up { 0% { transform: scale(110%); } 12% { transform: scale(90%); } 25% { transform: scale(100%); } 37% { transform: scale(115%); } 50% { transform: scale(110%); } 75% { transform: scale(130%); } to { transform: scale(115%); } } .suggestion { font-size: 0.7em; position: absolute; color: #9b9b9b; display: block; top: 80%; left: 60%; }"
+  },
+  {
+    "id": "css-ui-notifications-007",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #007",
+    "title": "Notifications Pattern #7",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"notification\">\r\n  <svg viewBox=\"0 0 200 200\">\r\n    <path id=\"star\" d=\"M100,25 L129,79 L186,79 L139,119 L158,173 L100,137 L42,173 L61,119 L14,79 L71,79 z\"></path>\r\n    <text x=\"50%\" y=\"50%\" text-anchor=\"middle\" alignment-baseline=\"central\">Level Up!</text>\r\n  </svg>\r\n</div>",
+    "css": ".notification { background-color: #FFF; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); z-index: 999; } .notification svg { width: 140px; height: 140px; fill: #FFD700; animation: rotate 3s ease-in-out infinite; } .notification #star { animation: fill 3s ease-in-out infinite; transform-origin: center; } .notification text { font-size: 30px; font-weight: bold; fill: #000; } @keyframes fill { 0% { fill: transparent; transform: scale(1); } 50% { fill: #FFD700; transform: scale(1.2); } 100% { fill: transparent; transform: scale(1); } } @keyframes rotate { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }"
+  },
+  {
+    "id": "css-ui-notifications-008",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #008",
+    "title": "Notifications Pattern #8",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"box-avatar\">\r\n  <div class=\"avatar\">\r\n      <svg class=\"avatar-icon\" viewBox=\"0 0 17 15\">\r\n        <path d=\"M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3Zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z\"></path>\r\n      </svg>\r\n    </div>\r\n</div>\r\n  <div class=\"notification\">    \r\n    <div class=\"notification-info\">\r\n      <p class=\"notification-text\"> <span class=\"highlight\">Player</span> reached <b>level 15!</b> </p>\r\n    </div>\r\n  </div>",
+    "css": ".notification { display: flex; width: 0; background: #ddd; border-radius: 10px; animation: slideIn 1s ease-in-out 1.25s forwards; } .notification-info { display: inline-flex; overflow: hidden; background-color: #181818; color: #fff; width: 100%; border-radius: 12px 8px 8px 12px; padding-left: 16px; align-items: center; } .notification-text { opacity: 0; padding: 10px 8px; white-space: nowrap; animation: textInfo 1s ease-in-out 1.5s forwards; } .highlight { color: #ffc300; } .box-avatar { background-color: #181818; padding: 6px; width: 4.5em; height: 4.5em; border-radius: 50%; margin-right: -20px; box-shadow: 6.2px 3.1px 38.2px -6px rgba(0, 0, 0, 0.2), 63px 32px 176px -6px rgba(0, 0, 0, 0.1); z-index: 1; } .avatar { background-color: #FDA203; padding: .6em; border-radius: 50%; } .avatar-icon { width: 100%; height: 100%; fill: white; animation: grow 2s ease-in-out 3; } @keyframes slideIn { 0% { width: 0; padding: 2px; } 100% { width: 250px; padding: 2px; } } @keyframes textInfo { 0% { opacity: 0%; margin-left: -20em; } 100% { opacity: 100%; margin-left: 0; } } @keyframes grow { 0% { transform: scale(100%) translateY(0%); } 50% { transform: scale(100%) translateY(-10%); } 100% { transform: scale(100%) translateY(0%); } }"
+  },
+  {
+    "id": "css-ui-notifications-009",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #009",
+    "title": "Notifications Pattern #9",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"notification\">\r\n  <svg viewBox=\"0 0 100 100\" class=\"trophy\">\r\n    <g>\r\n      <path d=\"M10,50 L40,50 L30,10 L20,10 Z\"></path>\r\n      <path d=\"M60,50 L90,50 L80,10 L70,10 Z\"></path>\r\n      <path d=\"M20,10 L80,10 L70,30 L30,30 Z\"></path>\r\n      <path d=\"M30,30 L70,30 L60,50 L40,50 Z\"></path>\r\n      <path d=\"M25,75 L75,75 L85,90 L15,90 Z\"></path>\r\n      <path d=\"M40,50 L60,50 L55,70 L45,70 Z\"></path>\r\n    </g>\r\n  </svg>\r\n  <p>Congratulations!\r\n  </p><p>You reached level 10!</p>\r\n</div>",
+    "css": ".notification { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin: 50px; color: white; } .trophy { fill: gold; width: 80px; height: 80px; animation: bounce 0.5s ease-in-out 1; } .trophy:hover { animation: spin 1s ease-in-out 1; } @keyframes bounce { 0% { transform: translateY(0); } 25% { transform: translateY(-20px); } 50% { transform: translateY(0); } 75% { transform: translateY(-10px); } 100% { transform: translateY(0); } } @keyframes spin { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }"
+  },
+  {
+    "id": "css-ui-notifications-010",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #010",
+    "title": "Notifications Pattern #10",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<button class=\"btn\">\r\n  <span class=\"default-text\">New Level Unlocked!</span>\r\n  <span class=\"hover-text\">Congrats!</span>\r\n</button>",
+    "css": ".btn { padding: 10px; border-radius: 5px; font-size: 15px; background-color: black; color: rgb(238, 255, 0); position: relative; overflow: hidden; } .default-text { z-index: 1; } .hover-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.5s ease-in-out; } .btn:hover .default-text { opacity: 0; } .btn:hover .hover-text { opacity: 1; animation: bounce 0.5s ease-in-out; } @keyframes bounce { 0% { transform: scale(1); } 25% { transform: scale(1.2); } 75% { transform: scale(1.1); } 100% { transform: scale(1); } } .btn:hover::after { content: ''; position: absolute; top: -10px; left: -10px; width: calc(100% + 20px); height: calc(100% + 20px); border-radius: 50%; background-color: rgba(255, 255, 255, 0.5); opacity: 0; animation: fireworks 1s linear forwards; } @keyframes fireworks { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }"
+  },
+  {
+    "id": "css-ui-notifications-012",
+    "kind": "shadow",
+    "zhTitle": "通知与提示条 #012",
+    "title": "Notifications Pattern #12",
+    "category": "反馈与弹窗",
+    "tags": [
+      "CSS",
+      "notifications"
+    ],
+    "html": "<div class=\"level-up\">\r\n  <span class=\"text\">LEVEL UP!</span>\r\n</div>",
+    "css": ".level-up { font-family: 'Montserrat', sans-serif; font-size: 25px; font-weight: bold; color: #ffffff; background-color: #ff5733; padding: 20px; border-radius: 10px; box-shadow: 0px 5px 10px rgba(0,0,0,0.2); text-align: center; transition: all 0.3s ease; } .text { position: relative; display: inline-block; animation: bounce 1s infinite; } .level-up:hover { background-color: #ffffff; color: #ff5733; transform: scale(1.1); } .level-up:hover .text { animation: none; } @keyframes bounce { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } } .level-up:hover::before { content: \"\"; display: block; width: 10px; height: 10px; background-color: #ff5733; border-radius: 50%; position: absolute; top: -20px; left: calc(50% - 5px); animation: bounce 0.5s infinite; }"
+  }
+]

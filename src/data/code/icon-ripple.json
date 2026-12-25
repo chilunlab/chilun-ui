@@ -1,0 +1,24 @@
+{
+  "name": "icon-ripple",
+  "files": [
+    {
+      "path": "components/chilun/icon-ripple.tsx",
+      "filename": "icon-ripple.tsx",
+      "content": "\"use client\";\r\n\r\nimport { Mic } from \"lucide-react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface IconRippleProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  /**\r\n   * Icon we want to have.\r\n   */\r\n  icon: React.ElementType;\r\n  /**\r\n   * Size of Icon\r\n   */\r\n  iconSize?: number;\r\n  /**\r\n   * Color of the Icon\r\n   */\r\n  iconColor?: string;\r\n  /**\r\n   * Border color that will have ripple animation\r\n   */\r\n  borderColor?: string;\r\n  /**\r\n   * Padding around the icon\r\n   */\r\n  inset?: string;\r\n}\r\n\r\nexport default function IconRipple({\r\n  icon: Icon = Mic,\r\n  iconSize = 24,\r\n  iconColor = \"hsl(var(--muted-foreground))\",\r\n  borderColor = \"hsl(var(--border))\",\r\n  inset = \"10px\",\r\n}: IconRippleProps) {\r\n  const customBorderStyle = {\r\n    borderColor,\r\n  };\r\n  const insetStyle = {\r\n    top: `-${inset}`,\r\n    bottom: `-${inset}`,\r\n    left: `-${inset}`,\r\n    right: `-${inset}`,\r\n  };\r\n\r\n  return (\r\n    <div className={cn(\"group relative flex items-center justify-center\")}>\r\n      <Icon size={iconSize} color={iconColor} />\r\n      <div\r\n        className={cn(\"absolute -inset-4 animate-ping rounded-full border-2\")}\r\n        style={{ ...customBorderStyle, ...insetStyle }}\r\n      />\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "icon-ripple-demo": {
+      "path": "examples/icon-ripple-demo.tsx",
+      "filename": "icon-ripple-demo.tsx",
+      "content": "import { Mic } from \"lucide-react\"\nimport IconRipple from \"@/components/chilun/icon-ripple\"\n\nexport default function IconRippleDemo() {\n  return <IconRipple icon={Mic} iconSize={22} iconColor=\"#6366f1\" borderColor=\"#818cf8\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「图标脉冲涟漪扩散（IconRipple）」组件：围绕中心图标持续扩散脉冲波纹的语音/状态指示动效。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `icon: React.ElementType`\n- `iconSize?: number`（默认 `24`）\n- `iconColor?: string`\n- `borderColor?: string`\n- `inset?: string`（默认 `\"10px\"`）\n\n### 交付要求\n输出完整可直接运行的 `icon-ripple.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「图标脉冲涟漪扩散（IconRipple）」：围绕中心图标持续扩散脉冲波纹的语音/状态指示动效。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Icon Ripple\" (IconRipple) component in React + TypeScript + Tailwind CSS + lucide-react: Concentric pulsing radar ripples radiating continuously from a central icon badge.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `icon: React.ElementType`\n- `iconSize?: number` (default: `24`)\n- `iconColor?: string`\n- `borderColor?: string`\n- `inset?: string` (default: `\"10px\"`)\n\n### Delivery\nProvide complete drop-in `icon-ripple.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

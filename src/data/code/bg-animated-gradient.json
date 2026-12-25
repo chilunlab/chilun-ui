@@ -1,0 +1,24 @@
+{
+  "name": "bg-animated-gradient",
+  "files": [
+    {
+      "path": "components/chilun/bg-animated-gradient.tsx",
+      "filename": "bg-animated-gradient.tsx",
+      "content": "\"use client\"\n\nimport React, { useEffect } from \"react\"\nimport { motion, useAnimation } from \"motion/react\"\n\ninterface GradientStop {\n  color: string\n  position: number\n}\n\ninterface GradientType {\n  stops: GradientStop[]\n  centerX: number\n  centerY: number\n}\n\ninterface GradientAnimationProps {\n  gradients: GradientType[]\n  animationDuration: number\n  className?: string\n}\n\nexport const GradientAnimation: React.FC<GradientAnimationProps> = ({\n  gradients,\n  animationDuration,\n  className = \"\",\n}) => {\n  const controls = useAnimation()\n\n  useEffect(() => {\n    controls.start({\n      background: gradients.map(\n        (g) =>\n          `radial-gradient(circle at ${g.centerX}% ${g.centerY}%, ${g.stops\n            .map((s) => `${s.color} ${s.position}%`)\n            .join(\", \")})`\n      ),\n      transition: {\n        duration: animationDuration,\n        repeat: Infinity,\n        repeatType: \"reverse\",\n        ease: \"linear\",\n      },\n    })\n  }, [controls, gradients, animationDuration])\n\n  return (\n    <motion.div\n      className={`absolute inset-0 h-full w-full ${className}`}\n      animate={controls}\n    />\n  )\n}\n\nexport default React.memo(GradientAnimation)\n"
+    }
+  ],
+  "demos": {
+    "bg-animated-gradient-demo": {
+      "path": "examples/bg-animated-gradient-demo.tsx",
+      "filename": "bg-animated-gradient-demo.tsx",
+      "content": "import { GradientAnimation } from \"@/components/chilun/bg-animated-gradient\"\n\nconst GRADIENTS = [\n  { centerX: 25, centerY: 30, stops: [{ color: \"#312e81\", position: 0 }, { color: \"#09090b\", position: 75 }] },\n  { centerX: 75, centerY: 65, stops: [{ color: \"#0c4a6e\", position: 0 }, { color: \"#09090b\", position: 75 }] },\n  { centerX: 50, centerY: 20, stops: [{ color: \"#581c87\", position: 0 }, { color: \"#09090b\", position: 75 }] },\n]\n\nexport default function BgAnimatedGradientDemo() {\n  return (\n    <div className=\"relative flex h-[420px] w-full items-center justify-center overflow-hidden rounded-xl border border-border\">\n      <GradientAnimation gradients={GRADIENTS} animationDuration={8} className=\"absolute inset-0\" />\n      <span className=\"relative z-10 text-4xl font-bold tracking-tight text-white\">\n        Ambient Gradient\n      </span>\n    </div>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「呼吸流动渐变背景（BgAnimatedGradient）」组件：多个径向色球在背景中缓慢漂移融合、柔和呼吸变换的氛围渐变层。\n\n### 核心机制\n1. 基于 `motion/react`（`useAnimation`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `gradients: GradientType[]`\n- `animationDuration: number`\n- `className?: string`（默认 `\"\"`） — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `bg-animated-gradient.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「呼吸流动渐变背景（BgAnimatedGradient）」：多个径向色球在背景中缓慢漂移融合、柔和呼吸变换的氛围渐变层。 核心做法：基于 `motion/react`（`useAnimation`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Animated Gradient BG\" (BgAnimatedGradient) component in React + TypeScript + Tailwind CSS + motion/react: Ambient gradient backdrop with drifting radial color orbs that blend and breathe softly.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useAnimation`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `gradients: GradientType[]`\n- `animationDuration: number`\n- `className?: string` (default: `\"\"`)\n\n### Delivery\nProvide complete drop-in `bg-animated-gradient.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "battery-widget",
+  "files": [
+    {
+      "path": "components/chilun/battery-widget.tsx",
+      "filename": "battery-widget.tsx",
+      "content": "\"use client\";\r\n\r\nimport { BatteryMediumIcon } from \"lucide-react\";\r\nimport { useEffect, useRef } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\nexport type BatteryProps = {\r\n  className?: string;\r\n  /** 0–100 */\r\n  level?: number;\r\n};\r\n\r\nexport default function Battery({ className, level = 50 }: BatteryProps) {\r\n  const circumference = 2 * Math.PI * 40;\r\n  const gap = ((100 - level) / 100) * circumference;\r\n  const circleRef = useRef<SVGCircleElement>(null);\r\n\r\n  // The ring starts empty and fills to the level, so the widget opens with its charge.\r\n  useEffect(() => {\r\n    const circle = circleRef.current;\r\n    if (!circle) return;\r\n    // Commit the empty ring before transitioning, or the browser skips straight to the end.\r\n    circle.getBoundingClientRect();\r\n    circle.style.transition = \"stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1)\";\r\n    circle.style.strokeDashoffset = String(gap);\r\n  }, [gap]);\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"relative flex size-52 flex-col rounded-4xl [corner-shape:squircle] bg-linear-to-br from-sky-600/90 to-sky-400/80 p-4 font-sans shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_1px_1px_rgb(0_0_0/0.03),0_4px_8px_-2px_rgb(0_0_0/0.05),0_16px_32px_-12px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.08),0_16px_32px_-12px_rgb(0_0_0/0.6)]\",\r\n        className,\r\n      )}\r\n    >\r\n      <div className=\"relative size-14 shrink-0\">\r\n        <svg viewBox=\"0 0 100 100\" className=\"size-full\" aria-hidden>\r\n          <circle cx={50} cy={50} r={40} className=\"stroke-white/25\" strokeWidth={8} fill=\"none\" />\r\n          <circle\r\n            ref={circleRef}\r\n            cx={50}\r\n            cy={50}\r\n            r={40}\r\n            className=\"stroke-white motion-reduce:[transition:none!important]\"\r\n            strokeWidth={8}\r\n            fill=\"none\"\r\n            strokeDashoffset={circumference}\r\n            strokeDasharray={circumference}\r\n            strokeLinecap=\"round\"\r\n            transform=\"rotate(-90 50 50)\"\r\n          />\r\n        </svg>\r\n        <div className=\"absolute inset-0 flex items-center justify-center\">\r\n          <BatteryMediumIcon className=\"text-white/90\" size={22} strokeWidth={1.75} />\r\n        </div>\r\n      </div>\r\n\r\n      <div className=\"mt-auto flex items-baseline gap-0.5 text-white\">\r\n        <span className=\"text-[34px] font-semibold leading-none tabular-nums tracking-tight\">\r\n          {level}\r\n        </span>\r\n        <span className=\"pb-1 text-[15px] font-medium leading-none\">%</span>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "battery-widget-demo": {
+      "path": "examples/battery-widget-demo.tsx",
+      "filename": "battery-widget-demo.tsx",
+      "content": "import Battery from \"@/components/chilun/battery-widget\"\n\nexport default function BatteryWidgetDemo() {\n  return <Battery level={78} />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「电量状态动态微件（BatteryWidget）」组件：苹果风精致圆角卡片呈现电量液位填充与充电态微动效。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `level?: number`（默认 `50`）\n\n### 交付要求\n输出完整可直接运行的 `battery-widget.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「电量状态动态微件（BatteryWidget）」：苹果风精致圆角卡片呈现电量液位填充与充电态微动效。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Battery Widget\" (BatteryWidget) component in React + TypeScript + Tailwind CSS + lucide-react: Sleek rounded battery status card displaying animated liquid level fill and charging indicator.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string`\n- `level?: number` (default: `50`)\n\n### Delivery\nProvide complete drop-in `battery-widget.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

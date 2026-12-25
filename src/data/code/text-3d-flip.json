@@ -1,0 +1,94 @@
+{
+  "name": "text-3d-flip",
+  "files": [
+    {
+      "path": "components/chilun/text-3d-flip.tsx",
+      "filename": "text-3d-flip.tsx",
+      "content": "\"use client\"\n\nimport React, {\n  memo,\n  useCallback,\n  useEffect,\n  useMemo,\n  useRef,\n  type ElementType,\n} from \"react\"\nimport {\n  useAnimate,\n  type AnimationOptions,\n  type ValueAnimationTransition,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst HAS_SEGMENTER = typeof Intl !== \"undefined\" && \"Segmenter\" in Intl\n\nconst splitIntoCharacters = (text: string): string[] => {\n  if (HAS_SEGMENTER) {\n    const segmenter = new Intl.Segmenter(\"en\", { granularity: \"grapheme\" })\n    return Array.from(segmenter.segment(text), ({ segment }) => segment)\n  }\n  return Array.from(text)\n}\n\nconst extractTextFromChildren = (children: React.ReactNode): string => {\n  if (children == null) return \"\"\n  if (typeof children === \"string\") return children\n  if (typeof children === \"number\") return String(children)\n\n  if (Array.isArray(children)) {\n    return children.map(extractTextFromChildren).join(\"\")\n  }\n\n  if (React.isValidElement(children)) {\n    const props = children.props as Record<string, unknown>\n    const childText = props.children as React.ReactNode\n    if (childText != null) {\n      return extractTextFromChildren(childText)\n    }\n  }\n\n  return \"\"\n}\n\nconst ROTATION_MAP = {\n  top: \"rotateX(90deg)\",\n  right: \"rotateY(90deg)\",\n  bottom: \"rotateX(-90deg)\",\n  left: \"rotateY(-90deg)\",\n} as const\n\nconst DEFAULT_TRANSITION: ValueAnimationTransition = {\n  type: \"spring\",\n  damping: 30,\n  stiffness: 300,\n}\n\ninterface Text3DFlipProps {\n  /** The content to be displayed and animated. */\n  children: React.ReactNode\n  /** HTML element to render the component as. */\n  as?: ElementType\n  /** Class name for the main container element. */\n  className?: string\n  /** Class name for each letter (visible before flip). */\n  textClassName?: string\n  /** Class name for each letter (revealed after flip). */\n  flipTextClassName?: string\n  /** Duration of stagger delay between each letter in seconds. */\n  staggerDuration?: number\n  /** Direction to stagger animations from. Use a number to stagger from a specific character index. */\n  staggerFrom?: \"first\" | \"last\" | \"center\" | number | \"random\"\n  /** Animation transition configuration from Motion. */\n  transition?: ValueAnimationTransition | AnimationOptions\n  /** Direction of 3D rotation on hover. */\n  rotateDirection?: \"top\" | \"right\" | \"bottom\" | \"left\"\n}\n\nconst Text3DFlip = ({\n  children,\n  as: ElementTag = \"p\",\n  className,\n  textClassName,\n  flipTextClassName,\n  staggerDuration = 0.05,\n  staggerFrom = \"first\",\n  transition = DEFAULT_TRANSITION,\n  rotateDirection = \"right\",\n  ...props\n}: Text3DFlipProps) => {\n  const isAnimatingRef = useRef(false)\n  const isMountedRef = useRef(false)\n  const [scope, animate] = useAnimate()\n\n  const rotationTransform = ROTATION_MAP[rotateDirection]\n\n  useEffect(() => {\n    isMountedRef.current = true\n\n    return () => {\n      isMountedRef.current = false\n      isAnimatingRef.current = false\n    }\n  }, [])\n\n  const text = useMemo(() => {\n    try {\n      return extractTextFromChildren(children)\n    } catch {\n      return \"\"\n    }\n  }, [children])\n\n  const characters = useMemo(() => {\n    const words = text.split(\" \")\n    return words.map((word, i) => ({\n      characters: splitIntoCharacters(word),\n      needsSpace: i !== words.length - 1,\n    }))\n  }, [text])\n\n  const charOffsets = useMemo(() => {\n    const offsets = [0]\n    for (const word of characters) {\n      offsets.push(offsets.at(-1)! + word.characters.length)\n    }\n    return offsets\n  }, [characters])\n\n  const getStaggerDelay = useCallback(\n    (index: number, totalChars: number) => {\n      if (staggerFrom === \"first\") return index * staggerDuration\n      if (staggerFrom === \"last\")\n        return (totalChars - 1 - index) * staggerDuration\n      if (staggerFrom === \"center\") {\n        const center = Math.floor(totalChars / 2)\n        return Math.abs(center - index) * staggerDuration\n      }\n      if (staggerFrom === \"random\") {\n        const randomIndex = Math.floor(Math.random() * totalChars)\n        return Math.abs(randomIndex - index) * staggerDuration\n      }\n      return Math.abs(staggerFrom - index) * staggerDuration\n    },\n    [staggerFrom, staggerDuration]\n  )\n\n  const handleHoverStart = useCallback(async () => {\n    if (isAnimatingRef.current) return\n    isAnimatingRef.current = true\n\n    try {\n      const totalChars = characters.reduce(\n        (sum, word) => sum + word.characters.length,\n        0\n      )\n\n      const delays = Array.from({ length: totalChars }, (_, i) =>\n        getStaggerDelay(i, totalChars)\n      )\n\n      await animate(\n        \".text-3d-flip-char\",\n        { transform: rotationTransform },\n        {\n          ...transition,\n          delay: (i: number) => delays[i],\n        }\n      )\n\n      if (!isMountedRef.current) return\n\n      await animate(\n        \".text-3d-flip-char\",\n        { transform: \"rotateX(0deg) rotateY(0deg)\" },\n        { duration: 0 }\n      )\n    } finally {\n      if (isMountedRef.current) {\n        isAnimatingRef.current = false\n      }\n    }\n  }, [characters, transition, getStaggerDelay, rotationTransform, animate])\n\n  return (\n    <ElementTag\n      className={cn(\"relative flex flex-wrap\", className)}\n      onMouseEnter={handleHoverStart}\n      ref={scope}\n      {...props}\n    >\n      <span className=\"sr-only\">{text}</span>\n\n      {characters.map((wordObj, wordIndex) => (\n        <span key={wordIndex} className=\"inline-flex\">\n          {wordObj.characters.map((char, charIndex) => (\n            <CharBox\n              key={charOffsets[wordIndex] + charIndex}\n              char={char}\n              textClassName={textClassName}\n              flipTextClassName={flipTextClassName}\n              rotateDirection={rotateDirection}\n            />\n          ))}\n          {wordObj.needsSpace && <span className=\"whitespace-pre\"> </span>}\n        </span>\n      ))}\n    </ElementTag>\n  )\n}\n\ninterface CharBoxProps {\n  char: string\n  textClassName?: string\n  flipTextClassName?: string\n  rotateDirection: \"top\" | \"right\" | \"bottom\" | \"left\"\n}\n\nconst SECOND_FACE_TRANSFORMS = {\n  top: \"rotateX(-90deg) translateZ(0.5lh)\",\n  right:\n    \"rotateY(90deg) translateX(50%) rotateY(-90deg) translateX(-50%) rotateY(-90deg) translateX(50%)\",\n  bottom: \"rotateX(90deg) translateZ(0.5lh)\",\n  left: \"rotateY(90deg) translateX(50%) rotateY(-90deg) translateX(50%) rotateY(-90deg) translateX(50%)\",\n} as const\n\nconst FRONT_FACE_TRANSFORMS = {\n  top: \"translateZ(0.5lh)\",\n  bottom: \"translateZ(0.5lh)\",\n  left: \"rotateY(90deg) translateX(50%) rotateY(-90deg)\",\n  right: \"rotateY(-90deg) translateX(50%) rotateY(90deg)\",\n} as const\n\nconst CONTAINER_TRANSFORMS = {\n  top: \"translateZ(-0.5lh)\",\n  bottom: \"translateZ(-0.5lh)\",\n  left: \"rotateY(90deg) translateX(50%) rotateY(-90deg)\",\n  right: \"rotateY(90deg) translateX(50%) rotateY(-90deg)\",\n} as const\n\nconst CharBox = memo(\n  ({\n    char,\n    textClassName,\n    flipTextClassName,\n    rotateDirection,\n  }: CharBoxProps) => (\n    <span\n      className=\"text-3d-flip-char inline transform-3d\"\n      style={{ transform: CONTAINER_TRANSFORMS[rotateDirection] }}\n    >\n      <span\n        className={cn(\"relative h-[1lh] backface-hidden\", textClassName)}\n        style={{ transform: FRONT_FACE_TRANSFORMS[rotateDirection] }}\n      >\n        {char}\n      </span>\n      <span\n        className={cn(\n          \"absolute top-0 left-0 h-[1lh] backface-hidden\",\n          flipTextClassName\n        )}\n        style={{ transform: SECOND_FACE_TRANSFORMS[rotateDirection] }}\n      >\n        {char}\n      </span>\n    </span>\n  )\n)\n\nCharBox.displayName = \"CharBox\"\nText3DFlip.displayName = \"Text3DFlip\"\n\nexport default Text3DFlip\n"
+    }
+  ],
+  "demos": {
+    "text-3d-flip-demo": {
+      "path": "examples/text-3d-flip-demo.tsx",
+      "filename": "text-3d-flip-demo.tsx",
+      "content": "import Text3DFlip from \"@/components/chilun/text-3d-flip\"\n\nexport default function Text3DFlipDemo() {\n  return (\n    <Text3DFlip\n      className=\"bg-background font-serif text-2xl sm:text-5xl md:text-[56px]\"\n      textClassName=\"bg-background text-foreground\"\n      flipTextClassName=\"bg-background text-foreground\"\n      rotateDirection=\"top\"\n      staggerDuration={0.03}\n      staggerFrom=\"first\"\n      transition={{ type: \"spring\", damping: 25, stiffness: 160 }}\n    >\n      Stay hungry, stay foolish\n    </Text3DFlip>\n  )\n}\n"
+    },
+    "text-3d-flip-demo-2": {
+      "path": "examples/text-3d-flip-demo-2.tsx",
+      "filename": "text-3d-flip-demo-2.tsx",
+      "content": "import Text3DFlip from \"@/components/chilun/text-3d-flip\"\n\nexport default function Text3DFlipDemo2() {\n  return (\n    <Text3DFlip\n      className=\"bg-background font-serif text-2xl sm:text-5xl md:text-[56px]\"\n      textClassName=\"bg-background text-foreground\"\n      flipTextClassName=\"bg-background text-foreground\"\n      rotateDirection=\"top\"\n      staggerDuration={0.03}\n      staggerFrom=\"center\"\n    >\n      Design for failure\n    </Text3DFlip>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "default",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The content to be displayed and animated."
+        },
+        {
+          "name": "as",
+          "type": "React.ElementType",
+          "required": false,
+          "description": "HTML element to render the component as.",
+          "default": "\"p\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class name for the main container element."
+        },
+        {
+          "name": "textClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class name for each letter (visible before flip)."
+        },
+        {
+          "name": "flipTextClassName",
+          "type": "string",
+          "required": false,
+          "description": "Class name for each letter (revealed after flip)."
+        },
+        {
+          "name": "staggerDuration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of stagger delay between each letter in seconds.",
+          "default": "0.05"
+        },
+        {
+          "name": "staggerFrom",
+          "type": "number | \"center\" | \"first\" | \"last\" | \"random\"",
+          "required": false,
+          "description": "Direction to stagger animations from. Use a number to stagger from a specific character index.",
+          "default": "\"first\""
+        },
+        {
+          "name": "transition",
+          "type": "ValueAnimationTransition<any> | AnimationOptions",
+          "required": false,
+          "description": "Animation transition configuration from Motion.",
+          "default": "{ type: \"spring\", damping: 30, stiffness: 300, }"
+        },
+        {
+          "name": "rotateDirection",
+          "type": "\"left\" | \"right\" | \"bottom\" | \"top\"",
+          "required": false,
+          "description": "Direction of 3D rotation on hover.",
+          "default": "\"right\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「3D 字母翻转文字（default）」组件：悬停时每个字母依次错峰进行 3D 透视翻转的精致动效。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 应用 CSS 3D `perspective`、`preserve-3d` 与 `rotateX` / `rotateY` 透视变换营造真实立体纵深感。\n\n### 关键 Props\n- `children: React.ReactNode` — 内部渲染内容\n- `as?: React.ElementType`（默认 `\"p\"`）\n- `className?: string` — 自定义容器类名\n- `textClassName?: string`\n- `flipTextClassName?: string`\n- `staggerDuration?: number`（默认 `0.05`）\n- `staggerFrom?: number | \"center\" | \"first\" | \"last\" | \"random\"`（默认 `\"first\"`）\n- `transition?: ValueAnimationTransition<any> | AnimationOptions`（默认 `{ type: \"spring\", damping: 30, stiffness: 300, }`） — Motion 缓动配置\n\n### 交付要求\n输出完整可直接运行的 `text-3d-flip.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「3D 字母翻转文字（default）」：悬停时每个字母依次错峰进行 3D 透视翻转的精致动效。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text 3D Flip\" (default) component in React + TypeScript + Tailwind CSS + motion/react: A 3D text animation that rotates each letter on hover.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Applies CSS 3D `perspective` and `rotateX` / `rotateY` transforms (`transform-style: preserve-3d`) for tactile depth.\n\n### Key Props\n- `children: React.ReactNode` — The content to be displayed and animated.\n- `as?: React.ElementType` (default: `\"p\"`) — HTML element to render the component as.\n- `className?: string` — Class name for the main container element.\n- `textClassName?: string` — Class name for each letter (visible before flip).\n- `flipTextClassName?: string` — Class name for each letter (revealed after flip).\n- `staggerDuration?: number` (default: `0.05`) — Duration of stagger delay between each letter in seconds.\n- `staggerFrom?: number | \"center\" | \"first\" | \"last\" | \"random\"` (default: `\"first\"`) — Direction to stagger animations from. Use a number to stagger from a specific character in\n- `transition?: ValueAnimationTransition<any> | AnimationOptions` (default: `{ type: \"spring\", damping: 30, stiffness: 300, }`) — Animation transition configuration from Motion.\n\n### Delivery\nProvide complete drop-in `text-3d-flip.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

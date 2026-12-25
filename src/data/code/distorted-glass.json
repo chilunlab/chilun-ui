@@ -1,0 +1,24 @@
+{
+  "name": "distorted-glass",
+  "files": [
+    {
+      "path": "components/chilun/distorted-glass.tsx",
+      "filename": "distorted-glass.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport const DistortedGlass = ({ className }: { className?: string }) => {\n  return (\n    <>\n      <div\n        className={cn(\n          \"relative hidden h-[50px] w-[360px] overflow-hidden rounded-b-2xl lg:w-[600px] xl:block xl:w-full\",\n          className\n        )}\n      >\n        <div className=\"pointer-events-none absolute bottom-0 z-10 size-full overflow-hidden rounded-b-2xl border border-[#f5f5f51a]\">\n          <div className=\"glass-effect size-full\"></div>\n        </div>\n        <svg>\n          <title>Distorted Glass</title>\n          <defs>\n            <filter id=\"fractal-noise-glass\">\n              <feTurbulence\n                type=\"fractalNoise\"\n                baseFrequency=\"0.12 0.12\"\n                numOctaves=\"1\"\n                result=\"warp\"\n              ></feTurbulence>\n              <feDisplacementMap\n                xChannelSelector=\"R\"\n                yChannelSelector=\"G\"\n                scale=\"30\"\n                in=\"SourceGraphic\"\n                in2=\"warp\"\n              />\n            </filter>\n          </defs>\n        </svg>\n      </div>\n\n      <style>{`\n        .glass-effect {\n          background: rgba(0, 0, 0, 0.2);\n          background: repeating-radial-gradient(\n            circle at 50%50%,\n            rgb(255 255 255 / 0),\n            rgba(255, 255, 255, 0.2) 10px,\n            rgb(255 255 255) 31px\n          );\n          filter: url(#fractal-noise-glass);\n          background-size: 6px 6px;\n          backdrop-filter: blur(0px);\n        }\n      `}</style>\n    </>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "distorted-glass-demo": {
+      "path": "examples/distorted-glass-demo.tsx",
+      "filename": "distorted-glass-demo.tsx",
+      "content": "import { DistortedGlass } from \"@/components/chilun/distorted-glass\"\n\nexport default function DistortedGlassDemo() {\n  return (\n    <div className=\"relative flex h-44 w-80 items-end justify-center overflow-hidden rounded-2xl border border-border bg-gradient-to-br from-sky-500/30 via-indigo-500/30 to-fuchsia-500/30 p-4\">\n      <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center text-3xl font-black tracking-widest opacity-60\">\n        CHILUN GLASS\n      </div>\n      <DistortedGlass className=\"!block !h-16 !w-full rounded-xl\" />\n    </div>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「液态折射毛玻璃（DistortedGlass）」组件：结合 SVG feTurbulence 位移滤镜与 backdrop-filter 打造的波纹折射光学毛玻璃层。\n\n### 核心机制\n1. 结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `distorted-glass.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「液态折射毛玻璃（DistortedGlass）」：结合 SVG feTurbulence 位移滤镜与 backdrop-filter 打造的波纹折射光学毛玻璃层。 核心做法：结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Distorted Glass\" (DistortedGlass) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Optical frosted glass layer combining SVG feTurbulence displacement filters with backdrop blur.\n\n### Core Mechanics\n1. Combines inline SVG filter primitives (`feTurbulence` / `feDisplacementMap` / blur) with CSS `backdrop-filter` for optical refraction or gooey blending.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `distorted-glass.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

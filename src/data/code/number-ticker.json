@@ -1,0 +1,80 @@
+{
+  "name": "number-ticker",
+  "files": [
+    {
+      "path": "components/chilun/number-ticker.tsx",
+      "filename": "number-ticker.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, type ComponentPropsWithoutRef } from \"react\"\nimport { useInView, useMotionValue, useSpring } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface NumberTickerProps extends ComponentPropsWithoutRef<\"span\"> {\n  /** The value to count to. */\n  value: number\n  /** The value to start counting from. */\n  startValue?: number\n  /** The direction to count in. */\n  direction?: \"up\" | \"down\"\n  /** The delay before counting. */\n  delay?: number\n  /** The number of decimal places to show. */\n  decimalPlaces?: number\n}\n\nfunction formatNumber(value: number, decimalPlaces: number) {\n  return Intl.NumberFormat(\"en-US\", {\n    minimumFractionDigits: decimalPlaces,\n    maximumFractionDigits: decimalPlaces,\n  }).format(Number(value.toFixed(decimalPlaces)))\n}\n\nexport function NumberTicker({\n  value,\n  startValue = 0,\n  direction = \"up\",\n  delay = 0,\n  className,\n  decimalPlaces = 0,\n  ...props\n}: NumberTickerProps) {\n  const ref = useRef<HTMLSpanElement>(null)\n  const initialValue = direction === \"down\" ? value : startValue\n  const motionValue = useMotionValue(initialValue)\n  const springValue = useSpring(motionValue, {\n    damping: 60,\n    stiffness: 100,\n  })\n  const isInView = useInView(ref, { once: true, margin: \"0px\" })\n\n  useEffect(() => {\n    let timer: ReturnType<typeof setTimeout> | null = null\n\n    if (isInView) {\n      timer = setTimeout(() => {\n        motionValue.set(direction === \"down\" ? startValue : value)\n      }, delay * 1000)\n    }\n\n    return () => {\n      if (timer !== null) {\n        clearTimeout(timer)\n      }\n    }\n  }, [motionValue, isInView, delay, value, direction, startValue])\n\n  useEffect(\n    () =>\n      springValue.on(\"change\", (latest) => {\n        if (ref.current) {\n          ref.current.textContent = formatNumber(latest, decimalPlaces)\n        }\n      }),\n    [springValue, decimalPlaces]\n  )\n\n  return (\n    <span\n      ref={ref}\n      className={cn(\n        \"inline-block tracking-wider text-black tabular-nums dark:text-white\",\n        className\n      )}\n      {...props}\n    >\n      {formatNumber(initialValue, decimalPlaces)}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "number-ticker-demo": {
+      "path": "examples/number-ticker-demo.tsx",
+      "filename": "number-ticker-demo.tsx",
+      "content": "import { NumberTicker } from \"@/components/chilun/number-ticker\"\n\nexport default function NumberTickerDemo() {\n  return (\n    <NumberTicker\n      value={100}\n      className=\"text-8xl font-medium tracking-tighter whitespace-pre-wrap text-black dark:text-white\"\n    />\n  )\n}\n"
+    },
+    "number-ticker-demo-2": {
+      "path": "examples/number-ticker-demo-2.tsx",
+      "filename": "number-ticker-demo-2.tsx",
+      "content": "import { NumberTicker } from \"@/components/chilun/number-ticker\"\n\nexport default function NumberTickerDemo() {\n  return (\n    <NumberTicker\n      value={100}\n      startValue={80}\n      className=\"text-8xl font-medium tracking-tighter whitespace-pre-wrap text-black dark:text-white\"\n    />\n  )\n}\n"
+    },
+    "number-ticker-decimal-demo": {
+      "path": "examples/number-ticker-decimal-demo.tsx",
+      "filename": "number-ticker-decimal-demo.tsx",
+      "content": "import { NumberTicker } from \"@/components/chilun/number-ticker\"\n\nexport default function NumberTickerDemo() {\n  return (\n    <NumberTicker\n      value={5.67}\n      decimalPlaces={2}\n      className=\"text-8xl font-medium tracking-tighter whitespace-pre-wrap text-black dark:text-white\"\n    />\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "NumberTicker",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "The value to count to."
+        },
+        {
+          "name": "startValue",
+          "type": "number",
+          "required": false,
+          "description": "The value to start counting from.",
+          "default": "0"
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\"",
+          "required": false,
+          "description": "The direction to count in.",
+          "default": "\"up\""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "description": "The delay before counting.",
+          "default": "0"
+        },
+        {
+          "name": "decimalPlaces",
+          "type": "number",
+          "required": false,
+          "description": "The number of decimal places to show.",
+          "default": "0"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「数字滚动计数器（NumberTicker）」组件：弹簧物理曲线驱动的数字递增/递减动画，支持小数位。\n\n### 核心机制\n1. 基于 `motion/react`（`useSpring`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `value: number` — 目标数值\n- `startValue?: number`（默认 `0`） — 起始数值\n- `direction?: \"up\" | \"down\"`（默认 `\"up\"`） — 运动或展开方向\n- `delay?: number`（默认 `0`） — 动画延迟时间\n- `decimalPlaces?: number`（默认 `0`） — 保留小数位数\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `number-ticker.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「数字滚动计数器（NumberTicker）」：弹簧物理曲线驱动的数字递增/递减动画，支持小数位。 核心做法：基于 `motion/react`（`useSpring`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Number Ticker\" (NumberTicker) component in React + TypeScript + Tailwind CSS + motion/react: Example showing animated counting numbers.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useSpring`, `useMotionValue`, `useInView`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `value: number` — The value to count to.\n- `startValue?: number` (default: `0`) — The value to start counting from.\n- `direction?: \"up\" | \"down\"` (default: `\"up\"`) — The direction to count in.\n- `delay?: number` (default: `0`) — The delay before counting.\n- `decimalPlaces?: number` (default: `0`) — The number of decimal places to show.\n- `className?: string` — Additional CSS classes for the component.\n\n### Delivery\nProvide complete drop-in `number-ticker.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

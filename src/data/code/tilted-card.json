@@ -1,0 +1,24 @@
+{
+  "name": "tilted-card",
+  "files": [
+    {
+      "path": "components/chilun/tilted-card.tsx",
+      "filename": "tilted-card.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\ninterface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  title: string;\r\n}\r\nexport default function TiltCard({ title, className }: TiltCardProps) {\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"max-h-fit transform rounded-full border border-border bg-muted px-6 py-2 text-foreground transition-all duration-500 ease-out hover:-rotate-2 hover:scale-110 hover:shadow-lg\",\r\n        className,\r\n      )}\r\n    >\r\n      <span className=\"text-[15px] font-medium\">{title}</span>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "tilted-card-demo": {
+      "path": "examples/tilted-card-demo.tsx",
+      "filename": "tilted-card-demo.tsx",
+      "content": "import TiltCard from \"@/components/chilun/tilted-card\"\n\nexport default function TiltedCardDemo() {\n  return <TiltCard title=\"齿轮科技 · 动效卡片\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「悬停归正微倾卡片（TiltedCard）」组件：默认呈自然俏皮倾角、悬停时丝滑归正放大的精选展示卡片。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `title: string`\n\n### 交付要求\n输出完整可直接运行的 `tilted-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「悬停归正微倾卡片（TiltedCard）」：默认呈自然俏皮倾角、悬停时丝滑归正放大的精选展示卡片。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Tilted Card\" (TiltedCard) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Playfully angled feature card that straightens and scales up smoothly on hover.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `title: string`\n\n### Delivery\nProvide complete drop-in `tilted-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

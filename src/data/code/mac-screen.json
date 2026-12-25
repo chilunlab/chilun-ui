@@ -1,0 +1,24 @@
+{
+  "name": "mac-screen",
+  "files": [
+    {
+      "path": "components/chilun/mac-screen.tsx",
+      "filename": "mac-screen.tsx",
+      "content": "\"use client\"\n\ninterface MacScreenProps {\n  gifUrl?: string\n  alt?: string\n}\n\nexport function MacScreen({\n  gifUrl = \"https://media.giphy.com/media/sIIhZliB2McAo/giphy.gif\",\n  alt = \"Screen content\",\n}: MacScreenProps) {\n  return (\n    <div className=\"relative inline-block\">\n      {/* Mac Computer Image */}\n      <img\n        alt=\"Classic Macintosh Computer\"\n        className=\"w-full max-w-lg\"\n        src=\"/component-frames/apple-computer-img.png\"\n      />\n\n      {/* GIF overlay — all % so it tracks the responsive frame image (fixed rem width broke in previews) */}\n      <div\n        className=\"absolute overflow-hidden\"\n        style={{\n          top: \"22.27%\",\n          left: \"35.6%\",\n          width: \"28.79%\",\n          height: \"37.89%\",\n          borderRadius: \"2.5%\",\n        }}\n      >\n        <img alt={alt} className=\"h-full w-full object-cover\" src={gifUrl} />\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "mac-screen-demo": {
+      "path": "examples/mac-screen-demo.tsx",
+      "filename": "mac-screen-demo.tsx",
+      "content": "import { MacScreen } from \"@/components/chilun/mac-screen\"\n\nexport default function MacScreenDemo() {\n  return <MacScreen gifUrl=\"/pixel-image-demo.jpg\" alt=\"Chilun Desktop Preview\" />\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「Mac 桌面屏幕样机（MacScreen）」组件：极简优雅的桌面显示器矢量边框样机，适合展示 Web 应用与动图演示。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `gifUrl?: string`\n- `alt?: string`（默认 `\"Screen content\"`）\n\n### 交付要求\n输出完整可直接运行的 `mac-screen.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「Mac 桌面屏幕样机（MacScreen）」：极简优雅的桌面显示器矢量边框样机，适合展示 Web 应用与动图演示。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Mac Screen\" (MacScreen) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Minimalist desktop monitor vector mockup for framing web apps and product demos.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `gifUrl?: string`\n- `alt?: string` (default: `\"Screen content\"`)\n\n### Delivery\nProvide complete drop-in `mac-screen.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

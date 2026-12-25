@@ -1,0 +1,78 @@
+{
+  "name": "meteors",
+  "files": [
+    {
+      "path": "components/chilun/meteors.tsx",
+      "filename": "meteors.tsx",
+      "content": "\"use client\"\n\nimport React, { useEffect, useState } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface MeteorsProps {\n  /** Number of meteors. */\n  number?: number\n  /** Minimum delay in seconds before meteor animation starts. */\n  minDelay?: number\n  /** Maximum delay in seconds before meteor animation starts. */\n  maxDelay?: number\n  /** Minimum duration in seconds for meteor animation. */\n  minDuration?: number\n  /** Maximum duration in seconds for meteor animation. */\n  maxDuration?: number\n  /** Angle in degrees for meteor trajectory. */\n  angle?: number\n  /** Optional additional CSS classes. */\n  className?: string\n}\n\nexport const Meteors = ({\n  number = 20,\n  minDelay = 0.2,\n  maxDelay = 1.2,\n  minDuration = 2,\n  maxDuration = 10,\n  angle = 215,\n  className,\n}: MeteorsProps) => {\n  const [meteorStyles, setMeteorStyles] = useState<Array<React.CSSProperties>>(\n    []\n  )\n\n  useEffect(() => {\n    const styles = [...new Array(number)].map(() => ({\n      \"--angle\": -angle + \"deg\",\n      top: \"-5%\",\n      left: `calc(0% + ${Math.floor(Math.random() * window.innerWidth)}px)`,\n      animationDelay: Math.random() * (maxDelay - minDelay) + minDelay + \"s\",\n      animationDuration:\n        Math.floor(Math.random() * (maxDuration - minDuration) + minDuration) +\n        \"s\",\n    }))\n    setMeteorStyles(styles)\n  }, [number, minDelay, maxDelay, minDuration, maxDuration, angle])\n\n  return (\n    <>\n      {[...meteorStyles].map((style, idx) => (\n        // Meteor Head\n        <span\n          key={idx}\n          style={{ ...style }}\n          className={cn(\n            \"animate-meteor pointer-events-none absolute size-0.5 rotate-(--angle) rounded-full bg-zinc-500 shadow-[0_0_0_1px_#ffffff10] motion-reduce:hidden\",\n            className\n          )}\n        >\n          {/* Meteor Tail */}\n          <div className=\"pointer-events-none absolute top-1/2 -z-10 h-px w-12.5 -translate-y-1/2 bg-linear-to-r from-zinc-500 to-transparent\" />\n        </span>\n      ))}\n    </>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "meteors-demo": {
+      "path": "examples/meteors-demo.tsx",
+      "filename": "meteors-demo.tsx",
+      "content": "import { Meteors } from \"@/components/chilun/meteors\"\n\nexport default function MeteorDemo() {\n  return (\n    <div className=\"relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <Meteors number={30} />\n      <span className=\"pointer-events-none bg-linear-to-b from-black to-gray-300/80 bg-clip-text text-center text-8xl leading-none font-semibold whitespace-pre-wrap text-transparent dark:from-white dark:to-slate-900/10\">\n        Meteors\n      </span>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-meteor: meteor 5s linear infinite;\n}\n\n@keyframes meteor {\n  0% {\n    transform: rotate(var(--angle)) translateX(0);\n    opacity: 1;\n  }\n  70% {\n    opacity: 1;\n  }\n  100% {\n    transform: rotate(var(--angle)) translateX(-500px);\n    opacity: 0;\n  }\n}",
+  "props": [
+    {
+      "exportName": "Meteors",
+      "props": [
+        {
+          "name": "number",
+          "type": "number",
+          "required": false,
+          "description": "Number of meteors.",
+          "default": "20"
+        },
+        {
+          "name": "minDelay",
+          "type": "number",
+          "required": false,
+          "description": "Minimum delay in seconds before meteor animation starts.",
+          "default": "0.2"
+        },
+        {
+          "name": "maxDelay",
+          "type": "number",
+          "required": false,
+          "description": "Maximum delay in seconds before meteor animation starts.",
+          "default": "1.2"
+        },
+        {
+          "name": "minDuration",
+          "type": "number",
+          "required": false,
+          "description": "Minimum duration in seconds for meteor animation.",
+          "default": "2"
+        },
+        {
+          "name": "maxDuration",
+          "type": "number",
+          "required": false,
+          "description": "Maximum duration in seconds for meteor animation.",
+          "default": "10"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "required": false,
+          "description": "Angle in degrees for meteor trajectory.",
+          "default": "215"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Optional additional CSS classes."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「流星雨特效（Meteors）」组件：带拖尾渐变的斜向划落流星雨背景点缀效果。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `number?: number`（默认 `20`）\n- `minDelay?: number`（默认 `0.2`）\n- `maxDelay?: number`（默认 `1.2`）\n- `minDuration?: number`（默认 `2`）\n- `maxDuration?: number`（默认 `10`）\n- `angle?: number`（默认 `215`） — 倾斜或渐变角度\n- `className?: string` — 自定义容器类名\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-meteor: meteor 5s linear infinite;\n}\n\n@keyframes meteor {\n  0% {\n    transform: rotate(var(--angle)) translateX(0);\n    opacity: 1;\n  }\n  70% {\n    opacity: 1;\n  }\n  100% {\n    transform: rotate(var(--angle)) translateX(-500px);\n    opacity: 0;\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `meteors.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「流星雨特效（Meteors）」：带拖尾渐变的斜向划落流星雨背景点缀效果。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Meteors\" (Meteors) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A meteor shower effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `number?: number` (default: `20`) — Number of meteors.\n- `minDelay?: number` (default: `0.2`) — Minimum delay in seconds before meteor animation starts.\n- `maxDelay?: number` (default: `1.2`) — Maximum delay in seconds before meteor animation starts.\n- `minDuration?: number` (default: `2`) — Minimum duration in seconds for meteor animation.\n- `maxDuration?: number` (default: `10`) — Maximum duration in seconds for meteor animation.\n- `angle?: number` (default: `215`) — Angle in degrees for meteor trajectory.\n- `className?: string` — Optional additional CSS classes.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-meteor: meteor 5s linear infinite;\n}\n\n@keyframes meteor {\n  0% {\n    transform: rotate(var(--angle)) translateX(0);\n    opacity: 1;\n  }\n  70% {\n    opacity: 1;\n  }\n  100% {\n    transform: rotate(var(--angle)) translateX(-500px);\n    opacity: 0;\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `meteors.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

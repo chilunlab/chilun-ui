@@ -1,0 +1,24 @@
+{
+  "name": "menu-animation",
+  "files": [
+    {
+      "path": "components/chilun/menu-animation.tsx",
+      "filename": "menu-animation.tsx",
+      "content": "import { ArrowRight } from \"lucide-react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface MenuAnimationProps {\r\n  menuItems: string[];\r\n  className?: string;\r\n}\r\n\r\nexport default function MenuAnimation({ menuItems, className }: MenuAnimationProps) {\r\n  return (\r\n    <div className={cn(\"flex min-w-fit flex-col gap-2 overflow-hidden px-10\", className)}>\r\n      {menuItems.map((item) => (\r\n        // The row alone takes the pointer. Its children move on hover, and if they took the\r\n        // pointer too, a pointer at the text's edge would unhover the row as the text slid away.\r\n        <div\r\n          key={item}\r\n          className=\"group/menu flex cursor-pointer items-center gap-3 *:pointer-events-none\"\r\n        >\r\n          <ArrowRight className=\"size-9 shrink-0 -translate-x-full text-foreground opacity-0 transition-all duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:text-blue-500 group-hover/menu:opacity-100 dark:group-hover/menu:text-blue-400\" />\r\n\r\n          <span className=\"z-10 -translate-x-12 whitespace-nowrap text-4xl font-semibold tracking-tight text-foreground transition-transform duration-300 ease-out group-hover/menu:translate-x-0 group-hover/menu:text-blue-500 dark:group-hover/menu:text-blue-400\">\r\n            {item}\r\n          </span>\r\n        </div>\r\n      ))}\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "menu-animation-demo": {
+      "path": "examples/menu-animation-demo.tsx",
+      "filename": "menu-animation-demo.tsx",
+      "content": "import MenuAnimation from \"@/components/chilun/menu-animation\"\n\nexport default function MenuAnimationDemo() {\n  return <MenuAnimation menuItems={[\"动效组件库\", \"全端标准组件\", \"设计系统规范\", \"开源图标字体\"]} />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「箭头滑入交互菜单（MenuAnimation）」组件：悬停任意导航菜单项时方向箭头平滑滑入并推动文字右移。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `menuItems: string[]`\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `menu-animation.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「箭头滑入交互菜单（MenuAnimation）」：悬停任意导航菜单项时方向箭头平滑滑入并推动文字右移。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Menu Animation\" (MenuAnimation) component in React + TypeScript + Tailwind CSS + lucide-react: Interactive navigation list where a directional arrow slides in and nudges item text on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `menuItems: string[]`\n- `className?: string`\n\n### Delivery\nProvide complete drop-in `menu-animation.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

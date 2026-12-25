@@ -1,0 +1,24 @@
+{
+  "name": "progress-bar",
+  "files": [
+    {
+      "path": "components/chilun/progress-bar.tsx",
+      "filename": "progress-bar.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useLayoutEffect, useRef, useState } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface ProgressProps {\r\n  progress: number;\r\n  /** Classes for the filled bars. */\r\n  filledClassName?: string;\r\n  /** Classes for the empty bars. */\r\n  emptyClassName?: string;\r\n}\r\n\r\nexport default function Progress({ progress, filledClassName, emptyClassName }: ProgressProps) {\r\n  const [width, setWidth] = useState(0);\r\n\r\n  const barWidth = 2;\r\n  const gap = 2;\r\n\r\n  const bars = Math.floor(width / (barWidth + gap));\r\n  const containerRef = useRef<HTMLDivElement>(null);\r\n\r\n  useLayoutEffect(() => {\r\n    setWidth(containerRef.current?.offsetWidth ?? 0);\r\n  }, []);\r\n\r\n  const [shouldUseValue, setShouldUseValue] = useState(false);\r\n\r\n  useLayoutEffect(() => {\r\n    const timeout = setTimeout(() => {\r\n      setShouldUseValue(true);\r\n    }, 250);\r\n    return () => clearTimeout(timeout);\r\n  }, []);\r\n\r\n  return (\r\n    <div\r\n      ref={containerRef}\r\n      className=\"relative flex h-3 w-full min-w-4 flex-wrap gap-0.5 overflow-hidden\"\r\n    >\r\n      {Array.from(Array(bars)).map((_, index) => {\r\n        const highlight = shouldUseValue ? index / bars < progress / 100 : 0;\r\n        return (\r\n          <div\r\n            className={cn(\r\n              \"h-full w-0.5 rounded-full transition-all\",\r\n              highlight\r\n                ? cn(\r\n                    \"bg-blue-500 duration-75 group-hover/progress:bg-blue-400 group-active/progress:bg-blue-400 dark:bg-blue-400 dark:group-hover/progress:bg-blue-300 dark:group-active/progress:bg-blue-300\",\r\n                    filledClassName,\r\n                  )\r\n                : cn(\r\n                    \"bg-foreground/10 duration-300 group-hover/progress:scale-75 group-hover/progress:bg-foreground/5 group-active/progress:scale-75 group-active/progress:bg-foreground/5\",\r\n                    emptyClassName,\r\n                  ),\r\n            )}\r\n            style={{\r\n              transitionDelay: highlight ? `${index * 6}ms` : \"0ms\",\r\n            }}\r\n            key={`bar_${index}`}\r\n          />\r\n        );\r\n      })}\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "progress-bar-demo": {
+      "path": "examples/progress-bar-demo.tsx",
+      "filename": "progress-bar-demo.tsx",
+      "content": "import Progress from \"@/components/chilun/progress-bar\"\n\nexport default function ProgressBarDemo() {\n  return (\n    <div className=\"w-64\">\n      <Progress progress={72} filledClassName=\"bg-indigo-500\" emptyClassName=\"bg-muted\" />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「分段脉冲进度条（ProgressBar）」组件：由等距独立刻度条组成的高科技感分段进度可视化条。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `progress: number`\n- `filledClassName?: string`\n- `emptyClassName?: string`\n\n### 交付要求\n输出完整可直接运行的 `progress-bar.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「分段脉冲进度条（ProgressBar）」：由等距独立刻度条组成的高科技感分段进度可视化条。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Segmented Progress\" (ProgressBar) component in React + TypeScript + Tailwind CSS (zero extra animation deps): High-tech segmented progress bar composed of evenly spaced pulsing tick cells.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `progress: number`\n- `filledClassName?: string`\n- `emptyClassName?: string`\n\n### Delivery\nProvide complete drop-in `progress-bar.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

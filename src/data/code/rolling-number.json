@@ -1,0 +1,24 @@
+{
+  "name": "rolling-number",
+  "files": [
+    {
+      "path": "components/chilun/rolling-number.tsx",
+      "filename": "rolling-number.tsx",
+      "content": "\"use client\"\n\nimport { useEffect } from \"react\"\nimport { motion, MotionValue, useSpring, useTransform } from \"motion/react\"\n\ninterface RollingNumberProps {\n  value: number\n  mass?: number\n  stiffness?: number\n  damping?: number\n  precision?: number\n  format?: (value: number) => string\n  onAnimationStart?: () => void\n  onAnimationComplete?: () => void\n}\n\nexport function RollingNumber({\n  value,\n  mass = 0.8,\n  stiffness = 75,\n  damping = 15,\n  precision = 0,\n  format = (num) => num.toLocaleString(),\n  onAnimationStart,\n  onAnimationComplete,\n}: RollingNumberProps) {\n  const spring = useSpring(value, { mass, stiffness, damping })\n  const display: MotionValue<string> = useTransform(spring, (current) =>\n    format(parseFloat(current.toFixed(precision)))\n  )\n\n  useEffect(() => {\n    spring.set(value)\n    if (onAnimationStart) onAnimationStart()\n    const unsubscribe = spring.on(\"change\", () => {\n      if (spring.get() === value && onAnimationComplete) onAnimationComplete()\n    })\n    return () => unsubscribe()\n  }, [spring, value, onAnimationStart, onAnimationComplete])\n\n  return <motion.span>{display}</motion.span>\n}\n"
+    }
+  ],
+  "demos": {
+    "rolling-number-demo": {
+      "path": "examples/rolling-number-demo.tsx",
+      "filename": "rolling-number-demo.tsx",
+      "content": "import { useEffect, useState } from \"react\"\nimport { RollingNumber } from \"@/components/chilun/rolling-number\"\n\nexport default function RollingNumberDemo() {\n  const [n, setN] = useState(299)\n  useEffect(() => {\n    const t = setInterval(() => setN((v) => (v === 299 ? 1499 : 299)), 2400)\n    return () => clearInterval(t)\n  }, [])\n  return (\n    <div className=\"text-4xl font-bold tracking-tight tabular-nums\">\n      ¥<RollingNumber value={n} />\n    </div>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「物理滚动计价数字（RollingNumber）」组件：支持自定义弹簧质量、阻尼与格式化函数的丝滑数字滚动组件。\n\n### 核心机制\n1. 基于 `motion/react`（`useTransform`, `useSpring`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `value: number` — 目标数值\n- `mass?: number`（默认 `0.8`）\n- `stiffness?: number`（默认 `75`）\n- `damping?: number`（默认 `15`）\n- `precision?: number`（默认 `0`）\n- `format?: (value: number) => string`\n- `onAnimationStart?: () => void`\n- `onAnimationComplete?: () => void`\n\n### 交付要求\n输出完整可直接运行的 `rolling-number.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「物理滚动计价数字（RollingNumber）」：支持自定义弹簧质量、阻尼与格式化函数的丝滑数字滚动组件。 核心做法：基于 `motion/react`（`useTransform`, `useSpring`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Rolling Number\" (RollingNumber) component in React + TypeScript + Tailwind CSS + motion/react: Spring-driven rolling odometer counter supporting custom mass, damping, and formatters.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useTransform`, `useSpring`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `value: number`\n- `mass?: number` (default: `0.8`)\n- `stiffness?: number` (default: `75`)\n- `damping?: number` (default: `15`)\n- `precision?: number` (default: `0`)\n- `format?: (value: number) => string`\n- `onAnimationStart?: () => void`\n- `onAnimationComplete?: () => void`\n\n### Delivery\nProvide complete drop-in `rolling-number.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

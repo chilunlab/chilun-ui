@@ -1,0 +1,81 @@
+{
+  "name": "pulsating-button",
+  "files": [
+    {
+      "path": "components/chilun/pulsating-button.tsx",
+      "filename": "pulsating-button.tsx",
+      "content": "\"use client\"\n\nimport React, { useImperativeHandle, useLayoutEffect, useRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface PulsatingButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\n  /**\n   * Any valid CSS color for the pulsing waves.\n   * @default Derived from the button background\n   */\n  pulseColor?: string\n  /** The duration of one pulse. */\n  duration?: string\n  /** How far the pulse expands from the button. */\n  distance?: string\n  /** The pulse animation style. */\n  variant?: \"pulse\" | \"ripple\"\n}\n\nexport const PulsatingButton = React.forwardRef<\n  HTMLButtonElement,\n  PulsatingButtonProps\n>(\n  (\n    {\n      className,\n      children,\n      pulseColor,\n      duration = \"1.5s\",\n      distance = \"8px\",\n      variant = \"pulse\",\n      ...props\n    },\n    ref\n  ) => {\n    const innerRef = useRef<HTMLButtonElement>(null)\n    useImperativeHandle(ref, () => innerRef.current!)\n\n    useLayoutEffect(() => {\n      const button = innerRef.current\n      if (!button) return\n\n      if (pulseColor) {\n        button.style.removeProperty(\"--bg\")\n        return\n      }\n\n      let animationFrameId = 0\n      let currentBg = \"\"\n\n      const updateBg = () => {\n        animationFrameId = 0\n\n        const nextBg = getComputedStyle(button).backgroundColor\n        if (nextBg === currentBg) return\n\n        currentBg = nextBg\n        button.style.setProperty(\"--bg\", nextBg)\n      }\n\n      const scheduleBgUpdate = () => {\n        if (animationFrameId) return\n        animationFrameId = window.requestAnimationFrame(updateBg)\n      }\n\n      updateBg()\n\n      const themeObserver = new MutationObserver(scheduleBgUpdate)\n      themeObserver.observe(document.documentElement, {\n        attributes: true,\n        attributeFilter: [\"class\"],\n      })\n\n      const buttonObserver = new MutationObserver(scheduleBgUpdate)\n      buttonObserver.observe(button, {\n        attributes: true,\n      })\n\n      const syncEvents = [\n        \"blur\",\n        \"focus\",\n        \"pointerenter\",\n        \"pointerleave\",\n      ] as const\n\n      for (const eventName of syncEvents) {\n        button.addEventListener(eventName, scheduleBgUpdate)\n      }\n\n      return () => {\n        if (animationFrameId) {\n          window.cancelAnimationFrame(animationFrameId)\n        }\n\n        themeObserver.disconnect()\n        buttonObserver.disconnect()\n\n        for (const eventName of syncEvents) {\n          button.removeEventListener(eventName, scheduleBgUpdate)\n        }\n      }\n    }, [pulseColor])\n\n    return (\n      <button\n        ref={innerRef}\n        className={cn(\n          \"bg-primary text-primary-foreground relative flex cursor-pointer items-center justify-center rounded-lg px-4 py-2 text-center\",\n          className\n        )}\n        style={\n          {\n            ...(pulseColor && { \"--pulse-color\": pulseColor }),\n            \"--duration\": duration,\n            \"--distance\": distance,\n          } as React.CSSProperties\n        }\n        {...props}\n      >\n        <span className=\"relative z-10\">{children}</span>\n        <span\n          aria-hidden=\"true\"\n          className={cn(\n            \"pointer-events-none absolute inset-0 rounded-[inherit] bg-inherit\",\n            variant === \"pulse\" ? \"animate-pulse\" : \"animate-pulse-ripple\"\n          )}\n        />\n      </button>\n    )\n  }\n)\n\nPulsatingButton.displayName = \"PulsatingButton\"\n"
+    }
+  ],
+  "demos": {
+    "pulsating-button-demo": {
+      "path": "examples/pulsating-button-demo.tsx",
+      "filename": "pulsating-button-demo.tsx",
+      "content": "import { PulsatingButton } from \"@/components/chilun/pulsating-button\"\n\nexport default function PulsatingButtonDemo() {\n  return <PulsatingButton>Join Affiliate Program</PulsatingButton>\n}\n"
+    },
+    "pulsating-button-demo-2": {
+      "path": "examples/pulsating-button-demo-2.tsx",
+      "filename": "pulsating-button-demo-2.tsx",
+      "content": "import { PulsatingButton } from \"@/components/chilun/pulsating-button\"\n\nexport default function PulsatingButtonDemo2() {\n  return (\n    <PulsatingButton\n      variant=\"ripple\"\n      distance=\"10px\"\n      className=\"bg-blue-400 text-white\"\n    >\n      Join Affiliate Program\n    </PulsatingButton>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-pulse: pulse var(--duration) ease-out infinite;\n  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;\n}\n\n@keyframes pulse {\n  0%, 100% {\n    box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n  50% {\n    box-shadow: 0 0 0 var(--distance) var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n}\n@keyframes pulse-ripple {\n  0% {\n    box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);\n  }\n  100% {\n    box-shadow: 0 0 0 var(--distance) oklch(from var(--pulse-color, var(--bg)) l c h / 0);\n  }\n}",
+  "props": [
+    {
+      "exportName": "PulsatingButton",
+      "props": [
+        {
+          "name": "pulseColor",
+          "type": "string",
+          "required": false,
+          "description": "Any valid CSS color for the pulsing waves.",
+          "default": "Derived from the button background"
+        },
+        {
+          "name": "duration",
+          "type": "string",
+          "required": false,
+          "description": "The duration of one pulse.",
+          "default": "\"1.5s\""
+        },
+        {
+          "name": "distance",
+          "type": "string",
+          "required": false,
+          "description": "How far the pulse expands from the button.",
+          "default": "\"8px\""
+        },
+        {
+          "name": "variant",
+          "type": "\"pulse\" | \"ripple\"",
+          "required": false,
+          "description": "The pulse animation style.",
+          "default": "\"pulse\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component."
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<HTMLButtonElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「脉冲光环按钮（PulsatingButton）」组件：外圈持续散发呼吸脉冲波纹、强引导点击的 CTA 按钮。\n\n### 核心机制\n1. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n2. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n\n### 关键 Props\n- `pulseColor?: string`（默认 `Derived from the button background`）\n- `duration?: string`（默认 `\"1.5s\"`） — 动画周期时长\n- `distance?: string`（默认 `\"8px\"`）\n- `variant?: \"pulse\" | \"ripple\"`（默认 `\"pulse\"`） — 视觉风格变体\n- `className?: string` — 自定义容器类名\n- `children?: React.ReactNode` — 内部渲染内容\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-pulse: pulse var(--duration) ease-out infinite;\n  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;\n}\n\n@keyframes pulse {\n  0%, 100% {\n    box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n  50% {\n    box-shadow: 0 0 0 var(--distance) var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n}\n@keyframes pulse-ripple {\n  0% {\n    box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);\n  }\n  100% {\n    box-shadow: 0 0 0 var(--distance) oklch(from var(--pulse-color, var(--bg)) l c h / 0);\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `pulsating-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「脉冲光环按钮（PulsatingButton）」：外圈持续散发呼吸脉冲波纹、强引导点击的 CTA 按钮。 核心做法：在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Pulsating Button\" (PulsatingButton) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An animated pulsating button.\n\n### Core Mechanics\n1. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n2. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n\n### Key Props\n- `pulseColor?: string` (default: `Derived from the button background`) — Any valid CSS color for the pulsing waves.\n- `duration?: string` (default: `\"1.5s\"`) — The duration of one pulse.\n- `distance?: string` (default: `\"8px\"`) — How far the pulse expands from the button.\n- `variant?: \"pulse\" | \"ripple\"` (default: `\"pulse\"`) — The pulse animation style.\n- `className?: string` — Additional CSS classes for the component.\n- `children?: React.ReactNode` — Content rendered inside the component.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-pulse: pulse var(--duration) ease-out infinite;\n  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;\n}\n\n@keyframes pulse {\n  0%, 100% {\n    box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n  50% {\n    box-shadow: 0 0 0 var(--distance) var(--pulse-color, oklch(from var(--bg) l c h / 0.5));\n  }\n}\n@keyframes pulse-ripple {\n  0% {\n    box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);\n  }\n  100% {\n    box-shadow: 0 0 0 var(--distance) oklch(from var(--pulse-color, var(--bg)) l c h / 0);\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `pulsating-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

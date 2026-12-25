@@ -1,0 +1,57 @@
+{
+  "name": "ripple",
+  "files": [
+    {
+      "path": "components/chilun/ripple.tsx",
+      "filename": "ripple.tsx",
+      "content": "import React, { type ComponentPropsWithoutRef, type CSSProperties } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface RippleProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** The size of the main circle in pixels. */\n  mainCircleSize?: number\n  /** The opacity of the main circle. */\n  mainCircleOpacity?: number\n  /** The number of ripple circles to render. */\n  numCircles?: number\n}\n\nexport const Ripple = React.memo(function Ripple({\n  mainCircleSize = 210,\n  mainCircleOpacity = 0.24,\n  numCircles = 8,\n  className,\n  ...props\n}: RippleProps) {\n  return (\n    <div\n      className={cn(\n        \"pointer-events-none absolute inset-0 mask-[linear-gradient(to_bottom,white,transparent)] select-none\",\n        className\n      )}\n      {...props}\n    >\n      {Array.from({ length: numCircles }, (_, i) => {\n        const size = mainCircleSize + i * 70\n        const opacity = mainCircleOpacity - i * 0.03\n        const animationDelay = `${i * 0.06}s`\n        const borderStyle = \"solid\"\n\n        return (\n          <div\n            key={i}\n            className={`animate-ripple bg-foreground/25 absolute rounded-full border shadow-xl motion-reduce:animate-none`}\n            style={\n              {\n                \"--i\": i,\n                width: `${size}px`,\n                height: `${size}px`,\n                opacity,\n                animationDelay,\n                borderStyle,\n                borderWidth: \"1px\",\n                borderColor: `var(--foreground)`,\n                top: \"50%\",\n                left: \"50%\",\n                transform: \"translate(-50%, -50%) scale(1)\",\n              } as CSSProperties\n            }\n          />\n        )\n      })}\n    </div>\n  )\n})\n\nRipple.displayName = \"Ripple\"\n"
+    }
+  ],
+  "demos": {
+    "ripple-demo": {
+      "path": "examples/ripple-demo.tsx",
+      "filename": "ripple-demo.tsx",
+      "content": "import { Ripple } from \"@/components/chilun/ripple\"\n\nexport default function RippleDemo() {\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <p className=\"z-10 text-center text-5xl font-medium tracking-tighter whitespace-pre-wrap text-white\">\n        Ripple\n      </p>\n      <Ripple />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;\n}\n\n@keyframes ripple {\n  0%, 100% {\n    transform: translate(-50%, -50%) scale(1);\n  }\n  50% {\n    transform: translate(-50%, -50%) scale(0.9);\n  }\n}",
+  "props": [
+    {
+      "exportName": "Ripple",
+      "props": [
+        {
+          "name": "mainCircleSize",
+          "type": "number",
+          "required": false,
+          "description": "The size of the main circle in pixels.",
+          "default": "210"
+        },
+        {
+          "name": "mainCircleOpacity",
+          "type": "number",
+          "required": false,
+          "description": "The opacity of the main circle.",
+          "default": "0.24"
+        },
+        {
+          "name": "numCircles",
+          "type": "number",
+          "required": false,
+          "description": "The number of ripple circles to render.",
+          "default": "8"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「同心扩散涟漪（Ripple）」组件：由中心向外层层脉动扩散的极简同心圆波纹背景。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `mainCircleSize?: number`（默认 `210`）\n- `mainCircleOpacity?: number`（默认 `0.24`）\n- `numCircles?: number`（默认 `8`）\n- `className?: string` — 自定义容器类名\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;\n}\n\n@keyframes ripple {\n  0%, 100% {\n    transform: translate(-50%, -50%) scale(1);\n  }\n  50% {\n    transform: translate(-50%, -50%) scale(0.9);\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `ripple.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「同心扩散涟漪（Ripple）」：由中心向外层层脉动扩散的极简同心圆波纹背景。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Ripple\" (Ripple) component in React + TypeScript + Tailwind CSS (zero extra animation deps): An animated ripple effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `mainCircleSize?: number` (default: `210`) — The size of the main circle in pixels.\n- `mainCircleOpacity?: number` (default: `0.24`) — The opacity of the main circle.\n- `numCircles?: number` (default: `8`) — The number of ripple circles to render.\n- `className?: string` — Additional CSS classes for the component.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-ripple: ripple var(--duration,2s) ease calc(var(--i, 0)*.2s) infinite;\n}\n\n@keyframes ripple {\n  0%, 100% {\n    transform: translate(-50%, -50%) scale(1);\n  }\n  50% {\n    transform: translate(-50%, -50%) scale(0.9);\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `ripple.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

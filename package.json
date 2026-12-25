@@ -1,0 +1,79 @@
+{
+  "name": "chilun-ui-library",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Chilun UI (齿轮组件库) — 11,997+ interactive React + Motion UI assets, AI engineering prompts, drop-in CLI & MCP server.",
+  "homepage": "https://ui.chilunlab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chilunlab/chilun-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chilunlab/chilun-ui/issues"
+  },
+  "license": "MIT",
+  "author": "CHILUN LAB <chilunlab@163.com>",
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "motion",
+    "ui-library",
+    "ai-prompts",
+    "mcp",
+    "cli",
+    "design-system",
+    "chilun-ui"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.mjs",
+    "license:gen": "node scripts/generate-license.mjs",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@radix-ui/react-accordion": "^1.2.12",
+    "@radix-ui/react-icons": "^1.3.2",
+    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-scroll-area": "^1.2.10",
+    "@radix-ui/react-separator": "^1.1.7",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tooltip": "^1.2.8",
+    "@shikijs/transformers": "^3.4.0",
+    "canvas-confetti": "^1.9.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cobe": "^0.6.4",
+    "cookie-parser": "^1.4.7",
+    "countries-list": "^3.1.1",
+    "date-fns": "^4.1.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^0.511.0",
+    "motion": "^12.16.0",
+    "mysql2": "^3.27.0",
+    "nodemailer": "^11.1.0",
+    "react": "^19.1.0",
+    "react-day-picker": "^9.7.0",
+    "react-dom": "^19.1.0",
+    "react-tweet": "^3.2.2",
+    "rough-notation": "^0.5.1",
+    "shiki": "^3.4.0",
+    "svg-dotted-map": "latest",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@vitejs/plugin-react": "^4.5.1",
+    "tailwindcss": "^4.1.8",
+    "tw-animate-css": "^1.3.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

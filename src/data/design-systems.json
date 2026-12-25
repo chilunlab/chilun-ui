@@ -1,0 +1,2014 @@
+{
+  "total": 134,
+  "systems": [
+    {
+      "id": "1win",
+      "name": "1win",
+      "colors": [
+        "#00B24B",
+        "#0075FF",
+        "#FFFFFF",
+        "#141415",
+        "#2E3035",
+        "#2D2F33"
+      ],
+      "summary": "An analysis of 1win's design language — a near-black crypto casino and sportsbook built on Inter at heavy weights, where a vivid green act…",
+      "charCount": 24157,
+      "zhSummary": "深黑底色搭配高字重无衬线排版，以高饱和亮绿作为核心行动高亮。"
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "colors": [
+        "#FF385C",
+        "#E00B41",
+        "#FFD1DA",
+        "#C13515",
+        "#B32505",
+        "#460479"
+      ],
+      "summary": "A warm, generous consumer marketplace anchored on a clean white canvas and Airbnb Rausch (#ff385c), the single brand voltage that carries …",
+      "charCount": 30839,
+      "zhSummary": "温润留白画布配标志性珊瑚红（#ff385c），聚焦摄影卡片与友好消费体验。"
+    },
+    {
+      "id": "airtable",
+      "name": "Airtable",
+      "colors": [
+        "#181D26",
+        "#0D1218",
+        "#333840",
+        "#41454D",
+        "#DDDDDD",
+        "#9297A0"
+      ],
+      "summary": "A sober, editorial workflow-software interface anchored on white canvas and dark-ink type, where brand voltage comes from full-bleed signa…",
+      "charCount": 35594,
+      "zhSummary": "理性克制的白底编辑风工作流界面，深墨字体搭配高饱和全幅色块强调。"
+    },
+    {
+      "id": "aljazeera",
+      "name": "Al Jazeera",
+      "colors": [
+        "#FA9000",
+        "#FFFFFF",
+        "#C31833",
+        "#000000",
+        "#333333",
+        "#595959"
+      ],
+      "summary": "An analysis of Al Jazeera's design language — a hard-news editorial system built on flat white paper and dense Roboto headline stacks, sig…",
+      "charCount": 28432,
+      "zhSummary": "硬核新闻编辑排版体系，平铺白底搭配紧凑粗体标题层级与清晰分栏。"
+    },
+    {
+      "id": "algolia",
+      "name": "Algolia",
+      "colors": [
+        "#000033",
+        "#1E59FF",
+        "#457AFF",
+        "#003DFF",
+        "#2563EB",
+        "#76A0FF"
+      ],
+      "summary": "An analysis of Algolia's design language — a midnight-navy enterprise SaaS system that alternates deep #000033 bands with pale grey conten…",
+      "charCount": 32925,
+      "zhSummary": "深海午夜蓝与淡灰内容带交替排布，呈现精准敏捷的企业级搜索技术感。"
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "colors": [
+        "#141413",
+        "#FAF9F5",
+        "#30302E",
+        "#262624",
+        "#F5F4ED",
+        "#E8E6DC"
+      ],
+      "summary": "An analysis of Anthropic's design language — a quiet, editorial research-lab site on warm ivory paper, where a sans-bold lead phrase runs …",
+      "charCount": 31201,
+      "zhSummary": "温暖象牙纸底上的克制研究实验室美学，结合人文衬线与清晰的领衔排版。"
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "colors": [
+        "#0066CC",
+        "#0071E3",
+        "#2997FF",
+        "#1D1D1F",
+        "#FFFFFF",
+        "#CCCCCC"
+      ],
+      "summary": "A photography-first interface that turns marketing into a museum gallery. Edge-to-edge product tiles alternate light and dark canvases, fr…",
+      "charCount": 37372,
+      "zhSummary": "以产品摄影为核心的画廊级体验，通栏深浅画布交替搭配极简居中构图。"
+    },
+    {
+      "id": "arc",
+      "name": "Arc Browser",
+      "colors": [
+        "#0B0B0B",
+        "#FFFFFF",
+        "#919191",
+        "#282828",
+        "#F7F7F7",
+        "#F4F4F4"
+      ],
+      "summary": "An analysis of Arc's design language — a single-page farewell letter that opens on a near-black band of handwritten signatures, tears alon…",
+      "charCount": 23329,
+      "zhSummary": "富有手写签名与拼贴撕纸质感的创意叙事排版，在深黑与亮彩间灵动切换。"
+    },
+    {
+      "id": "basecamp",
+      "name": "Basecamp",
+      "colors": [
+        "#2377D2",
+        "#FFFFFF",
+        "#FFDC74",
+        "#5D4186",
+        "#FF5229",
+        "#DD5942"
+      ],
+      "summary": "An analysis of Basecamp's design language — a plain-spoken, document-like marketing system built on a rotating pastel canvas, a single blu…",
+      "charCount": 43443,
+      "zhSummary": "质朴文档式营销语言，柔和粉彩画布配合醒目蓝色链接与高可读性段落。"
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "colors": [
+        "#FCD535",
+        "#F0B90B",
+        "#3A3A1F",
+        "#181A20",
+        "#EAECEF",
+        "#707A8A"
+      ],
+      "summary": "A confident financial-platform interface anchored on a deep near-black canvas, where Binance's iconic yellow (#FCD535) carries every prima…",
+      "charCount": 40282,
+      "zhSummary": "深邃近黑金融交易画布，以标志性明黄（#FCD535）主导全部主操作按钮。"
+    },
+    {
+      "id": "bitbucket",
+      "name": "Bitbucket",
+      "colors": [
+        "#1868DB",
+        "#FFFFFF",
+        "#0052CC",
+        "#1558BC",
+        "#E9F2FE",
+        "#F8F8F8"
+      ],
+      "summary": "An analysis of Bitbucket's design language — Atlassian's code-hosting product told on a bright white canvas in one saturated blue, with so…",
+      "charCount": 33765,
+      "zhSummary": "纯净白底上的代码协作界面，单一高饱和科技蓝构建清晰的层次与操作反馈。"
+    },
+    {
+      "id": "bmw",
+      "name": "BMW",
+      "colors": [
+        "#1C69D4",
+        "#0653B6",
+        "#D6D6D6",
+        "#262626",
+        "#3C3C3C",
+        "#1A1A1A"
+      ],
+      "summary": "BMW's corporate site — distinct from BMW M's motorsport-bombastic variant, this is a measured and settled corporate-automotive interface. …",
+      "charCount": 28190,
+      "zhSummary": "沉稳克制的企业汽车展厅视觉，大留白几何网格突出工业设计精度与材质细节。"
+    },
+    {
+      "id": "bmw-m",
+      "name": "Bmw M",
+      "colors": [
+        "#FFFFFF",
+        "#BBBBBB",
+        "#E6E6E6",
+        "#7E7E7E",
+        "#3C3C3C",
+        "#262626"
+      ],
+      "summary": "A motorsport-engineering interface anchored on a near-black canvas with white BMW Type Next Latin display headlines in confident UPPERCASE…",
+      "charCount": 30964,
+      "zhSummary": "性能赛场风格的近黑展台，全大写锐利无衬线大标题配合三色竞技基因点缀。"
+    },
+    {
+      "id": "bugatti",
+      "name": "Bugatti",
+      "colors": [
+        "#FFFFFF",
+        "#CCCCCC",
+        "#E6E6E6",
+        "#999999",
+        "#666666",
+        "#262626"
+      ],
+      "summary": "An austere luxury-automotive interface that uses near-pure black canvas, white uppercase letterspaced display, and full-bleed automotive p…",
+      "charCount": 28794,
+      "zhSummary": "冷峻奢华的超跑视觉语言，纯黑画布、宽字距白色大写标题与通栏暗调摄影。"
+    },
+    {
+      "id": "cal",
+      "name": "Cal.com",
+      "colors": [
+        "#111111",
+        "#242424",
+        "#E5E7EB",
+        "#374151",
+        "#6B7280",
+        "#898989"
+      ],
+      "summary": "A clean, calendar-software-first interface anchored on white canvas with black primary CTAs and custom Cal Sans display typography. The sy…",
+      "charCount": 31480,
+      "zhSummary": "清爽白底日程工具美学，纯黑主按钮搭配独特几何展示字体，克制高效。"
+    },
+    {
+      "id": "character",
+      "name": "Character",
+      "colors": [
+        "#202024",
+        "#FAFAFA",
+        "#131316",
+        "#F4F4F5",
+        "#F8F8F8",
+        "#FFFFFF"
+      ],
+      "summary": "An analysis of Character.AI's design language — a quiet zinc-grey product shell where a single near-black pill carries every call to actio…",
+      "charCount": 25635,
+      "zhSummary": "柔和锌灰界面外壳，以高对比近黑胶囊承载所有交互入口与对话卡片。"
+    },
+    {
+      "id": "chase",
+      "name": "Chase",
+      "colors": [
+        "#0060F0",
+        "#002F6C",
+        "#0A4386",
+        "#71B8FF",
+        "#FFFFFF",
+        "#005EB8"
+      ],
+      "summary": "An inspired interpretation of Chase's design language — a high-trust consumer-banking system built on a single saturated Chase Blue, a del…",
+      "charCount": 40932,
+      "zhSummary": "高信任度零售银行体系，沉稳品牌深蓝与规整网格强化专业稳健感。"
+    },
+    {
+      "id": "circleci",
+      "name": "Circleci",
+      "colors": [
+        "#F4F6F9",
+        "#00DB75",
+        "#005700",
+        "#48A35A",
+        "#00F583",
+        "#00B35F"
+      ],
+      "summary": "An analysis of CircleCI's design language — a cool-grey developer-platform system that alternates pale #f4f6f9 bands with deep navy panels…",
+      "charCount": 34107,
+      "zhSummary": "冷静灰蓝开发者平台，浅灰区段与深海军蓝面板交替呈现工程流程逻辑。"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "colors": [
+        "#CC785C",
+        "#A9583E",
+        "#E6DFD8",
+        "#141413",
+        "#3D3D3A",
+        "#252523"
+      ],
+      "summary": "A warm-canvas editorial interface for Anthropic's Claude product. The system anchors on a tinted cream canvas with serif display headlines…",
+      "charCount": 33933,
+      "zhSummary": "温暖奶油纸底人文编辑风格，优雅衬线标题结合克制留白营造沉静对话感。"
+    },
+    {
+      "id": "clay",
+      "name": "Clay",
+      "colors": [
+        "#0A0A0A",
+        "#1F1F1F",
+        "#E5E5E5",
+        "#3A3A3A",
+        "#1A1A1A",
+        "#6A6A6A"
+      ],
+      "summary": "A vibrant claymation-meets-data interface for Clay.com (GTM data-orchestration platform). Anchors on white canvas with dark-navy primary C…",
+      "charCount": 26070,
+      "zhSummary": "明快灵动的数据编排美学，洁白底面配深海军蓝按钮与丰富立体视觉插画。"
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "colors": [
+        "#FAFF69",
+        "#E6EB52",
+        "#3A3A1F",
+        "#FFFFFF",
+        "#CCCCCC",
+        "#E6E6E6"
+      ],
+      "summary": "A high-performance database interface anchored on near-pure black canvas with electric yellow as the brand voltage. White typography in co…",
+      "charCount": 26352,
+      "zhSummary": "高性能数据库暗夜画布，纯黑背景与电光亮黄形成极强视觉冲击与工程张力。"
+    },
+    {
+      "id": "cohere",
+      "name": "Cohere",
+      "colors": [
+        "#17171C",
+        "#000000",
+        "#212121",
+        "#003C33",
+        "#071829",
+        "#FFFFFF"
+      ],
+      "summary": "Cohere's 2026 web system is a controlled enterprise AI interface built from stark white editorial space, deep green-black product bands, s…",
+      "charCount": 20469,
+      "zhSummary": "严谨克制的企业智能平台，纯白编辑留白与墨绿近黑产品区块形成鲜明节奏。"
+    },
+    {
+      "id": "coinbase",
+      "name": "Coinbase",
+      "colors": [
+        "#0052FF",
+        "#0A0B0D",
+        "#003ECC",
+        "#A8B8CC",
+        "#5B616E",
+        "#7C828A"
+      ],
+      "summary": "An institutional-grade crypto exchange whose marketing surfaces read like a quietly-confident financial-services brand. The base canvas is…",
+      "charCount": 26231,
+      "zhSummary": "机构级加密金融视觉，纯净白底与理性品牌蓝塑造安静可信赖的专业气质。"
+    },
+    {
+      "id": "composio",
+      "name": "Composio",
+      "colors": [
+        "#0007CD",
+        "#0F0F0F",
+        "#0005A3",
+        "#1A26FF",
+        "#FFFFFF",
+        "#A8A8A8"
+      ],
+      "summary": "A developer-tools brand for AI-agent tool integration whose marketing surfaces lean into a dark, technical aesthetic with a single deep-el…",
+      "charCount": 20962,
+      "zhSummary": "深邃极客风开发工具平台，暗黑技术感界面配合深电光蓝高光强调核心能力。"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "colors": [
+        "#F7F7F4",
+        "#26251E",
+        "#F54E00",
+        "#D04200",
+        "#5A5852",
+        "#807D72"
+      ],
+      "summary": "An AI-first code editor whose marketing site reads like a quietly-confident developer-tools brand with a warm-cream editorial canvas (#f7f…",
+      "charCount": 22152,
+      "zhSummary": "温暖米白编辑风画布上的代码工具视觉，精致留白与细腻代码演示相得益彰。"
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "colors": [
+        "#EB1600",
+        "#FFFFFF",
+        "#FF3621",
+        "#FF5F46",
+        "#FF9E94",
+        "#BD2B26"
+      ],
+      "summary": "An analysis of Databricks's design language — an enterprise data platform site that alternates white and warm-stone bands with deep navy-t…",
+      "charCount": 32949,
+      "zhSummary": "白底暖石区块与深海蓝青色带交替排布，彰显现代企业数据平台稳健质感。"
+    },
+    {
+      "id": "deepseek",
+      "name": "Deepseek",
+      "colors": [
+        "#4176E6",
+        "#FFFFFF",
+        "#C0D0EE",
+        "#152443",
+        "#BECFEA",
+        "#F9F8F8"
+      ],
+      "summary": "An analysis of DeepSeek's design language — a quiet research-lab front door built around one glass prompt box floating in a pale blue sky,…",
+      "charCount": 27580,
+      "zhSummary": "极简科研门户美学，淡天蓝柔和背景中央悬浮通透毛玻璃对话输入框。"
+    },
+    {
+      "id": "dell-1996",
+      "name": "Dell 1996",
+      "colors": [
+        "#E91D2A",
+        "#FFFFFF",
+        "#000000",
+        "#FCC20F",
+        "#6A26A4",
+        "#0000EE"
+      ],
+      "summary": "An inspired interpretation of Dell.com's 1996 design language — a catalog-era enterprise web design built around a literal black page fram…",
+      "charCount": 34932,
+      "zhSummary": "致敬 1996 年复古目录网页美学，标志性粗黑边框与经典高信息密度排版。"
+    },
+    {
+      "id": "deloitte",
+      "name": "Deloitte",
+      "colors": [
+        "#007CB0",
+        "#0076A8",
+        "#000000",
+        "#53565A",
+        "#FFFFFF",
+        "#D0D0CE"
+      ],
+      "summary": "An inspired interpretation of Deloitte's design language — a conservative global-consultancy system built on charcoal navigation, photogra…",
+      "charCount": 27154,
+      "zhSummary": "沉稳全球咨询机构体系，炭黑导航栏、纪实摄影与经典亮绿点缀构建权威感。"
+    },
+    {
+      "id": "dji",
+      "name": "Dji",
+      "colors": [
+        "#0070D5",
+        "#0060EF",
+        "#DEEAFD",
+        "#FFFFFF",
+        "#1890FF",
+        "#BE4E04"
+      ],
+      "summary": "An analysis of DJI's design language — a product-photography showroom for drones and cameras, where full-bleed studio renders sit in squar…",
+      "charCount": 42872,
+      "zhSummary": "影像与无人机极简展陈空间，通栏棚拍大片搭配规整暗调硬件参数卡片。"
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "colors": [
+        "#475BFF",
+        "#FFFFFF",
+        "#6172FF",
+        "#ADB6FF",
+        "#CCD0FB",
+        "#FFFDFA"
+      ],
+      "summary": "An analysis of Docker's design language — a warm off-white developer site that alternates near-black and electric-blue bands with rounded …",
+      "charCount": 38252,
+      "zhSummary": "暖白底面交替深黑与电光蓝模块，圆润容器隐喻打造亲和的开发者工具体验。"
+    },
+    {
+      "id": "dribbble",
+      "name": "Dribbble",
+      "colors": [
+        "#0D0C22",
+        "#FFFFFF",
+        "#EA4C89",
+        "#F3F3F6",
+        "#FAF9FB",
+        "#ECEBF0"
+      ],
+      "summary": "An analysis of Dribbble's design language — a white, gallery-first marketplace set in Mona Sans, where near-black ink pills carry every ac…",
+      "charCount": 31718,
+      "zhSummary": "纯白画廊优先的作品社区，细腻无衬线字体与近黑胶囊按钮聚焦视觉内容本身。"
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "colors": [
+        "#F5F5F5",
+        "#292524",
+        "#0C0A09",
+        "#4E4E4E",
+        "#777169",
+        "#A8A29E"
+      ],
+      "summary": "A voice-AI brand whose marketing surfaces read like a quietly editorial print magazine. The base canvas is off-white (#f5f5f5) holding war…",
+      "charCount": 21283,
+      "zhSummary": "如独立纸质杂志般的语音创意官网，暖灰白画布与精致排版展现沉静高级感。"
+    },
+    {
+      "id": "expo",
+      "name": "Expo",
+      "colors": [
+        "#171717",
+        "#000000",
+        "#0D74CE",
+        "#1A1A1A",
+        "#476CFF",
+        "#60646C"
+      ],
+      "summary": "A React Native developer-platform whose marketing site reads like a quietly-confident infrastructure brand. The base canvas is pure white …",
+      "charCount": 21992,
+      "zhSummary": "干净自信的跨端开发基建品牌，纯白底面与精细边框卡片呈现清晰文档体验。"
+    },
+    {
+      "id": "ferrari",
+      "name": "Ferrari",
+      "colors": [
+        "#181818",
+        "#DA291C",
+        "#B01E0A",
+        "#9D2211",
+        "#FFFFFF",
+        "#969696"
+      ],
+      "summary": "A luxury-automotive brand whose marketing surfaces read as cinematic editorial. The base canvas is near-black (#181818) holding pure white…",
+      "charCount": 24710,
+      "zhSummary": "电影大片级奢华超跑视觉，深黑画布（#181818）配纯白锐利字形与竞速红。"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#E6E6E6",
+        "#F1F1F1",
+        "#F7F7F5",
+        "#DCEEB1"
+      ],
+      "summary": "A confident black-and-white editorial frame interrupted by oversized, hand-cut pastel color blocks. The marketing canvas is rigorously mon…",
+      "charCount": 32725,
+      "zhSummary": "凌厉黑白编辑框架中穿插大面积柔和粉彩色块，兼具工具理性与设计创意。"
+    },
+    {
+      "id": "framer",
+      "name": "Framer",
+      "colors": [
+        "#0099FF",
+        "#FFFFFF",
+        "#000000",
+        "#999999",
+        "#090909",
+        "#141414"
+      ],
+      "summary": "A confident dark-canvas builder marketing site that treats the page like a working artboard — pure black surfaces, white display type set …",
+      "charCount": 29495,
+      "zhSummary": "把网页当作工作画板的暗黑构建器风格，纯黑表面与高对比白色展示排版。"
+    },
+    {
+      "id": "gamma",
+      "name": "Gamma",
+      "colors": [
+        "#0540AD",
+        "#FFFFFF",
+        "#0858F7",
+        "#0740DF",
+        "#2C88F7",
+        "#EA4BCD"
+      ],
+      "summary": "An analysis of Gamma's design language — a dreamlike presentation-tool brand that travels from a starry navy night through bright sky grad…",
+      "charCount": 28931,
+      "zhSummary": "从星空深蓝过渡到明朗天际的梦幻演示工具语言，柔和渐变赋予轻盈创造力。"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "colors": [
+        "#9DD2FF",
+        "#000000",
+        "#0B57D0",
+        "#C2E2FD",
+        "#FAF9F9",
+        "#FFFFFF"
+      ],
+      "summary": "An analysis of Gemini's design language — a signed-out AI chat shell on warm off-white, where a white left rail, one floating white prompt…",
+      "charCount": 24125,
+      "zhSummary": "暖白画布上的轻量对话外壳，纯净左侧导航栏与悬浮白色输入框清晰聚焦。"
+    },
+    {
+      "id": "ghost",
+      "name": "Ghost",
+      "colors": [
+        "#15171A",
+        "#FFFFFF",
+        "#D1FF19",
+        "#FF247D",
+        "#FEC137",
+        "#1A2E05"
+      ],
+      "summary": "An analysis of Ghost's design language — a confident open-source publishing brand set in bold Inter, moving through white, slate, navy and…",
+      "charCount": 29334,
+      "zhSummary": "现代内容出版品牌，以粗体无衬线标题在纯白、石板灰与深海蓝间利落穿梭。"
+    },
+    {
+      "id": "gitbook",
+      "name": "Gitbook",
+      "colors": [
+        "#1C1917",
+        "#FFFFFF",
+        "#FE551B",
+        "#FFF6F3",
+        "#FFF8F6",
+        "#FFDDD1"
+      ],
+      "summary": "An analysis of GitBook's design language — a bright, paper-white documentation brand where warm near-black pill buttons do the work, a sin…",
+      "charCount": 31249,
+      "zhSummary": "明亮纸白文档平台，暖黑胶囊按钮与清透层级结构带来极佳技术阅读体验。"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "colors": [
+        "#08872B",
+        "#FFFFFF",
+        "#0D6731",
+        "#5FED83",
+        "#23EA57",
+        "#EBF9F4"
+      ],
+      "summary": "An analysis of GitHub's design language — a graph-paper marketing site that frames every page in hairline grid columns, switches between a…",
+      "charCount": 40573,
+      "zhSummary": "精密方格图纸感开发者主页，细线网格分栏与深浅区块交替构建硬核极客美学。"
+    },
+    {
+      "id": "gitlab",
+      "name": "GitLab",
+      "colors": [
+        "#18171D",
+        "#FCFBFC",
+        "#7759C2",
+        "#FC6D26",
+        "#E53C97",
+        "#7225BA"
+      ],
+      "summary": "An analysis of GitLab's design language — a square-cornered, near-black and off-white enterprise system that alternates graphite bands wit…",
+      "charCount": 39129,
+      "zhSummary": "硬朗直角企业级研发平台，石墨灰与暖白区块交替并辅以高辨识度暖橙高亮。"
+    },
+    {
+      "id": "hashicorp",
+      "name": "Hashicorp",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#2B89FF",
+        "#B2B6BD",
+        "#656A76",
+        "#15181E"
+      ],
+      "summary": "An enterprise-infrastructure marketing canvas built around a near-black ground (#000000) and a system of per-product accent colors — Terra…",
+      "charCount": 28421,
+      "zhSummary": "纯黑企业级基础设施展台，以各产品专属高亮色系区分清晰模块边界。"
+    },
+    {
+      "id": "hp",
+      "name": "Hp",
+      "colors": [
+        "#024AD8",
+        "#1A1A1A",
+        "#296EF9",
+        "#0E3191",
+        "#C9E0FC",
+        "#FFFFFF"
+      ],
+      "summary": "An inspired interpretation of HP's design language — a white-paper enterprise-consumer system anchored by HP Electric Blue (#024ad8) as th…",
+      "charCount": 36736,
+      "zhSummary": "纸白底面上的企业与消费硬件视觉，标志性电光蓝（#024ad8）主导核心焦点。"
+    },
+    {
+      "id": "huggingface",
+      "name": "Huggingface",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#101828",
+        "#0B0F19",
+        "#1E2939",
+        "#232730"
+      ],
+      "summary": "An analysis of Hugging Face's design language — a white, developer-dense hub built from Tailwind grays, where black pill and rounded-recta…",
+      "charCount": 45687,
+      "zhSummary": "高信息密度的纯白开发者社区，中性灰阶层级搭配黑色胶囊与亮黄徽章点缀。"
+    },
+    {
+      "id": "ibm",
+      "name": "IBM",
+      "colors": [
+        "#0F62FE",
+        "#FFFFFF",
+        "#161616",
+        "#525252",
+        "#8C8C8C",
+        "#F4F4F4"
+      ],
+      "summary": "An enterprise-marketing canvas faithful to Carbon Design System: white surfaces, charcoal type, IBM Blue (#0f62fe) as the single confident…",
+      "charCount": 26872,
+      "zhSummary": "严谨精密的企业级网格体系，白底炭灰字体与标志性科技蓝（#0f62fe）高度统一。"
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom",
+      "colors": [
+        "#FF5600",
+        "#111111",
+        "#FFFFFF",
+        "#626260",
+        "#7B7B78",
+        "#9C9FA5"
+      ],
+      "summary": "An editorial customer-service marketing canvas built around a soft cream-white ground, charcoal type set in Saans (Intercom's proprietary …",
+      "charCount": 23688,
+      "zhSummary": "柔和奶油白底上的编辑风客服平台，温润炭黑字体与精致留白凸显人文沟通感。"
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "colors": [
+        "#006CF6",
+        "#E5F0FE",
+        "#ECEFF3",
+        "#0070EB",
+        "#FFFFFF",
+        "#168BB9"
+      ],
+      "summary": "An analysis of Jenkins's design language — a plain, document-first open-source site on white, framed by a charcoal top bar and a saturated…",
+      "charCount": 29046,
+      "zhSummary": "朴实文档优先的工程工具页面，炭黑顶栏搭配清晰白底布局与高对比行动按钮。"
+    },
+    {
+      "id": "jobright",
+      "name": "Jobright",
+      "colors": [
+        "#00F0A0",
+        "#000000",
+        "#FFFFFF",
+        "#ECFFE0",
+        "#86909C",
+        "#E5E7EB"
+      ],
+      "summary": "An analysis of Jobright's design language — an AI job-hunting platform built on an energetic spring-mint green against black and white, wi…",
+      "charCount": 27163,
+      "zhSummary": "黑白极简底色碰撞活力薄荷绿，打造干脆利落的智能求职体验。"
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "colors": [
+        "#7132F5",
+        "#5741D8",
+        "#5B1ECF",
+        "#101114",
+        "#149E61",
+        "#686B82"
+      ],
+      "summary": "Kraken's website is a clean, trustworthy crypto exchange that uses purple as its commanding brand color. The design operates on white back…",
+      "charCount": 4459,
+      "zhSummary": "清爽可信的数字资产交易界面，洁白背景与皇家紫主色构建克制金融秩序。"
+    },
+    {
+      "id": "lamborghini",
+      "name": "Lamborghini",
+      "colors": [
+        "#000000",
+        "#FFC000",
+        "#FFFFFF",
+        "#917300",
+        "#FFCE3E",
+        "#29ABE2"
+      ],
+      "summary": "Lamborghini's website is a cathedral of darkness — a digital stage where jet-black surfaces stretch infinitely and every element emerges f…",
+      "charCount": 21224,
+      "zhSummary": "极具戏剧张力的深黑数字圣殿，锐利斜切几何与冷峻光影彰显超跑锋芒。"
+    },
+    {
+      "id": "langchain",
+      "name": "Langchain",
+      "colors": [
+        "#E5F4FF",
+        "#030710",
+        "#7FC8FF",
+        "#006DDD",
+        "#99D3FF",
+        "#05070B"
+      ],
+      "summary": "An analysis of LangChain's design language — a near-black engineering site lit in pale ice blue, where ultra-light TWK Lausanne headlines …",
+      "charCount": 34792,
+      "zhSummary": "深黑工程界面点缀冰蓝微光，纤细现代无衬线标题勾勒前沿智能体开发气质。"
+    },
+    {
+      "id": "linear.app",
+      "name": "Linear",
+      "colors": [
+        "#010102",
+        "#F7F8F8",
+        "#5E6AD2",
+        "#0F1011",
+        "#FFFFFF",
+        "#828FFF"
+      ],
+      "summary": "A near-black product-focused marketing canvas built around #010102 (the deepest dark surface of any tool in this collection), light gray t…",
+      "charCount": 24747,
+      "zhSummary": "极致深邃的近黑（#010102）精密产品美学，柔和浅灰文字与微弱高光边线极具质感。"
+    },
+    {
+      "id": "loom",
+      "name": "Loom",
+      "colors": [
+        "#1868DB",
+        "#FFFFFF",
+        "#E9F2FE",
+        "#4D8CED",
+        "#964AC0",
+        "#F8EEFE"
+      ],
+      "summary": "An analysis of Loom's design language — a friendly, video-first SaaS system built on crisp white paper, a single confident cobalt blue, an…",
+      "charCount": 31184,
+      "zhSummary": "亲和轻快的视频协作风格，明亮白纸画布搭配自信钴蓝主色与圆润互动卡片。"
+    },
+    {
+      "id": "lovable",
+      "name": "Lovable",
+      "colors": [
+        "#F7F4ED",
+        "#1C1C1C",
+        "#ECEAE4",
+        "#FCFBF8",
+        "#5F5F5D",
+        "#3B82F6"
+      ],
+      "summary": "Lovable's website radiates warmth through restraint. The entire page sits on a creamy, parchment-toned background (#f7f4ed) that immediate…",
+      "charCount": 17580,
+      "zhSummary": "温暖羊皮纸米白（#f7f4ed）画布上的克制设计，以柔和留白传递友善创造氛围。"
+    },
+    {
+      "id": "mastercard",
+      "name": "Mastercard",
+      "colors": [
+        "#F3F0EE",
+        "#141413",
+        "#EB001B",
+        "#F79E1B",
+        "#CF4500",
+        "#F37338"
+      ],
+      "summary": "Mastercard's experience reads like a warm, editorial magazine built from soft stone and signal orange. The canvas is a muted putty-cream (…",
+      "charCount": 27164,
+      "zhSummary": "暖石色调与信号橙交织的杂志级金融美学，圆融几何符号串联全站视觉节奏。"
+    },
+    {
+      "id": "mckinsey",
+      "name": "Mckinsey",
+      "colors": [
+        "#2251FF",
+        "#1C44DC",
+        "#D9E8FC",
+        "#FFFFFF",
+        "#051C2C",
+        "#00A9F4"
+      ],
+      "summary": "An analysis of McKinsey & Company's design language — a flagship consulting brand built on a stark editorial foundation of light-weight ov…",
+      "charCount": 30138,
+      "zhSummary": "权威旗舰咨询编辑风，轻盈超大衬线标题搭配严密留白与经典深蓝点缀。"
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "colors": [
+        "#5266EB",
+        "#FFFFFF",
+        "#9CB4E8",
+        "#FBFCFD",
+        "#FBFBFF",
+        "#EDECFB"
+      ],
+      "summary": "An analysis of Mercury's design language — a fintech system that moves between a deep ink-violet night world on the homepage and a pale, n…",
+      "charCount": 25483,
+      "zhSummary": "在深墨紫夜色首页与清雅白底产品界面间自如切换的现代金融科技体系。"
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "colors": [
+        "#0064E0",
+        "#0457CB",
+        "#0091FF",
+        "#FFFFFF",
+        "#000000",
+        "#1876F2"
+      ],
+      "summary": "Meta's design system spans hardware commerce (Quest VR, Ray-Ban Meta AI glasses) and brand surfaces with a confident product-merchandising…",
+      "charCount": 38466,
+      "zhSummary": "横跨智能硬件与品牌展陈的产品美学，通透卡片网格与高清晰度实物视觉并重。"
+    },
+    {
+      "id": "midjourney",
+      "name": "Midjourney",
+      "colors": [
+        "#F2330D",
+        "#FEEBE7",
+        "#FBECEA",
+        "#06051D",
+        "#314062",
+        "#0F1C36"
+      ],
+      "summary": "An analysis of Midjourney's design language — a two-faced system: a midnight-indigo landing page set in JetBrains Mono under a warped ASCI…",
+      "charCount": 34184,
+      "zhSummary": "午夜靛蓝与等宽字体构成的先锋视觉实验，搭配艺术化字符图形与极简画廊。"
+    },
+    {
+      "id": "minimax",
+      "name": "Minimax",
+      "colors": [
+        "#0A0A0A",
+        "#FFFFFF",
+        "#181E25",
+        "#FF5530",
+        "#EA5EC1",
+        "#1456F0"
+      ],
+      "summary": "MiniMax presents itself as a premium AI infrastructure brand through a striking duality — bold black-pill CTAs and stark white canvas for …",
+      "charCount": 38469,
+      "zhSummary": "纯白画布与粗体黑胶囊强烈对比的双元视觉，凸显前沿智能基建品牌力量感。"
+    },
+    {
+      "id": "mintlify",
+      "name": "Mintlify",
+      "colors": [
+        "#0A0A0A",
+        "#FFFFFF",
+        "#00D4A4",
+        "#00B48A",
+        "#7CEBCB",
+        "#3772CF"
+      ],
+      "summary": "Mintlify presents documentation infrastructure with a dual-mode aesthetic — atmospheric sky-gradient marketing heroes (cloud illustration …",
+      "charCount": 44717,
+      "zhSummary": "双模文档平台美学，天际流光渐变首屏与清透高可读性文档阅读区无缝衔接。"
+    },
+    {
+      "id": "miro",
+      "name": "Miro",
+      "colors": [
+        "#1C1C1E",
+        "#FFFFFF",
+        "#FFD02F",
+        "#FCB900",
+        "#FFF4C4",
+        "#746019"
+      ],
+      "summary": "Miro presents itself as the AI-powered visual workspace through a confident, almost playful brand voice — anchored by its signature canary…",
+      "charCount": 37199,
+      "zhSummary": "明快活泼的协作白板品牌语言，以标志性明黄主色激发自由发散的团队灵感。"
+    },
+    {
+      "id": "mistral.ai",
+      "name": "Mistral",
+      "colors": [
+        "#FA520F",
+        "#CC3A05",
+        "#FFFFFF",
+        "#FFD06A",
+        "#FFB83E",
+        "#FFA110"
+      ],
+      "summary": "Mistral AI brands itself with a singular signature — atmospheric sunset gradients (mustard, orange, deep red) layered over photography of …",
+      "charCount": 36082,
+      "zhSummary": "独树一帜的日落暖调渐变（芥末黄、暖橙、深红）叠映摄影与复古像素张力。"
+    },
+    {
+      "id": "mixpanel",
+      "name": "Mixpanel",
+      "colors": [
+        "#1F2023",
+        "#FFFFFF",
+        "#7856FF",
+        "#DAD0FF",
+        "#C856FF",
+        "#FF824D"
+      ],
+      "summary": "An analysis of Mixpanel's design language — a pale, hairline-ruled analytics brand set in Garnett, with graphite and soft-grey pill button…",
+      "charCount": 27124,
+      "zhSummary": "清淡细线网格数据分析界面，石墨灰与柔灰胶囊按钮打造干净克制的洞察视图。"
+    },
+    {
+      "id": "monday",
+      "name": "Monday",
+      "colors": [
+        "#6161FF",
+        "#5555DF",
+        "#595AD4",
+        "#0073EA",
+        "#FDAB3D",
+        "#FF7575"
+      ],
+      "summary": "An inspired interpretation of monday.com's design language — a bright, status-driven Work OS aesthetic that pairs heavy Poppins display ty…",
+      "charCount": 31303,
+      "zhSummary": "明快状态驱动的工作台美学，饱满几何粗体标题配合彩色标签呈现直观进度。"
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "colors": [
+        "#00ED64",
+        "#00B545",
+        "#008C34",
+        "#001E2B",
+        "#00684A",
+        "#00A35C"
+      ],
+      "summary": "MongoDB carries a strong dual-mode visual identity — dark deep-teal hero bands with bright MongoDB green ({colors.brand-green}) CTAs paire…",
+      "charCount": 32708,
+      "zhSummary": "深青绿暗夜首屏搭配高饱和品牌绿行动按钮，兼具强辨识度与现代开发者亲和力。"
+    },
+    {
+      "id": "mydealz",
+      "name": "Mydealz",
+      "colors": [
+        "#30A83C",
+        "#FFFFFF",
+        "#197E25",
+        "#DEFDE4",
+        "#CE1736",
+        "#034EB1"
+      ],
+      "summary": "An analysis of mydealz's design language — a high-density German deals-community system built on a confident brand green, where a stacked …",
+      "charCount": 26183,
+      "zhSummary": "高信息密度折扣社区界面，清晰品牌绿主色与紧凑卡片流提升浏览比价效率。"
+    },
+    {
+      "id": "nerdwallet",
+      "name": "Nerdwallet",
+      "colors": [
+        "#008254",
+        "#006642",
+        "#00482F",
+        "#FFFFFF",
+        "#9AE600",
+        "#E8FDAC"
+      ],
+      "summary": "An analysis of NerdWallet's design language — a personal-finance comparison platform built almost entirely from one deep green and a ladde…",
+      "charCount": 36758,
+      "zhSummary": "专注个人理财对比的信任视觉，沉稳深绿主色与阶梯灰阶让复杂数据清晰易懂。"
+    },
+    {
+      "id": "netlify",
+      "name": "Netlify",
+      "colors": [
+        "#01D4E5",
+        "#131619",
+        "#F7F6F4",
+        "#FFFFFF",
+        "#F0EEEA",
+        "#E7E5E0"
+      ],
+      "summary": "An analysis of Netlify's design language — a warm off-white canvas of large rounded white stages, near-black Systemia headlines set tight,…",
+      "charCount": 33771,
+      "zhSummary": "暖白背景中嵌有大圆角纯白舞台，紧字距近黑标题展现现代云部署平台干练感。"
+    },
+    {
+      "id": "nike",
+      "name": "Nike",
+      "colors": [
+        "#111111",
+        "#FFFFFF",
+        "#F5F5F5",
+        "#39393B",
+        "#4B4B4D",
+        "#707072"
+      ],
+      "summary": "Nike's commerce system is built on a single, almost violently simple idea: photography speaks, the chrome doesn't. Every page reads as an …",
+      "charCount": 37001,
+      "zhSummary": "极致减法的运动零售美学，以高冲击力大片摄影主导视域，界面元素退居幕后。"
+    },
+    {
+      "id": "nintendo-2001",
+      "name": "Nintendo 2001",
+      "colors": [
+        "#E60012",
+        "#F68D1F",
+        "#ECAB37",
+        "#E48600",
+        "#7A8ABA",
+        "#9FBEE7"
+      ],
+      "summary": "An analysis of Nintendo.com's 2001 design language — a brushed-periwinkle \"console chrome\" interface where every panel is a beveled metal …",
+      "charCount": 39309,
+      "zhSummary": "致敬 2001 年复古主机金属质感，拉丝蓝紫面板与倒角按钮充满经典游戏情怀。"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "colors": [
+        "#5645D4",
+        "#4534B3",
+        "#3A2A99",
+        "#FFFFFF",
+        "#0A1530",
+        "#070F24"
+      ],
+      "summary": "Notion presents itself as the all-in-one workspace through a confident, illustration-rich brand voice — anchored by a deep navy hero band …",
+      "charCount": 35847,
+      "zhSummary": "极简插画与文档融合的全能工作空间，深海蓝首屏与清爽黑白结构兼具温度与效率。"
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "colors": [
+        "#00DC82",
+        "#171717",
+        "#75EDAE",
+        "#091F16",
+        "#083E28",
+        "#083723"
+      ],
+      "summary": "An analysis of Nuxt's design language — a dark-native developer site on near-black neutrals, where Outfit display headlines, a single mint…",
+      "charCount": 44753,
+      "zhSummary": "原生暗黑开发者生态站点，近黑中性表面配醒目薄荷绿高光与现代几何字形。"
+    },
+    {
+      "id": "nvidia",
+      "name": "NVIDIA",
+      "colors": [
+        "#76B900",
+        "#000000",
+        "#5A8D00",
+        "#FFFFFF",
+        "#F7F7F7",
+        "#1A1A1A"
+      ],
+      "summary": "NVIDIA's marketing system is built like a piece of engineering documentation that learned graphic design — every page is a structured casc…",
+      "charCount": 36015,
+      "zhSummary": "如精密工程手册般严谨的科技视觉，阶梯式暗调区块搭配标志性亮绿性能指标。"
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#090909",
+        "#525252",
+        "#737373",
+        "#A3A3A3"
+      ],
+      "summary": "Ollama's site is the most aggressively under-designed marketing surface in the AI tooling space, and that is the entire point. The home pa…",
+      "charCount": 33042,
+      "zhSummary": "刻意去装饰化的极简开发者主页，黑白素面直奔下载与命令行核心体验。"
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#333333",
+        "#47484F",
+        "#707070",
+        "#767881"
+      ],
+      "summary": "An editorial, library-like marketing system anchored on a near-monochrome stage — black ink, paper white, and a single soft-gray utility s…",
+      "charCount": 29351,
+      "zhSummary": "近单色图书馆式研究官网，纯黑墨字、纸白画布与柔灰功能表面构建纯粹秩序。"
+    },
+    {
+      "id": "opencode.ai",
+      "name": "Opencode",
+      "colors": [
+        "#FDFCFC",
+        "#201D1D",
+        "#0F0000",
+        "#302C2C",
+        "#424245",
+        "#646262"
+      ],
+      "summary": "OpenCode's marketing site is rendered entirely in Berkeley Mono — every word on the page, from the 38px hero headline down to the 14px foo…",
+      "charCount": 32914,
+      "zhSummary": "全站统一采用等宽字体的硬核极客界面，从超大标题到页脚贯彻终端编码美学。"
+    },
+    {
+      "id": "oracle",
+      "name": "Oracle",
+      "colors": [
+        "#312D2A",
+        "#47423E",
+        "#FFFFFF",
+        "#C74634",
+        "#161513",
+        "#211E1C"
+      ],
+      "summary": "An analysis of Oracle's design language — an enterprise system built on a warm neutral ladder rather than a colour palette. Six numbered g…",
+      "charCount": 43131,
+      "zhSummary": "以温暖中性灰阶梯队替代繁杂用色，稳重严谨地承载大型企业级软件信息架构。"
+    },
+    {
+      "id": "oura",
+      "name": "Oura",
+      "colors": [
+        "#2A72DE",
+        "#FFFFFF",
+        "#4A4741",
+        "#6B443D",
+        "#39221E",
+        "#AF751B"
+      ],
+      "summary": "An analysis of Oura's design language — a warm-paper wellness system that pairs a high-contrast Editorial serif with a quiet grotesque san…",
+      "charCount": 32142,
+      "zhSummary": "温润纸感健康科技风格，高对比编辑衬线搭配内敛无衬线，传递沉静疗愈质感。"
+    },
+    {
+      "id": "palantir",
+      "name": "Palantir",
+      "colors": [
+        "#1E2124",
+        "#1E1F2B",
+        "#2B5945",
+        "#FFFFFF",
+        "#F7F7F7",
+        "#767676"
+      ],
+      "summary": "Palantir is enterprise software for governments, defense organizations, and industrial operators that ship software with consequence. The …",
+      "charCount": 44275,
+      "zhSummary": "面向大型工业与决策机构的冷峻工程界面，极简黑白与精密数据网格凸显厚重感。"
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#F0F2F9",
+        "#60CDFF",
+        "#002991",
+        "#001C64"
+      ],
+      "summary": "An analysis of PayPal's design language — a monochrome-first marketing system where black ink and white canvas carry colossal PayPal Pro h…",
+      "charCount": 26911,
+      "zhSummary": "黑白高对比现代支付语言，巨幅粗体标题与洁白留白带来干脆直观的信任感。"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "colors": [
+        "#252525",
+        "#FBFBFB",
+        "#FFFFFF",
+        "#F3F3F3",
+        "#EBEBEB",
+        "#EEF1F1"
+      ],
+      "summary": "An analysis of Perplexity's design language — a near-white answer engine run from a quiet left rail, where a deep teal-navy ink replaces b…",
+      "charCount": 39691,
+      "zhSummary": "近白纸面上的答案引擎界面，安静左侧栏配合深青海军蓝文字取代刺眼纯黑。"
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "colors": [
+        "#E60023",
+        "#FFFFFF",
+        "#CC001F",
+        "#000000",
+        "#211922",
+        "#33332E"
+      ],
+      "summary": "Pinterest's marketing system is built around a single instructional principle: get out of the photograph's way. The chrome is a quiet warm…",
+      "charCount": 36720,
+      "zhSummary": "以不打扰视觉灵感为第一原则，柔和暖白外壳全面让位于瀑布流摄影与设计图卡。"
+    },
+    {
+      "id": "planetscale",
+      "name": "PlanetScale",
+      "colors": [
+        "#F35815",
+        "#FFFFFF",
+        "#FAFAFA",
+        "#414141",
+        "#000000",
+        "#737373"
+      ],
+      "summary": "An analysis of PlanetScale's design language — a database site typeset like a plain-text manual, with one 16px monospace size on off-white…",
+      "charCount": 31571,
+      "zhSummary": "如纯文本技术手册般克制的数据库官网，米白底色搭配统一等宽排版极致纯粹。"
+    },
+    {
+      "id": "playstation",
+      "name": "Playstation",
+      "colors": [
+        "#0070D1",
+        "#0064B7",
+        "#004D8D",
+        "#FFFFFF",
+        "#53B1FF",
+        "#D53B00"
+      ],
+      "summary": "PlayStation's marketing system reads like a console launch trailer scrolling past the viewer in chapters. Each section is a full-bleed ban…",
+      "charCount": 40122,
+      "zhSummary": "如主机发售预告片般的章节式通栏滚动体验，电影级暗调大片与标志蓝光交融。"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "colors": [
+        "#4D4F46",
+        "#23251D",
+        "#F7A501",
+        "#DD9001",
+        "#B17816",
+        "#33342D"
+      ],
+      "summary": "PostHog's marketing system is built on the visual contradiction at the heart of the brand: a serious open-source product analytics platfor…",
+      "charCount": 40836,
+      "zhSummary": "严肃产品分析与手绘幽默反差并存，暖纸底色搭配复古插画形成独特开发者记忆点。"
+    },
+    {
+      "id": "prisma",
+      "name": "Prisma",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#151515",
+        "#F9FAF5",
+        "#3A3B3C",
+        "#646567"
+      ],
+      "summary": "An analysis of Prisma's design language — a bright white developer-platform site built from soft-cornered white cards on a paper-grain can…",
+      "charCount": 39247,
+      "zhSummary": "明亮洁白的开发者平台，微纹理纸感画布上排列柔和圆角白卡，清爽易读。"
+    },
+    {
+      "id": "ramp",
+      "name": "Ramp",
+      "colors": [
+        "#E4F222",
+        "#0C0A08",
+        "#6D6C6B",
+        "#FFFFFF",
+        "#F4F2F0",
+        "#D2CECB"
+      ],
+      "summary": "An analysis of Ramp's design language — a quiet, near-monochrome finance system on white and warm stone surfaces, set entirely in one regu…",
+      "charCount": 24399,
+      "zhSummary": "近单色极简企业财务体系，纯白与暖石表面搭配统一清瘦字体凸显高效克制。"
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "colors": [
+        "#07080A",
+        "#0D0D0D",
+        "#101111",
+        "#242728",
+        "#FFFFFF",
+        "#E8E8E8"
+      ],
+      "summary": "Raycast's marketing site reads like an extended product screenshot. The chrome IS the in-product command palette at marketing scale: pure …",
+      "charCount": 41586,
+      "zhSummary": "把产品命令面板直接延展为官网，纯黑背景、细腻微光快捷键与高对比排版一气呵成。"
+    },
+    {
+      "id": "renault",
+      "name": "Renault",
+      "colors": [
+        "#FFED00",
+        "#E6D200",
+        "#000000",
+        "#222222",
+        "#333333",
+        "#666666"
+      ],
+      "summary": "Renault's Turkish marketing surfaces are unapologetically high-contrast: a",
+      "charCount": 30421,
+      "zhSummary": "鲜明高对比现代汽车数字展厅，锐利黑白版式结合明快品牌黄彰显先锋工业活力。"
+    },
+    {
+      "id": "replicate",
+      "name": "Replicate",
+      "colors": [
+        "#EA2804",
+        "#C01F00",
+        "#FFFFFF",
+        "#202020",
+        "#3A3A3A",
+        "#575757"
+      ],
+      "summary": "Replicate is a developer-tools platform with the soul of an art zine. The",
+      "charCount": 31870,
+      "zhSummary": "兼具开发者工具精度与独立艺术刊物气质，黑白细线排版直白呈现模型运行能力。"
+    },
+    {
+      "id": "replit",
+      "name": "Replit",
+      "colors": [
+        "#FF3C00",
+        "#FFFFFF",
+        "#F03800",
+        "#E83600",
+        "#FF764D",
+        "#FFB199"
+      ],
+      "summary": "An analysis of Replit's design language — a warm creation-tool brand set in tightly tracked Replit Diatype on cream, with a glowing prompt…",
+      "charCount": 31446,
+      "zhSummary": "温暖奶油底色上的在线创作平台，紧凑现代字体与微光输入框激发即时编码灵感。"
+    },
+    {
+      "id": "resend",
+      "name": "Resend",
+      "colors": [
+        "#FCFDFF",
+        "#000000",
+        "#A1A4A5",
+        "#888E90",
+        "#464A4D",
+        "#0A0A0C"
+      ],
+      "summary": "Resend looks like a developer tool with the typography of an editorial.",
+      "charCount": 31794,
+      "zhSummary": "兼具开发工具锋芒与出版级编辑排版，深黑画布配细腻渐变光效与清晰代码示例。"
+    },
+    {
+      "id": "retool",
+      "name": "Retool",
+      "colors": [
+        "#E9EBDF",
+        "#151515",
+        "#518DD2",
+        "#CBCCC4",
+        "#B6B8AF",
+        "#666A68"
+      ],
+      "summary": "An analysis of Retool's design language — a warm charcoal-and-bone site with light Saans headlines, Px Grotesk labels, bone pill buttons, …",
+      "charCount": 36405,
+      "zhSummary": "暖炭灰与骨白交织的内部工具构建台，轻盈无衬线标题与精致圆角控件井然有序。"
+    },
+    {
+      "id": "revolut",
+      "name": "Revolut",
+      "colors": [
+        "#494FDF",
+        "#4F55F1",
+        "#3A40C4",
+        "#FFFFFF",
+        "#191C1F",
+        "#1F2226"
+      ],
+      "summary": "Revolut's marketing canvas operates in a high-contrast two-mode system: a",
+      "charCount": 32410,
+      "zhSummary": "高对比双模现代金融视觉，大气纯白与深黑区段配合利落粗体数字展现先锋速度感。"
+    },
+    {
+      "id": "runwayml",
+      "name": "Runwayml",
+      "colors": [
+        "#767D88",
+        "#7D848E",
+        "#000000",
+        "#030303",
+        "#1A1A1A",
+        "#FFFFFF"
+      ],
+      "summary": "Runway's interface is a cinematic reel brought to life as a website — a dark, editorial, film-production-grade design where full-bleed pho…",
+      "charCount": 14467,
+      "zhSummary": "如电影剪辑样片般的暗调创意界面，全幅视觉影像与极简编辑排版相映成趣。"
+    },
+    {
+      "id": "sanity",
+      "name": "Sanity",
+      "colors": [
+        "#0B0B0B",
+        "#212121",
+        "#353535",
+        "#797979",
+        "#B9B9B9",
+        "#EDEDED"
+      ],
+      "summary": "Sanity's website is a developer-content platform rendered as a nocturnal command center -- dark, precise, and deeply structured. The entir…",
+      "charCount": 21586,
+      "zhSummary": "如夜间指挥中心般精密的暗黑内容平台，严格网格与高对比信息层级井井有条。"
+    },
+    {
+      "id": "sap",
+      "name": "Sap",
+      "colors": [
+        "#0057D2",
+        "#0040B0",
+        "#FFFFFF",
+        "#022879",
+        "#6BC0FF",
+        "#F5F6F7"
+      ],
+      "summary": "An analysis of SAP's design language — an enterprise system that keeps almost everything on white and spends its structure on two greys an…",
+      "charCount": 34047,
+      "zhSummary": "极度克制的企业级软件视觉，纯白主体配双灰结构线与经典蓝稳固全球商业信任。"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "colors": [
+        "#150F23",
+        "#1F1633",
+        "#FFFFFF",
+        "#C2EF4E",
+        "#FA7FAA",
+        "#6A5FC1"
+      ],
+      "summary": "An inspired interpretation of Sentri's design language — a developer-tools brand built on a deep purple-violet midnight canvas, electric l…",
+      "charCount": 35745,
+      "zhSummary": "深紫暗夜画布上的开发者监控平台，电光丁香紫高光让错误追踪与性能指标一目了然。"
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#0A0A0A",
+        "#FBFBF5",
+        "#1E2C31",
+        "#D4D4D8"
+      ],
+      "summary": "An inspired interpretation of Shopifi's design language — a cinematic commerce platform that runs two parallel design tracks. The marketin…",
+      "charCount": 27398,
+      "zhSummary": "电影感电商基础设施美学，兼具高冲击力品牌暗调首页与清爽高效的商家后台体验。"
+    },
+    {
+      "id": "sketch",
+      "name": "Sketch",
+      "colors": [
+        "#151515",
+        "#FFFFFF",
+        "#FC7A9B",
+        "#B47EEE",
+        "#F7BD2F",
+        "#F8A57E"
+      ],
+      "summary": "An analysis of Sketch's design language — a calm, designer-first Mac brand that sets Reckless serif headlines over Inter on soft grey canv…",
+      "charCount": 31359,
+      "zhSummary": "沉静优雅的桌面设计工具美学，经典衬线大标题与现代无衬线正文融于柔灰画布。"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "colors": [
+        "#4A154B",
+        "#481A54",
+        "#611F69",
+        "#592466",
+        "#FFFFFF",
+        "#1D1D1D"
+      ],
+      "summary": "An inspired interpretation of Slacc's design language — a workplace messaging brand built on a deep aubergine primary, with cream-lavender…",
+      "charCount": 24830,
+      "zhSummary": "标志性深茄紫主色搭配柔紫奶油白辅助面，营造热情有序的团队沟通氛围。"
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "colors": [
+        "#249EDC",
+        "#FFFFFF",
+        "#11567F",
+        "#FBFBFB",
+        "#F6F9FA",
+        "#FAFAFA"
+      ],
+      "summary": "An analysis of Snowflake's design language — a bright enterprise site on white and cool-grey bands, where one sky blue carries every prima…",
+      "charCount": 39953,
+      "zhSummary": "明亮通透的企业数据云官网，纯白与冷灰区块交替，以清澈天蓝统一所有交互重点。"
+    },
+    {
+      "id": "spacex",
+      "name": "Spacex",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#F0F0FA",
+        "#0A0A0A",
+        "#3A3A3F",
+        "#E0E0E8"
+      ],
+      "summary": "An inspired interpretation of Spasex's design language — a mission-oriented aerospace brand built on pure black canvas, full-bleed photogr…",
+      "charCount": 19878,
+      "zhSummary": "任务导向的航天极简视觉，纯黑画布、震撼全幅发射摄影与硬朗大写无衬线字体。"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "colors": [
+        "#121212",
+        "#181818",
+        "#1F1F1F",
+        "#1ED760",
+        "#F3727F",
+        "#FFA42B"
+      ],
+      "summary": "Spotify's web interface is a dark, immersive music player that wraps listeners in a near-black cocoon (#121212, #181818, #1f1f1f) where al…",
+      "charCount": 13089,
+      "zhSummary": "沉浸式深黑音乐播放空间（#121212），层次分明的暗灰卡片全面凸显专辑色彩。"
+    },
+    {
+      "id": "squareup",
+      "name": "Squareup",
+      "colors": [
+        "#006AFF",
+        "#0055CC",
+        "#4A95FF",
+        "#1A1A1A",
+        "#000000",
+        "#FFFFFF"
+      ],
+      "summary": "An inspired interpretation of Square's design language — a humanistic commerce platform that pairs a custom high-contrast display serif wi…",
+      "charCount": 37410,
+      "zhSummary": "人文感商业收单平台，高对比展示衬线搭配利落无衬线，平衡现代科技与实体温度。"
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "colors": [
+        "#F2F0EB",
+        "#EDEBE9",
+        "#006241",
+        "#CBA258",
+        "#00754A",
+        "#1E3932"
+      ],
+      "summary": "Starbucks' design system is a warm, confident retail flagship wearing the green of their storefront apron across every surface. The canvas…",
+      "charCount": 37629,
+      "zhSummary": "温润自信的旗舰零售语言，标志性星巴克森林绿与暖米白交织出舒适亲切的消费体验。"
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "colors": [
+        "#029CFD",
+        "#FFFFFF",
+        "#1778E9",
+        "#0D64CA",
+        "#FF4785",
+        "#FC511F"
+      ],
+      "summary": "An analysis of Storybook's design language — a developer-tool site that opens on a midnight-navy home page lit by pink, orange and blue gl…",
+      "charCount": 37941,
+      "zhSummary": "深海午夜蓝开篇配粉橙蓝多彩微光，生动直观地呈现前端组件开发与文档工作流。"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "colors": [
+        "#533AFD",
+        "#4434D4",
+        "#2E2B8C",
+        "#665EFD",
+        "#B9B9F9",
+        "#1C1E54"
+      ],
+      "summary": "An inspired interpretation of Stripi's design language — a financial-infrastructure brand built on a deep navy ink, an electric indigo pri…",
+      "charCount": 24926,
+      "zhSummary": "现代金融基建标杆视觉，深海蓝墨色文字配电光靛蓝与柔和网格流光，精致而权威。"
+    },
+    {
+      "id": "suno",
+      "name": "Suno",
+      "colors": [
+        "#F7F4EF",
+        "#101012",
+        "#FD429C",
+        "#E64468",
+        "#E66121",
+        "#FD9FCB"
+      ],
+      "summary": "An analysis of Suno's design language — a dark, listening-room interface where ivory pill buttons and a light Editorial New serif sit on n…",
+      "charCount": 31235,
+      "zhSummary": "深暗沉浸式聆听室界面，象牙白胶囊按钮与纤细优雅衬线在黑底上极具艺术氛围。"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "colors": [
+        "#3ECF8E",
+        "#24B47E",
+        "#4ADE80",
+        "#171717",
+        "#212121",
+        "#707070"
+      ],
+      "summary": "An inspired interpretation of Supabaze's design language — an open-source database platform built on a clean white-and-near-black system w…",
+      "charCount": 21615,
+      "zhSummary": "纯净黑白极简数据库平台，标志性翡翠绿点缀关键代码与交互，轻量而锐利。"
+    },
+    {
+      "id": "superhuman",
+      "name": "Superhuman",
+      "colors": [
+        "#1B1938",
+        "#0E0C1F",
+        "#FFFFFF",
+        "#292827",
+        "#73706D",
+        "#9A9794"
+      ],
+      "summary": "An inspired interpretation of Superhumon's design language — a fast-email productivity brand split between an editorial dark hero (deep in…",
+      "charCount": 22150,
+      "zhSummary": "为极致速度而生的邮件效率美学，深邃暗调首屏与细腻紫光渐变凸显高端生产力。"
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "colors": [
+        "#D43008",
+        "#FFFFFF",
+        "#FF3E00",
+        "#FDFDFD",
+        "#FAFAFA",
+        "#F2F2F2"
+      ],
+      "summary": "An analysis of Svelte's design language — a quiet, editorial framework site on near-white paper, where DM Serif Display headlines and Geor…",
+      "charCount": 27216,
+      "zhSummary": "静谧优雅的编辑风前端框架官网，近白纸面配典雅衬线大标题与标志暖橙点缀。"
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwindcss",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#00A6F4",
+        "#00598A",
+        "#E6F8FF",
+        "#74D4FF"
+      ],
+      "summary": "An analysis of Tailwind CSS's design language — a white drafting sheet ruled with almost invisible lines, huge tightly tracked Inter headl…",
+      "charCount": 38244,
+      "zhSummary": "如建筑制图纸般的纯白网格页面，极细辅助线与紧字距巨幅标题展现工程之美。"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "colors": [
+        "#3E6AE1",
+        "#FFFFFF",
+        "#F4F4F4",
+        "#171A20",
+        "#393C41",
+        "#5C5E62"
+      ],
+      "summary": "Tesla's website is an exercise in radical subtraction — a digital showroom where the product is everything and the interface is almost not…",
+      "charCount": 22354,
+      "zhSummary": "彻底减法的数字汽车展厅，以全屏实车视觉为主角，极简悬浮控件退居最轻层级。"
+    },
+    {
+      "id": "theverge",
+      "name": "Theverge",
+      "colors": [
+        "#131313",
+        "#3CFFD0",
+        "#5200FF",
+        "#FFFFFF",
+        "#2D2D2D",
+        "#309875"
+      ],
+      "summary": "The Verge's 2024 redesign feels like somebody wired a Condé Nast magazine to a chiptune soundboard. The canvas is almost-black (#131313), …",
+      "charCount": 28394,
+      "zhSummary": "将高端杂志排版与复古电子声卡撞色结合，近黑画布（#131313）搭配高饱和霓虹高亮。"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#0095F6",
+        "#FAEA4E",
+        "#002A06",
+        "#F5F5F5"
+      ],
+      "summary": "An analysis of Threads's design language — a monochrome, content-first social shell set in the platform system face on white, where a blac…",
+      "charCount": 21260,
+      "zhSummary": "纯白底色单色内容优先社交外壳，原生系统字体与黑色主操作键极度聚焦文字流。"
+    },
+    {
+      "id": "todoist",
+      "name": "Todoist",
+      "colors": [
+        "#E34432",
+        "#FFFFFF",
+        "#FFB399",
+        "#0F66AE",
+        "#EE6449",
+        "#78A271"
+      ],
+      "summary": "An analysis of Todoist's design language — a calm, warm productivity brand on an off-white page, with Graphik semibold headlines, Inter co…",
+      "charCount": 27544,
+      "zhSummary": "平和温暖的效率工具品牌，米白页面配饱满无衬线标题与标志朱红勾选高亮。"
+    },
+    {
+      "id": "together.ai",
+      "name": "Together",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#959494",
+        "#010120",
+        "#313641",
+        "#FC4C02"
+      ],
+      "summary": "An inspired interpretation of Together AI's design language — an AI infrastructure platform whose surface alternates between near-black he…",
+      "charCount": 38718,
+      "zhSummary": "在深黑算力首屏与清爽技术区块间交替的智能基建视觉，利落精准。"
+    },
+    {
+      "id": "uber",
+      "name": "Uber",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#5E5E5E",
+        "#AFAFAF",
+        "#4B4B4B",
+        "#EFEFEF"
+      ],
+      "summary": "An inspired interpretation of Uber's design language — a transportation-and-delivery super-app brand whose web surface is a black-and-whit…",
+      "charCount": 35163,
+      "zhSummary": "极致黑白高对比出行超级应用语言，利落几何字体与直白信息层级强化即时行动力。"
+    },
+    {
+      "id": "v0",
+      "name": "V0",
+      "colors": [
+        "#171717",
+        "#FFFFFF",
+        "#FAFAFA",
+        "#F2F2F2",
+        "#EBEBEB",
+        "#E4E4E7"
+      ],
+      "summary": "An analysis of v0's design language — a near-monochrome product site on an off-white canvas, where a single prompt box carries the home pa…",
+      "charCount": 32001,
+      "zhSummary": "米白画布上的近单色极简交互界面，以单一居中提示词输入框承载全部生成体验。"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "colors": [
+        "#171717",
+        "#FFFFFF",
+        "#4D4D4D",
+        "#888888",
+        "#EBEBEB",
+        "#A1A1A1"
+      ],
+      "summary": "An inspired interpretation of Vercel's design language — a developer-platform brand whose surface is a stark black-and-ink duet on near-wh…",
+      "charCount": 41839,
+      "zhSummary": "纯粹黑白双色开发者平台标杆，极致对比度、细线边框与冷峻几何美感浑然一体。"
+    },
+    {
+      "id": "vite",
+      "name": "Vite",
+      "colors": [
+        "#6B1EB9",
+        "#FFFFFF",
+        "#DB2777",
+        "#16171D",
+        "#14121A",
+        "#3B3440"
+      ],
+      "summary": "An analysis of Vite's design language — a dark, ruled marketing page where a near-black canvas is sliced into hairline-framed cells, a gra…",
+      "charCount": 31613,
+      "zhSummary": "暗黑精密网格构建工具主页，细线分割单元格与紫青流光渐变凸显闪电构建速度。"
+    },
+    {
+      "id": "vodafone",
+      "name": "Vodafone",
+      "colors": [
+        "#E60000",
+        "#FFFFFF",
+        "#25282B",
+        "#7E7E7E",
+        "#BEBEBE",
+        "#F2F2F2"
+      ],
+      "summary": "An inspired interpretation of Vodafone's design language — a telecom super-brand whose web surface alternates between editorial photograph…",
+      "charCount": 28459,
+      "zhSummary": "以标志性鲜红串联全站的通信品牌视觉，纪实摄影与清爽白底网格清晰易读。"
+    },
+    {
+      "id": "voltagent",
+      "name": "Voltagent",
+      "colors": [
+        "#00D992",
+        "#2FD6A1",
+        "#10B981",
+        "#101010",
+        "#F2F2F2",
+        "#FFFFFF"
+      ],
+      "summary": "An inspired interpretation of Voltagent's design language — a developer-focused AI agent engineering platform whose surface is an unrelent…",
+      "charCount": 26258,
+      "zhSummary": "硬核开发者向智能体工程平台，深暗高对比暗黑表面搭配精准技术架构图景。"
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "colors": [
+        "#F7F5F0",
+        "#2B2622",
+        "#C9C0AD",
+        "#DAD2C1",
+        "#AEA69C",
+        "#383330"
+      ],
+      "summary": "An inspired interpretation of Warp's design language — an agentic terminal-and-development-environment brand whose surface is a warm near-…",
+      "charCount": 24791,
+      "zhSummary": "温暖近黑画布上的现代智能终端界面，清晰语法色彩与流畅命令块重塑开发体验。"
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "colors": [
+        "#080808",
+        "#FFFFFF",
+        "#222222",
+        "#363636",
+        "#5A5A5A",
+        "#898989"
+      ],
+      "summary": "An inspired interpretation of Webflow's design language — a visual web development platform whose surface contrasts a deep near-black #080…",
+      "charCount": 28552,
+      "zhSummary": "深黑（#080808）创意构建画布搭配高饱和品牌蓝，彰显专业可视化网页工程实力。"
+    },
+    {
+      "id": "wired",
+      "name": "Wired",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#1A1A1A",
+        "#757575",
+        "#E0E0E0",
+        "#F5F5F5"
+      ],
+      "summary": "An inspired interpretation of Wired's design language — a flagship technology-magazine brand whose surface is a strict editorial duet of s…",
+      "charCount": 23985,
+      "zhSummary": "先锋科技杂志严谨黑白编辑双色体系，大胆标题字号与凌厉线条充满思辨力量。"
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "colors": [
+        "#9FE870",
+        "#0E0F0C",
+        "#CDFFAD",
+        "#C5EDAB",
+        "#E2F6D5",
+        "#163300"
+      ],
+      "summary": "An inspired interpretation of Wise's design language — a global money-transfer brand whose surface combines an unusually heavy near-black …",
+      "charCount": 24933,
+      "zhSummary": "厚重近黑粗体字形碰撞高饱和荧光青绿，直观有力地传达全球跨境汇款的透明高效。"
+    },
+    {
+      "id": "x.ai",
+      "name": "X",
+      "colors": [
+        "#FFFFFF",
+        "#0A0A0A",
+        "#FAFAF7",
+        "#DADBDF",
+        "#7D8187",
+        "#212327"
+      ],
+      "summary": "An inspired interpretation of xAI's design language — Elon Musk's frontier-AI company whose web surface is a strict near-black canvas brok…",
+      "charCount": 22069,
+      "zhSummary": "极致克制的纯黑前沿智能研究界面，冷静留白与精准排布营造未来科技深邃感。"
+    },
+    {
+      "id": "ysl",
+      "name": "Ysl",
+      "colors": [
+        "#000000",
+        "#FFFFFF",
+        "#F8F7F5",
+        "#999999",
+        "#FAFAFA"
+      ],
+      "summary": "An analysis of Saint Laurent's design language — a severe black-on-white luxury storefront where the interface all but disappears behind p…",
+      "charCount": 18434,
+      "zhSummary": "冷峻极简的纯黑白高定奢侈品商店，界面隐退于极具张力的时装摄影之后。"
+    },
+    {
+      "id": "zapier",
+      "name": "Zapier",
+      "colors": [
+        "#FFFEFB",
+        "#F8F4F0",
+        "#201515",
+        "#FF4F00",
+        "#2F2A26",
+        "#36342E"
+      ],
+      "summary": "An inspired interpretation of Zapier's design language — a workflow-automation platform whose surface combines warm-cream neutrals (#fffef…",
+      "charCount": 23352,
+      "zhSummary": "温暖奶油中性色（#fffef9）配活力暖橙，亲和直观地诠释自动化工作流连接能力。"
+    }
+  ]
+}

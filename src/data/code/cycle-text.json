@@ -1,0 +1,24 @@
+{
+  "name": "cycle-text",
+  "files": [
+    {
+      "path": "components/chilun/cycle-text.tsx",
+      "filename": "cycle-text.tsx",
+      "content": "\"use client\";\r\n\r\nimport { AnimatePresence, motion } from \"motion/react\";\r\nimport { useEffect, useState } from \"react\";\r\n\r\nexport default function CycleText() {\r\n  const words = [\"Hello\", \"World\", \"Ciaoo\", \"World\"];\r\n  const [index, setIndex] = useState(0);\r\n\r\n  const total = words.length;\r\n  useEffect(() => {\r\n    const interval = setInterval(() => {\r\n      setIndex((current) => (current + 1) % total);\r\n    }, 1300);\r\n    return () => clearInterval(interval);\r\n  }, [total]);\r\n\r\n  return (\r\n    <div>\r\n      <span className=\"font-mono text-xl text-pink-600\">\r\n        System.out.println(\r\n        <AnimatePresence mode=\"wait\">\r\n          <motion.h1\r\n            key={`words_${index}`}\r\n            initial={{ opacity: 0, y: 30 }}\r\n            animate={{ opacity: 1, y: 0 }}\r\n            exit={{ opacity: 0, y: -30 }}\r\n            transition={{ duration: 0.08 }}\r\n            className=\"inline-block font-mono text-xl text-blue-700\"\r\n          >\r\n            &quot;{words[index]}&quot;\r\n          </motion.h1>\r\n        </AnimatePresence>\r\n        )\r\n      </span>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "cycle-text-demo": {
+      "path": "examples/cycle-text-demo.tsx",
+      "filename": "cycle-text-demo.tsx",
+      "content": "import CycleText from \"@/components/chilun/cycle-text\"\n\nexport default function CycleTextDemo() {\n  return <CycleText />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「循环轮播关键词文字（CycleText）」组件：按固定节奏流畅上下切换产品核心亮点的动态标语文字。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n\n### 交付要求\n输出完整可直接运行的 `cycle-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「循环轮播关键词文字（CycleText）」：按固定节奏流畅上下切换产品核心亮点的动态标语文字。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Cycle Text\" (CycleText) component in React + TypeScript + Tailwind CSS + motion/react: Animated rotating slogan component cycling smoothly through product highlight words.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`).\n2. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n\n### Delivery\nProvide complete drop-in `cycle-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "anim-counter",
+  "files": [
+    {
+      "path": "components/chilun/anim-counter.tsx",
+      "filename": "anim-counter.tsx",
+      "content": "\"use client\";\r\n\r\nimport { useInView, useMotionValue, useMotionValueEvent, useSpring } from \"motion/react\";\r\nimport { useEffect, useRef } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface CounterProps {\r\n  /**\r\n   * A function to format the counter value. By default, it will format the\r\n   * number with commas.\r\n   */\r\n  format?: (value: number) => string;\r\n\r\n  /**\r\n   * The target value of the counter.\r\n   */\r\n  targetValue: number;\r\n\r\n  /**\r\n   * The direction of the counter. If \"up\", the counter will start from 0 and\r\n   * go up to the target value. If \"down\", the counter will start from the target\r\n   * value and go down to 0.\r\n   */\r\n  direction?: \"up\" | \"down\";\r\n\r\n  /**\r\n   * The delay in milliseconds before the counter starts counting.\r\n   */\r\n  delay?: number;\r\n\r\n  /**\r\n   * Additional classes for the counter.\r\n   */\r\n  className?: string;\r\n}\r\n\r\nexport const Formatter = {\r\n  number: (value: number) => Intl.NumberFormat(\"en-US\").format(+value.toFixed(0)),\r\n  currency: (value: number) =>\r\n    Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" }).format(+value.toFixed(0)),\r\n};\r\n\r\nexport default function Counter({\r\n  format = Formatter.number,\r\n  targetValue = 1000,\r\n  direction = \"up\",\r\n  delay = 0,\r\n  className,\r\n}: CounterProps) {\r\n  const ref = useRef<HTMLSpanElement>(null);\r\n  const isGoingUp = direction === \"up\";\r\n  const motionValue = useMotionValue(isGoingUp ? 0 : targetValue);\r\n\r\n  const springValue = useSpring(motionValue, {\r\n    damping: 60,\r\n    stiffness: 80,\r\n  });\r\n  const isInView = useInView(ref, { margin: \"0px\", once: true });\r\n\r\n  useEffect(() => {\r\n    if (!isInView) {\r\n      return;\r\n    }\r\n\r\n    const timer = setTimeout(() => {\r\n      motionValue.set(isGoingUp ? targetValue : 0);\r\n    }, delay);\r\n\r\n    return () => clearTimeout(timer);\r\n  }, [isInView, delay, isGoingUp, targetValue, motionValue]);\r\n\r\n  useMotionValueEvent(springValue, \"change\", (value) => {\r\n    if (ref.current) {\r\n      ref.current.textContent = format ? format(value) : String(value);\r\n    }\r\n  });\r\n\r\n  const initialDisplay = format\r\n    ? format(isGoingUp ? 0 : targetValue)\r\n    : String(isGoingUp ? 0 : targetValue);\r\n\r\n  return (\r\n    <span ref={ref} className={cn(\"text-4xl font-bold tabular-nums text-foreground\", className)}>\r\n      {initialDisplay}\r\n    </span>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "anim-counter-demo": {
+      "path": "examples/anim-counter-demo.tsx",
+      "filename": "anim-counter-demo.tsx",
+      "content": "import Counter from \"@/components/chilun/anim-counter\"\n\nexport default function AnimCounterDemo() {\n  return <Counter targetValue={13139} className=\"font-mono text-4xl font-bold\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「视口触发数字跳动（AnimCounter）」组件：基于物理弹簧进入视口后平滑递增至目标值的千分位计数器。\n\n### 核心机制\n1. 基于 `motion/react`（`useSpring`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `format?: (value: number) => string`（默认 `Formatter.number`）\n- `targetValue: number`（默认 `1000`）\n- `direction?: \"up\" | \"down\"`（默认 `\"up\"`） — 运动或展开方向\n- `delay?: number`（默认 `0`） — 动画延迟时间\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `anim-counter.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「视口触发数字跳动（AnimCounter）」：基于物理弹簧进入视口后平滑递增至目标值的千分位计数器。 核心做法：基于 `motion/react`（`useSpring`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Spring Counter\" (AnimCounter) component in React + TypeScript + Tailwind CSS + motion/react: Viewport-triggered spring counter that smoothly increments formatted numbers into view.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useSpring`, `useMotionValue`, `useInView`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `format?: (value: number) => string` (default: `Formatter.number`)\n- `targetValue: number` (default: `1000`)\n- `direction?: \"up\" | \"down\"` (default: `\"up\"`)\n- `delay?: number` (default: `0`)\n- `className?: string`\n\n### Delivery\nProvide complete drop-in `anim-counter.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "get-started-button",
+  "files": [
+    {
+      "path": "components/chilun/get-started-button.tsx",
+      "filename": "get-started-button.tsx",
+      "content": "import { ArrowRight } from \"lucide-react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface IGetStartedButtonProps {\r\n  text: string;\r\n  className?: string;\r\n}\r\n\r\nexport default function GetStartedButton({\r\n  text = \"Get started\",\r\n  className,\r\n}: IGetStartedButtonProps) {\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      className={cn(\r\n        \"group/start flex h-12 items-center justify-center gap-2 rounded-full bg-amber-100 pl-6 pr-3 text-sm font-semibold transition-colors duration-100 ease-in-out hover:bg-orange-600\",\r\n        className,\r\n      )}\r\n    >\r\n      <span className=\"text-orange-600 transition-colors duration-100 ease-in-out group-hover/start:text-amber-100\">\r\n        {text}\r\n      </span>\r\n      <div\r\n        className={cn(\r\n          \"relative flex size-6 items-center justify-center overflow-hidden rounded-full transition-transform duration-100\",\r\n          \"bg-orange-600 group-hover/start:bg-amber-100\",\r\n        )}\r\n      >\r\n        <div className=\"absolute left-0 flex h-6 w-12 -translate-x-1/2 items-center justify-center transition-transform duration-200 ease-in-out group-hover/start:translate-x-0\">\r\n          <ArrowRight className=\"size-6 p-1 text-orange-600 opacity-0 group-hover/start:opacity-100\" />\r\n          <ArrowRight className=\"size-6 p-1 text-amber-100 opacity-100 transition-transform duration-300 ease-in-out group-hover/start:opacity-0\" />\r\n        </div>\r\n      </div>\r\n    </button>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "get-started-button-demo": {
+      "path": "examples/get-started-button-demo.tsx",
+      "filename": "get-started-button-demo.tsx",
+      "content": "import GetStartedButton from \"@/components/chilun/get-started-button\"\n\nexport default function GetStartedButtonDemo() {\n  return <GetStartedButton text=\"免费开始使用\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「图标滑展主行动按钮（GetStartedButton）」组件：悬停时图标胶囊全宽展开的现代 SaaS 转化主按钮。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string`（默认 `\"Get started\"`） — 展示文本内容\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `get-started-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「图标滑展主行动按钮（GetStartedButton）」：悬停时图标胶囊全宽展开的现代 SaaS 转化主按钮。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Get Started Button\" (GetStartedButton) component in React + TypeScript + Tailwind CSS + lucide-react: SaaS primary CTA whose circular icon pill expands across the button width on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string` (default: `\"Get started\"`)\n- `className?: string`\n\n### Delivery\nProvide complete drop-in `get-started-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

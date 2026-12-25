@@ -1,0 +1,24 @@
+{
+  "name": "tilt",
+  "files": [
+    {
+      "path": "components/chilun/tilt.tsx",
+      "filename": "tilt.tsx",
+      "content": "'use client';\n\nimport React, { useRef } from 'react';\nimport {\n  motion,\n  useMotionTemplate,\n  useMotionValue,\n  useSpring,\n  useTransform,\n  MotionStyle,\n  SpringOptions,\n} from 'motion/react';\n\nexport type TiltProps = {\n  children: React.ReactNode;\n  className?: string;\n  style?: MotionStyle;\n  rotationFactor?: number;\n  isRevese?: boolean;\n  springOptions?: SpringOptions;\n};\n\nexport function Tilt({\n  children,\n  className,\n  style,\n  rotationFactor = 15,\n  isRevese = false,\n  springOptions,\n}: TiltProps) {\n  const ref = useRef<HTMLDivElement>(null);\n\n  const x = useMotionValue(0);\n  const y = useMotionValue(0);\n\n  const xSpring = useSpring(x, springOptions);\n  const ySpring = useSpring(y, springOptions);\n\n  const rotateX = useTransform(\n    ySpring,\n    [-0.5, 0.5],\n    isRevese\n      ? [rotationFactor, -rotationFactor]\n      : [-rotationFactor, rotationFactor]\n  );\n  const rotateY = useTransform(\n    xSpring,\n    [-0.5, 0.5],\n    isRevese\n      ? [-rotationFactor, rotationFactor]\n      : [rotationFactor, -rotationFactor]\n  );\n\n  const transform = useMotionTemplate`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;\n\n  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {\n    if (!ref.current) return;\n\n    const rect = ref.current.getBoundingClientRect();\n    const width = rect.width;\n    const height = rect.height;\n    const mouseX = e.clientX - rect.left;\n    const mouseY = e.clientY - rect.top;\n\n    const xPos = mouseX / width - 0.5;\n    const yPos = mouseY / height - 0.5;\n\n    x.set(xPos);\n    y.set(yPos);\n  };\n\n  const handleMouseLeave = () => {\n    x.set(0);\n    y.set(0);\n  };\n\n  return (\n    <motion.div\n      ref={ref}\n      className={className}\n      style={{\n        transformStyle: 'preserve-3d',\n        ...style,\n        transform,\n      }}\n      onMouseMove={handleMouseMove}\n      onMouseLeave={handleMouseLeave}\n    >\n      {children}\n    </motion.div>\n  );\n}\n"
+    }
+  ],
+  "demos": {
+    "tilt-demo": {
+      "path": "examples/tilt-demo.tsx",
+      "filename": "tilt-demo.tsx",
+      "content": "import { Tilt } from \"@/components/chilun/tilt\"\n\nexport default function TiltDemo() {\n  return (\n    <Tilt rotationFactor={10} isRevese>\n      <div className=\"flex w-64 flex-col overflow-hidden rounded-xl border border-border bg-card p-5 shadow-md\">\n        <div className=\"mb-3 h-24 rounded-lg bg-gradient-to-br from-zinc-800 via-zinc-700 to-zinc-900 dark:from-zinc-100/15 dark:to-zinc-900\" />\n        <div className=\"text-sm font-semibold\">Chilun 3D 立体卡片</div>\n        <p className=\"text-muted-foreground mt-1 text-xs\">移动鼠标体验真实 3D 透视倾斜反馈</p>\n      </div>\n    </Tilt>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「3D 透视倾斜卡片（Tilt）」组件：根据鼠标在卡片上的二维坐标实时计算 X/Y 轴透视倾斜角，营造立体手感。\n\n### 核心机制\n1. 基于 `motion/react`（`useTransform`, `useSpring`, `useMotionValue`, `useMotionTemplate`）驱动物理弹簧与状态过渡。\n2. 通过 `getBoundingClientRect()` 实时计算指针相对容器中心的坐标向量，动态驱动偏移、倾斜或光斑定位。\n3. 应用 CSS 3D `perspective`、`preserve-3d` 与 `rotateX` / `rotateY` 透视变换营造真实立体纵深感。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `rotationFactor?: number`（默认 `15`）\n- `isRevese?: boolean`（默认 `false`）\n- `springOptions?: SpringOptions` — 弹簧物理参数\n\n### 交付要求\n输出完整可直接运行的 `tilt.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「3D 透视倾斜卡片（Tilt）」：根据鼠标在卡片上的二维坐标实时计算 X/Y 轴透视倾斜角，营造立体手感。 核心做法：基于 `motion/react`（`useTransform`, `useSpring`, `useMotionValue`, `useMotionTemplate`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"3D Tilt Card\" (Tilt) component in React + TypeScript + Tailwind CSS + motion/react: Interactive 3D perspective card that computes real-time X/Y tilt angles from cursor coordinates.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useTransform`, `useSpring`, `useMotionValue`, `useMotionTemplate`).\n2. Tracks pointer position relative to `getBoundingClientRect()` to compute dynamic coordinates, radial masks, or interactive offsets.\n3. Applies CSS 3D `perspective` and `rotateX` / `rotateY` transforms (`transform-style: preserve-3d`) for tactile depth.\n\n### Key Props\n- `className?: string`\n- `rotationFactor?: number` (default: `15`)\n- `isRevese?: boolean` (default: `false`)\n- `springOptions?: SpringOptions`\n\n### Delivery\nProvide complete drop-in `tilt.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

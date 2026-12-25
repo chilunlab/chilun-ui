@@ -1,0 +1,92 @@
+{
+  "name": "highlighter",
+  "files": [
+    {
+      "path": "components/chilun/highlighter.tsx",
+      "filename": "highlighter.tsx",
+      "content": "\"use client\"\n\nimport { useLayoutEffect, useRef } from \"react\"\nimport type React from \"react\"\nimport { useInView } from \"motion/react\"\nimport { annotate } from \"rough-notation\"\nimport { type RoughAnnotation } from \"rough-notation/lib/model\"\n\ntype AnnotationAction =\n  | \"highlight\"\n  | \"underline\"\n  | \"box\"\n  | \"circle\"\n  | \"strike-through\"\n  | \"crossed-off\"\n  | \"bracket\"\n\ninterface HighlighterProps {\n  /** The content to be highlighted/annotated. */\n  children: React.ReactNode\n  /** The type of annotation effect to apply. */\n  action?: AnnotationAction\n  /** The color of the highlight. */\n  color?: string\n  /** The width of the annotation stroke. */\n  strokeWidth?: number\n  /** Duration of the animation in milliseconds. */\n  animationDuration?: number\n  /** Number of times to draw the annotation (adds a sketchy effect when > 1). */\n  iterations?: number\n  /** Padding between the element and the annotation. */\n  padding?: number\n  /** Whether to annotate across multiple lines or treat content as a single line. */\n  multiline?: boolean\n  /** Controls whether the animation starts only when the element enters viewport. */\n  isView?: boolean\n}\n\nexport function Highlighter({\n  children,\n  action = \"highlight\",\n  color = \"#ffd1dc\",\n  strokeWidth = 1.5,\n  animationDuration = 600,\n  iterations = 2,\n  padding = 2,\n  multiline = true,\n  isView = false,\n}: HighlighterProps) {\n  const elementRef = useRef<HTMLSpanElement>(null)\n\n  const isInView = useInView(elementRef, {\n    once: true,\n    margin: \"-10%\",\n  })\n\n  // If isView is false, always show. If isView is true, wait for inView\n  const shouldShow = !isView || isInView\n\n  useLayoutEffect(() => {\n    const element = elementRef.current\n    let annotation: RoughAnnotation | null = null\n    let resizeObserver: ResizeObserver | null = null\n\n    if (shouldShow && element) {\n      const annotationConfig = {\n        type: action,\n        color,\n        strokeWidth,\n        animationDuration,\n        iterations,\n        padding,\n        multiline,\n      }\n\n      const currentAnnotation = annotate(element, annotationConfig)\n      annotation = currentAnnotation\n      currentAnnotation.show()\n\n      resizeObserver = new ResizeObserver(() => {\n        currentAnnotation.hide()\n        currentAnnotation.show()\n      })\n\n      resizeObserver.observe(element)\n      resizeObserver.observe(document.body)\n    }\n\n    return () => {\n      annotation?.remove()\n      if (resizeObserver) {\n        resizeObserver.disconnect()\n      }\n    }\n  }, [\n    shouldShow,\n    action,\n    color,\n    strokeWidth,\n    animationDuration,\n    iterations,\n    padding,\n    multiline,\n  ])\n\n  return (\n    <span ref={elementRef} className=\"relative inline-block bg-transparent\">\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "highlighter-demo": {
+      "path": "examples/highlighter-demo.tsx",
+      "filename": "highlighter-demo.tsx",
+      "content": "import { Highlighter } from \"@/components/chilun/highlighter\"\n\nexport default function HighlighterDemo() {\n  return (\n    <div className=\"text-center\">\n      <p className=\"leading-relaxed\">\n        The{\" \"}\n        <Highlighter action=\"underline\" color=\"#FF9800\">\n          Chilun Highlighter\n        </Highlighter>{\" \"}\n        makes important{\" \"}\n        <Highlighter action=\"highlight\" color=\"#87CEFA\">\n          text stand out\n        </Highlighter>{\" \"}\n        effortlessly.\n      </p>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Highlighter",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The content to be highlighted/annotated."
+        },
+        {
+          "name": "action",
+          "type": "\"circle\" | \"highlight\" | \"underline\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"",
+          "required": false,
+          "description": "The type of annotation effect to apply.",
+          "default": "\"highlight\""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "The color of the highlight.",
+          "default": "\"#ffd1dc\""
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "required": false,
+          "description": "The width of the annotation stroke.",
+          "default": "1.5"
+        },
+        {
+          "name": "animationDuration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of the animation in milliseconds.",
+          "default": "600"
+        },
+        {
+          "name": "iterations",
+          "type": "number",
+          "required": false,
+          "description": "Number of times to draw the annotation (adds a sketchy effect when > 1).",
+          "default": "2"
+        },
+        {
+          "name": "padding",
+          "type": "number",
+          "required": false,
+          "description": "Padding between the element and the annotation.",
+          "default": "2"
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to annotate across multiple lines or treat content as a single line.",
+          "default": "true"
+        },
+        {
+          "name": "isView",
+          "type": "boolean",
+          "required": false,
+          "description": "Controls whether the animation starts only when the element enters viewport.",
+          "default": "false"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react + rough-notation 实现「手绘荧光笔高亮（Highlighter）」组件：基于 Rough Notation 的拟真手绘荧光笔/下划线/圈选标注。\n\n### 核心机制\n1. 基于 `motion/react`（`useInView`）驱动物理弹簧与状态过渡。\n2. 借助 `ResizeObserver` / `IntersectionObserver` 自适应容器尺寸或在进入视口时按需触发动效。\n\n### 关键 Props\n- `children: React.ReactNode` — 内部渲染内容\n- `action?: \"circle\" | \"highlight\" | \"underline\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"`（默认 `\"highlight\"`）\n- `color?: string`（默认 `\"#ffd1dc\"`） — 主色调\n- `strokeWidth?: number`（默认 `1.5`）\n- `animationDuration?: number`（默认 `600`）\n- `iterations?: number`（默认 `2`）\n- `padding?: number`（默认 `2`）\n- `multiline?: boolean`（默认 `true`）\n\n### 交付要求\n输出完整可直接运行的 `highlighter.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react + rough-notation 实现「手绘荧光笔高亮（Highlighter）」：基于 Rough Notation 的拟真手绘荧光笔/下划线/圈选标注。 核心做法：基于 `motion/react`（`useInView`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Highlighter\" (Highlighter) component in React + TypeScript + Tailwind CSS + motion/react + rough-notation: The demo of a Highlighter\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useInView`).\n2. Uses `ResizeObserver` / `IntersectionObserver` to measure container bounds or trigger entrance animations only when visible in viewport.\n\n### Key Props\n- `children: React.ReactNode` — The content to be highlighted/annotated.\n- `action?: \"circle\" | \"highlight\" | \"underline\" | \"box\" | \"strike-through\" | \"crossed-off\" | \"bracket\"` (default: `\"highlight\"`) — The type of annotation effect to apply.\n- `color?: string` (default: `\"#ffd1dc\"`) — The color of the highlight.\n- `strokeWidth?: number` (default: `1.5`) — The width of the annotation stroke.\n- `animationDuration?: number` (default: `600`) — Duration of the animation in milliseconds.\n- `iterations?: number` (default: `2`) — Number of times to draw the annotation (adds a sketchy effect when > 1).\n- `padding?: number` (default: `2`) — Padding between the element and the annotation.\n- `multiline?: boolean` (default: `true`) — Whether to annotate across multiple lines or treat content as a single line.\n\n### Delivery\nProvide complete drop-in `highlighter.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

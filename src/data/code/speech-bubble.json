@@ -1,0 +1,24 @@
+{
+  "name": "speech-bubble",
+  "files": [
+    {
+      "path": "components/chilun/speech-bubble.tsx",
+      "filename": "speech-bubble.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface SpeechBubbleProps {\n  children: React.ReactNode\n  className?: string\n  showCursor?: boolean\n}\n\nfunction SpeechBubbleRoot({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble\"\n      className={cn(\"mr-12\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleBody({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble-body\"\n      className={cn(\n        \"relative flex w-fit items-center rounded-full bg-foreground px-6 py-6 text-background transition-colors lg:px-10 lg:py-5\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleTail({\n  className,\n  ...props\n}: React.ComponentProps<\"svg\">) {\n  return (\n    <svg\n      data-slot=\"speech-bubble-tail\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"absolute right-[-17px] bottom-0 h-6 -rotate-5 transition-colors md:right-[-7px] md:h-auto lg:right-[-9px]\",\n        className\n      )}\n      fill=\"none\"\n      focusable=\"false\"\n      height=\"45\"\n      viewBox=\"0 0 53 45\"\n      width=\"53\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      {...props}\n    >\n      <path\n        className=\"fill-foreground transition-colors\"\n        d=\"M44 0H0V0C0 24.8528 20.1472 45 45 45H53V45C47.1396 36.535 44 26.4842 44 16.1886V0Z\"\n      />\n    </svg>\n  )\n}\n\nfunction SpeechBubbleText({ className, ...props }: React.ComponentProps<\"h1\">) {\n  return (\n    <h1\n      data-slot=\"speech-bubble-text\"\n      className={cn(\n        \"relative text-balance font-semibold text-background text-base leading-[0.9] tracking-[-0.06em] md:text-2xl lg:text-[2rem]\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubbleCursor({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"speech-bubble-cursor\"\n      className={cn(\n        \"relative ml-2 hidden h-6 w-4 animate-pulse bg-muted-foreground md:block\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction SpeechBubble({\n  children,\n  className,\n  showCursor = true,\n}: SpeechBubbleProps) {\n  return (\n    <SpeechBubbleRoot className={className}>\n      <SpeechBubbleBody>\n        <SpeechBubbleTail />\n        <SpeechBubbleText>{children}</SpeechBubbleText>\n        {showCursor ? <SpeechBubbleCursor /> : null}\n      </SpeechBubbleBody>\n    </SpeechBubbleRoot>\n  )\n}\n\nexport {\n  SpeechBubble,\n  SpeechBubbleRoot,\n  SpeechBubbleBody,\n  SpeechBubbleTail,\n  SpeechBubbleText,\n  SpeechBubbleCursor,\n}\n"
+    }
+  ],
+  "demos": {
+    "speech-bubble-demo": {
+      "path": "examples/speech-bubble-demo.tsx",
+      "filename": "speech-bubble-demo.tsx",
+      "content": "import { SpeechBubble } from \"@/components/chilun/speech-bubble\"\n\nexport default function SpeechBubbleDemo() {\n  return (\n    <SpeechBubble showCursor>\n      复制这条提示词，让大模型直接生成极简高颜值组件！\n    </SpeechBubble>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「灵动矢量对话气泡（SpeechBubble）」组件：带有精细圆角小尾巴与可选光标指示的现代 AI 聊天/评论气泡组件。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `showCursor?: boolean`（默认 `true`）\n\n### 交付要求\n输出完整可直接运行的 `speech-bubble.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「灵动矢量对话气泡（SpeechBubble）」：带有精细圆角小尾巴与可选光标指示的现代 AI 聊天/评论气泡组件。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Speech Bubble\" (SpeechBubble) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Modern chat bubble with crisp rounded tail and optional live typing indicator.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string`\n- `showCursor?: boolean` (default: `true`)\n\n### Delivery\nProvide complete drop-in `speech-bubble.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

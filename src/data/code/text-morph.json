@@ -1,0 +1,24 @@
+{
+  "name": "text-morph",
+  "files": [
+    {
+      "path": "components/chilun/text-morph.tsx",
+      "filename": "text-morph.tsx",
+      "content": "'use client';\r\nimport { cn } from '@/lib/utils';\r\nimport { AnimatePresence, motion, Transition, Variants } from 'motion/react';\r\nimport { useMemo, useId } from 'react';\r\n\r\nexport type TextMorphProps = {\r\n  children: string;\r\n  as?: React.ElementType;\r\n  className?: string;\r\n  style?: React.CSSProperties;\r\n  variants?: Variants;\r\n  transition?: Transition;\r\n};\r\n\r\nexport function TextMorph({\r\n  children,\r\n  as: Component = 'p',\r\n  className,\r\n  style,\r\n  variants,\r\n  transition,\r\n}: TextMorphProps) {\r\n  const uniqueId = useId();\r\n\r\n  const characters = useMemo(() => {\r\n    const charCounts: Record<string, number> = {};\r\n\r\n    return children.split('').map((char) => {\r\n      const lowerChar = char.toLowerCase();\r\n      charCounts[lowerChar] = (charCounts[lowerChar] || 0) + 1;\r\n\r\n      return {\r\n        id: `${uniqueId}-${lowerChar}${charCounts[lowerChar]}`,\r\n        label: char === ' ' ? '\\u00A0' : char,\r\n      };\r\n    });\r\n  }, [children, uniqueId]);\r\n\r\n  const defaultVariants: Variants = {\r\n    initial: { opacity: 0 },\r\n    animate: { opacity: 1 },\r\n    exit: { opacity: 0 },\r\n  };\r\n\r\n  const defaultTransition: Transition = {\r\n    type: 'spring',\r\n    stiffness: 280,\r\n    damping: 18,\r\n    mass: 0.3,\r\n  };\r\n\r\n  return (\r\n    <Component className={cn(className)} aria-label={children} style={style}>\r\n      <AnimatePresence mode='popLayout' initial={false}>\r\n        {characters.map((character) => (\r\n          <motion.span\r\n            key={character.id}\r\n            layoutId={character.id}\r\n            className='inline-block'\r\n            aria-hidden='true'\r\n            initial='initial'\r\n            animate='animate'\r\n            exit='exit'\r\n            variants={variants || defaultVariants}\r\n            transition={transition || defaultTransition}\r\n          >\r\n            {character.label}\r\n          </motion.span>\r\n        ))}\r\n      </AnimatePresence>\r\n    </Component>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "text-morph-demo": {
+      "path": "examples/text-morph-demo.tsx",
+      "filename": "text-morph-demo.tsx",
+      "content": "import { useEffect, useState } from \"react\"\nimport { TextMorph } from \"@/components/chilun/text-morph\"\n\nexport default function TextMorphDemo() {\n  const words = [\"Continue\", \"Confirm\", \"Completed\"]\n  const [idx, setIdx] = useState(0)\n  useEffect(() => {\n    const t = setInterval(() => setIdx((i) => (i + 1) % words.length), 2200)\n    return () => clearInterval(t)\n  }, [])\n  return <TextMorph className=\"text-3xl font-bold tracking-tight\">{words[idx]}</TextMorph>\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「字符形变平滑过渡（TextMorph）」组件：利用 layoutId 让相同字符平滑位移形变、新增字符柔和淡入的精致文本变形。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡，配合共享 `layoutId` 实现丝滑位移动画。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `as?: React.ElementType`\n- `className?: string` — 自定义容器类名\n- `variants?: Variants`\n- `transition?: Transition` — Motion 缓动配置\n\n### 交付要求\n输出完整可直接运行的 `text-morph.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「字符形变平滑过渡（TextMorph）」：利用 layoutId 让相同字符平滑位移形变、新增字符柔和淡入的精致文本变形。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡，配合共享 `layoutId` 实现丝滑位移动画。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Morph\" (TextMorph) component in React + TypeScript + Tailwind CSS + motion/react: Fluid text morphing powered by layoutId so matching characters glide while new ones fade in.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`) with shared `layoutId` interpolation.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `as?: React.ElementType`\n- `className?: string`\n- `variants?: Variants`\n- `transition?: Transition`\n\n### Delivery\nProvide complete drop-in `text-morph.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

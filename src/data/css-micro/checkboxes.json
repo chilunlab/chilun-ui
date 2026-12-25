@@ -1,0 +1,1158 @@
+[
+  {
+    "id": "u-checkboxes-001",
+    "zhTitle": "勾选动效 #001",
+    "title": "Animated Checkbox #001",
+    "category": "勾选与单选",
+    "tags": [
+      "material design",
+      "animation",
+      "checkbox",
+      "hamburger"
+    ],
+    "html": "<div class=\"burger-icon\">\r\n  <label class=\"burger\" for=\"burger\">\r\n    <input class=\"line\" type=\"checkbox\" id=\"burger\" />\r\n  </label>\r\n</div>",
+    "css": ".burger { width: 40px; height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; user-select: none; cursor: pointer; transition: 300ms; border-radius: 10px; } .burger input[type=\"checkbox\"] { appearance: none; transition: 300ms; } .burger::before, .burger::after { content: \"\"; transition: 300ms; transform-origin: center center; } .burger::before { transform: translateY(8px); } .burger::after { transform: translateY(-8px); } .burger .line, .burger::before, .burger::after { width: 25px; height: 2.1px; display: block; background-color: black; border-radius: 5px; position: absolute; } .burger .line:checked { width: 0; transition-delay: 100ms; } .burger:has(.line:checked)::before { animation: animation1 400ms ease-out 0s 1 both; } .burger:has(.line:checked)::after { animation: animation2 400ms ease-out 0s 1 both; } .burger:hover { background: #aeaeae; border-radius: 50%; } .burger:hover .line, .burger:hover::before, .burger:hover::after { background: #e8e8e8; } .burger:active { scale: 0.95; } @keyframes animation1 { 0% { transform: translateY(8px) rotate(0deg); } 50% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(0px) rotate(45deg); } } @keyframes animation2 { 0% { transform: translateY(-8px) rotate(0deg); } 50% { transform: translateY(0px) rotate(0deg); } 100% { transform: translateY(0px) rotate(-45deg); } }"
+  },
+  {
+    "id": "u-checkboxes-002",
+    "zhTitle": "勾选动效 #002",
+    "title": "Animated Checkbox #002",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n\t\t<input type=\"checkbox\" checked=\"checked\">\r\n\t\t<div class=\"checkmark\"></div>\r\n\t</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 25px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background: black; border-radius: 50px; transition: all 0.7s; --spread: 20px; } .container input:checked ~ .checkmark { background: black; box-shadow: -10px -10px var(--spread) 0px #FFD700, 0 -10px var(--spread) 0px #FFD700, 10px -10px var(--spread) 0px #FFD700, 10px 0 var(--spread) 0px #FFD700, 10px 10px var(--spread) 0px #FFD700, 0 10px var(--spread) 0px #FFD700, -10px 10px var(--spread) 0px #FFD700; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; animation: checkmark 0.3s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid #FFD700; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); } @keyframes checkmark { from { transform: rotate(-45deg) scale(0); } to { transform: rotate(45deg) scale(1); } } .container span { margin-left: 2em; color: black; font-weight: bold; }"
+  },
+  {
+    "id": "u-checkboxes-003",
+    "zhTitle": "开关切换·拨动勾选动效 #003",
+    "title": "Animated Checkbox #003",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "toggle switch",
+      "menuicon"
+    ],
+    "html": "<input id=\"toggleChecker\" type=\"checkbox\">\r\n<label id=\"togglerLable\" for=\"toggleChecker\">\r\n  <div class=\"checkboxtoggler\">\r\n    <div class=\"line-1\"></div>\r\n    <div class=\"line-2\"></div>\r\n    <div class=\"line-3\"></div>\r\n  </div>\r\n</label>",
+    "css": ".checkboxtoggler { width: 3em; display: flex; flex-direction: column; gap: 0.7em; cursor: pointer; } .line-1 { background: #df6447; height: 0.3em; border-radius: 10em; transition-duration: 500ms; } .line-2 { background: #df6447; height: 0.3em; border-radius: 10em; transition-duration: 500ms; } .line-3 { background: #df6447; height: 0.3em; border-radius: 10em; transition-duration: 500ms; } #toggleChecker { height: 3em; width: 100%; display: none; } #toggleChecker:checked + #togglerLable .checkboxtoggler .line-1 { -webkit-transform: rotate(45deg) translateY(0.7em) translateX(0.7em); -ms-transform: rotate(45deg) translateY(0.7em) translateX(0.7em); transform: rotate(45deg) translateY(0.7em) translateX(0.7em); } #toggleChecker:checked + #togglerLable .checkboxtoggler .line-2 { -webkit-transform: rotate(-45deg) translateY(0em) translateX(0.1em); -ms-transform: rotate(-45deg) translateY(0em) translateX(0.1em); transform: rotate(-45deg) translateY(0em) translateX(0.1em); } #toggleChecker:checked + #togglerLable .checkboxtoggler .line-3 { transform: scaleX(0); transform-origin: left; }"
+  },
+  {
+    "id": "u-checkboxes-004",
+    "zhTitle": "勾选动效 #004",
+    "title": "Animated Checkbox #004",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"line\"></div>\r\n  <div class=\"line line-indicator\"></div>\r\n</label>",
+    "css": ".container input { opacity: 0; cursor: pointer; width: 0; height: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; width: 30px; height: 30px; border-radius: 3px; background: rgba(216, 216, 216, 0.603); } .container:hover { background: rgba(197, 197, 197, 0.527); } .line { width: calc(100% - 8px); height: 3px; left: 4px; background: rgb(58, 58, 58); position: absolute; top: 50%; transform: translateY(-50%); transition: .7s transform cubic-bezier(0,1,.33,1.2), background .4s; } .line-indicator { transform: translateY(-50%) rotate(90deg); } .container input:checked ~ .line-indicator { transform: translateY(-50%); }"
+  },
+  {
+    "id": "u-checkboxes-005",
+    "zhTitle": "勾选动效 #005",
+    "title": "Animated Checkbox #005",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #ccc; border-bottom-left-radius: 15px; border-top-right-radius: 15px; box-shadow: 0px 0px 17px #c7bbb8; } .container input:checked ~ .checkmark { background-color: #f34b21; box-shadow: 0px 0px 17px #f34b21; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid rgb(233, 222, 222); border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-006",
+    "zhTitle": "创意勾选动效 #006",
+    "title": "Animated Checkbox #006",
+    "category": "勾选与单选",
+    "tags": [
+      "hamburger"
+    ],
+    "html": "<label class=\"bar\" for=\"check\">\r\n    <input type=\"checkbox\" id=\"check\">\r\n\r\n    <span class=\"top\"></span>\r\n    <span class=\"middle\"></span>\r\n    <span class=\"bottom\"></span>\r\n</label>",
+    "css": "input[type = \"checkbox\"] { -webkit-appearance: none; display: none; visibility: hidden; } .bar { display: block; position: relative; cursor: pointer; width: 50px; height: 40px; } .bar span { position: absolute; width: 45px; height: 7px; background: #f1faee; border-radius: 100px; display: inline-block; transition: 0.3s ease; left: 0; } .bar span.top { top: 0; } .bar span.middle { top: 17px; } .bar span.bottom { bottom: 0; } input[type]:checked ~ span.top { transform: rotate(45deg); transform-origin: top left; width: 48px; left: 5px; } input[type]:checked ~ span.bottom { transform: rotate(-45deg); transform-origin: top left; width: 48px; bottom: -1px; box-shadow: 0 0 10px #495057; } input[type]:checked ~ span.middle { transform: translateX(-20px); opacity: 0; }"
+  },
+  {
+    "id": "u-checkboxes-007",
+    "zhTitle": "勾选动效 #007",
+    "title": "Animated Checkbox #007",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "click effect",
+      "css effect"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\" />\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { display: none; } .container { display: block; position: relative; cursor: pointer; font-size: 30px; user-select: none; -webkit-tap-highlight-color: transparent; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: rgb(255, 255, 255); border-radius: 0.3em; transition: all 0.25s; --spread: 50px; } .container input:checked ~ .checkmark { background-color: #000000; box-shadow: -10px -10px var(--spread) 0px rgb(17, 0, 248), 0 -10px var(--spread) 0px rgb(243, 11, 243), 10px -10px var(--spread) 0px rgb(253, 228, 0), 10px 0 var(--spread) 0px rgb(107, 255, 21), 10px 10px var(--spread) 0px rgb(76, 0, 255), 0 10px var(--spread) 0px rgb(255, 196, 0), -10px 10px var(--spread) 0px rgb(90, 105, 240); } .checkmark:after { content: \"\"; position: absolute; transform: rotate(0deg); border: 0.1em solid rgba(0, 0, 0, 0.863); left: 0; top: 0; width: 1.1em; height: 1.1em; border-radius: 0.25em; transition: all 0.25s, border-width 0.1s; } .container input:checked ~ .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border-color: rgba(238, 238, 238, 0) white white #fff0; border-width: 0 0.15em 0.15em 0; border-radius: 0em; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-008",
+    "zhTitle": "创意勾选动效 #008",
+    "title": "Animated Checkbox #008",
+    "category": "勾选与单选",
+    "tags": [
+      "hamburger"
+    ],
+    "html": "<label class=\"burger\" for=\"burger\">\r\n  <input type=\"checkbox\" id=\"burger\">\r\n  <span></span>\r\n  <span></span>\r\n  <span></span>\r\n</label>",
+    "css": ".burger { position: relative; width: 40px; height: 30px; background: transparent; cursor: pointer; display: block; } .burger input { display: none; } .burger span { display: block; position: absolute; height: 4px; width: 100%; background: black; border-radius: 9px; opacity: 1; left: 0; transform: rotate(0deg); transition: .25s ease-in-out; } .burger span:nth-of-type(1) { top: 0px; transform-origin: left center; } .burger span:nth-of-type(2) { top: 50%; transform: translateY(-50%); transform-origin: left center; } .burger span:nth-of-type(3) { top: 100%; transform-origin: left center; transform: translateY(-100%); } .burger input:checked ~ span:nth-of-type(1) { transform: rotate(45deg); top: 0px; left: 5px; } .burger input:checked ~ span:nth-of-type(2) { width: 0%; opacity: 0; } .burger input:checked ~ span:nth-of-type(3) { transform: rotate(-45deg); top: 28px; left: 5px; }"
+  },
+  {
+    "id": "u-checkboxes-009",
+    "zhTitle": "勾选动效 #009",
+    "title": "Animated Checkbox #009",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "circle"
+    ],
+    "html": "<div class=\"check_container\">\r\n  <input id=\"checkbox\" class=\"hidden\" type=\"checkbox\">\r\n  <label class=\"checkbox\" for=\"checkbox\"></label>\r\n</div>",
+    "css": ".check_container { position: relative; } .checkbox { position: relative; top: 1px; width: 30px; height: 30px; border: 2px solid #212fab; border-radius: 50px; cursor: pointer; display: block; transition: all 0.3s linear; } .checkbox::after { content: \"\"; position: absolute; top: 25%; left: 20%; width: 6px; height: 12px; opacity: 0; transform: rotate(45deg) scale(0) translate(-50%, -50%); border-right: 4px solid #ffffff; border-bottom: 4px solid #ffffff; transition: all 0.3s linear; } #checkbox:checked ~ .checkbox::after { opacity: 1 !important; transform: rotate(50deg) scale(1) translate(20%, -25%) !important; } #checkbox:checked ~ .checkbox { background: #212fab; border: none; } .hidden { display: none !important; }"
+  },
+  {
+    "id": "u-checkboxes-010",
+    "zhTitle": "勾选动效 #010",
+    "title": "Animated Checkbox #010",
+    "category": "勾选与单选",
+    "tags": [
+      "animation",
+      "checkbox"
+    ],
+    "html": "<input checked=\"\" type=\"checkbox\" id=\"_checkbox\">\r\n<label for=\"_checkbox\">\r\n  <div id=\"tick_mark\"></div>\r\n</label>",
+    "css": "#_checkbox { display: none; } label { position: absolute; top: 50%; right: 0; left: 0; width: 30px; height: 30px; margin: 0 auto; background-color: #f72414; transform: translateY(-50%); border-radius: 50%; cursor: pointer; transition: 0.2s ease transform, 0.2s ease background-color, 0.2s ease box-shadow; overflow: hidden; z-index: 1; } label:before { content: \"\"; position: absolute; top: 50%; right: 0; left: 0; width: 24px; height: 23px; margin: 0 auto; background-color: #fff; transform: translateY(-50%); border-radius: 50%; box-shadow: inset 0 7px 10px #ffbeb8; transition: 0.2s ease width, 0.2s ease height; } label:hover:before { transform: translateY(-50%) scale(1.1); box-shadow: inset 0 7px 10px #ff9d96; } label:active { transform: translateY(-50%) scale(0.9); } #tick_mark { position: absolute; top: 0px; right: 0; left: 0; width: 15px; height: 18px; margin: 0 auto; margin-left: 5px; transform: rotateZ(-40deg); } #tick_mark:before, #tick_mark:after { content: \"\"; position: absolute; background-color: #fff; border-radius: 2px; opacity: 0; transition: 0.2s ease transform, 0.2s ease opacity; } #tick_mark:before { left: 0; bottom: 0; width: 4px; height: 10px; box-shadow: -2px 0 5px rgba(0,0,0,0.23); transform: translateY(-68px) } #tick_mark:after { left: 0; bottom: 0; width: 100%; height: 4px; box-shadow: 0 3px 5px rgba(0,0,0,0.23); transform: translateX(78px) } #_checkbox:checked + label { background-color: #07d410; } #_checkbox:checked + label:before { width: 0; height: 0; } #_checkbox:checked + label #tick_mark:before, #_checkbox:checked + label #tick_mark:after { transform: translate(0); opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-011",
+    "zhTitle": "勾选动效 #011",
+    "title": "Animated Checkbox #011",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "check"
+    ],
+    "html": "<label class=\"checkbox-container\">\r\n    <input class=\"custom-checkbox\" checked=\"\" type=\"checkbox\">\r\n    <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox-container { display: inline-block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; font-size: 16px; user-select: none; } .custom-checkbox { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .checkmark { position: absolute; top: 0; left: 0; height: 25px; width: 25px; background-color: #eee; border-radius: 4px; transition: background-color 0.3s; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); } .checkmark:after { content: \"\"; position: absolute; display: none; left: 9px; top: 5px; width: 5px; height: 10px; border: solid white; border-width: 0 3px 3px 0; transform: rotate(45deg); } .custom-checkbox:checked ~ .checkmark { background-color: #2196F3; box-shadow: 0 3px 7px rgba(33, 150, 243, 0.3); } .custom-checkbox:checked ~ .checkmark:after { display: block; } @keyframes checkAnim { 0% { height: 0; } 100% { height: 10px; } } .custom-checkbox:checked ~ .checkmark:after { animation: checkAnim 0.2s forwards; }"
+  },
+  {
+    "id": "u-checkboxes-012",
+    "zhTitle": "勾选动效 #012",
+    "title": "Animated Checkbox #012",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper-10\">\r\n  <input checked=\"\" type=\"checkbox\" id=\"cb5\" class=\"tgl tgl-flip\">\r\n  <label for=\"cb5\" data-tg-on=\"Yeah!\" data-tg-off=\"Nope\" class=\"tgl-btn\"></label>\r\n</div>",
+    "css": ".checkbox-wrapper-10 .tgl { display: none; } .checkbox-wrapper-10 .tgl, .checkbox-wrapper-10 .tgl:after, .checkbox-wrapper-10 .tgl:before, .checkbox-wrapper-10 .tgl *, .checkbox-wrapper-10 .tgl *:after, .checkbox-wrapper-10 .tgl *:before, .checkbox-wrapper-10 .tgl + .tgl-btn { box-sizing: border-box; } .checkbox-wrapper-10 .tgl::-moz-selection, .checkbox-wrapper-10 .tgl:after::-moz-selection, .checkbox-wrapper-10 .tgl:before::-moz-selection, .checkbox-wrapper-10 .tgl *::-moz-selection, .checkbox-wrapper-10 .tgl *:after::-moz-selection, .checkbox-wrapper-10 .tgl *:before::-moz-selection, .checkbox-wrapper-10 .tgl + .tgl-btn::-moz-selection, .checkbox-wrapper-10 .tgl::selection, .checkbox-wrapper-10 .tgl:after::selection, .checkbox-wrapper-10 .tgl:before::selection, .checkbox-wrapper-10 .tgl *::selection, .checkbox-wrapper-10 .tgl *:after::selection, .checkbox-wrapper-10 .tgl *:before::selection, .checkbox-wrapper-10 .tgl + .tgl-btn::selection { background: none; } .checkbox-wrapper-10 .tgl + .tgl-btn { outline: 0; display: block; width: 4em; height: 2em; position: relative; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } .checkbox-wrapper-10 .tgl + .tgl-btn:after, .checkbox-wrapper-10 .tgl + .tgl-btn:before { position: relative; display: block; content: \"\"; width: 50%; height: 100%; } .checkbox-wrapper-10 .tgl + .tgl-btn:after { left: 0; } .checkbox-wrapper-10 .tgl + .tgl-btn:before { display: none; } .checkbox-wrapper-10 .tgl:checked + .tgl-btn:after { left: 50%; } .checkbox-wrapper-10 .tgl-flip + .tgl-btn { padding: 2px; transition: all 0.2s ease; font-family: sans-serif; perspective: 100px; } .checkbox-wrapper-10 .tgl-flip + .tgl-btn:after, .checkbox-wrapper-10 .tgl-flip + .tgl-btn:before { display: inline-block; transition: all 0.4s ease; width: 100%; text-align: center; position: absolute; line-height: 2em; font-weight: bold; color: #fff; position: absolute; top: 0; left: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 4px; } .checkbox-wrapper-10 .tgl-flip + .tgl-btn:after { content: attr(data-tg-on); background: #02C66F; transform: rotateY(-180deg); } .checkbox-wrapper-10 .tgl-flip + .tgl-btn:before { background: #FF3A19; content: attr(data-tg-off); } .checkbox-wrapper-10 .tgl-flip + .tgl-btn:active:before { transform: rotateY(-20deg); } .checkbox-wrapper-10 .tgl-flip:checked + .tgl-btn:before { transform: rotateY(180deg); } .checkbox-wrapper-10 .tgl-flip:checked + .tgl-btn:after { transform: rotateY(0); left: 0; background: #7FC6A6; } .checkbox-wrapper-10 .tgl-flip:checked + .tgl-btn:active:after { transform: rotateY(20deg); }"
+  },
+  {
+    "id": "u-checkboxes-013",
+    "zhTitle": "渐变流光·勾选动效 #013",
+    "title": "Animated Checkbox #013",
+    "category": "勾选与单选",
+    "tags": [
+      "gradient",
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .container::before { position: absolute; left: 0; top: 0; content: \"\"; width: 100%; height: 100%; border-radius: 50%; filter: blur(5px); background-color: #b899ff; background-image: radial-gradient(at 6% 13%, hsla(322,81%,60%,1) 0px, transparent 50%), radial-gradient(at 9% 59%, hsla(209,65%,71%,1) 0px, transparent 50%), radial-gradient(at 39% 16%, hsla(325,93%,79%,1) 0px, transparent 50%); } .checkmark { position: relative; top: 0; left: 0; height: 2em; width: 2em; border-radius: 50%; background-color: rgb(255, 255, 255); } .container input:checked ~ .checkmark { height: 2em; width: 2em; border-radius: 50%; position: relative; } .container input:checked ~ .checkmark::before { position: absolute; left: 0; top: 0; right: 0; bottom: 0; margin: auto; width: 65%; height: 65%; content: \"\"; border-radius: 50%; background-color: #ff99f0; background-image: radial-gradient(at 86% 29%, hsla(277,65%,76%,1) 0px, transparent 50%), radial-gradient(at 13% 20%, hsla(54,73%,71%,1) 0px, transparent 50%), radial-gradient(at 76% 0%, hsla(145,64%,69%,1) 0px, transparent 50%); animation: animation__checked 600ms normal; } @keyframes animation__checked { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 100; transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-014",
+    "zhTitle": "勾选动效 #014",
+    "title": "Animated Checkbox #014",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label>\r\n    <input checked=\"\" type=\"checkbox\">\r\n    <span class=\"checkbox\"></span>\r\n</label>",
+    "css": "label { display: block; width: 20px; height: 20px; cursor: pointer; } input[type='checkbox'] { position: absolute; transform: scale(0); } input[type='checkbox']:checked ~ .checkbox { transform: rotate(45deg); width: 14px; margin-left: 5px; border-color: #24c78e; border-width: 5px; border-top-color: transparent; border-left-color: transparent; border-radius: 0; } .checkbox { display: block; width: inherit; height: inherit; border: solid 3px #2a2a2ab7; border-radius: 6px; transition: all 0.375s; }"
+  },
+  {
+    "id": "u-checkboxes-016",
+    "zhTitle": "投影悬浮·极简线条勾选动效 #015",
+    "title": "Animated Checkbox #015",
+    "category": "勾选与单选",
+    "tags": [
+      "minimalist",
+      "black",
+      "checkbox",
+      "box-shadow"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\" />\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #ccc; border-radius: 0.25em; box-shadow: 0.1em 0.1em 0.1em 0.1em rgb(41, 40, 40) inset; } .container input:checked ~ .checkmark { background-color: rgb(41, 40, 40); border-radius: 0.25em; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-017",
+    "zhTitle": "勾选动效 #016",
+    "title": "Animated Checkbox #016",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox\">\r\n  <input type=\"checkbox\">\r\n  <span class=\"checkmark\"></span>\r\n  <span class=\"text\">Agree</span>\r\n</label>",
+    "css": ".checkbox { position: relative; display: inline-block; cursor: pointer; font-size: 16px; color: #666; line-height: 1.5; margin-bottom: 20px; font-family: Arial, sans-serif; user-select: none; } .checkbox input { position: absolute; opacity: 0; cursor: pointer; } .checkmark { position: absolute; top: 0; left: 0; height: 30px; width: 30px; border: 2px solid #666; border-radius: 5px; transition: all 0.2s ease-in-out; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); } .checkbox:hover .checkmark { transform: translateX(-20px) translateY(-2px) rotate(10deg); box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3); } .checkbox input:checked ~ .checkmark { background-color: #666; border-color: #666; } .checkbox input:checked ~ .checkmark:before { content: ''; position: absolute; top: 50%; left: 50%; width: 8px; height: 14px; border: solid #fff; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); } .text { margin-left: 40px; display: inline-block; transition: all 0.2s ease-in-out; }"
+  },
+  {
+    "id": "u-checkboxes-018",
+    "zhTitle": "磨砂玻璃·投影悬浮勾选动效 #017",
+    "title": "Animated Checkbox #017",
+    "category": "勾选与单选",
+    "tags": [
+      "glassmorphism",
+      "checkbox",
+      "hamburger",
+      "shadow"
+    ],
+    "html": "<label for=\"check\" class=\"menuButton\">\r\n    <input id=\"check\" type=\"checkbox\">\r\n    <span class=\"top\"></span>\r\n    <span class=\"mid\"></span>\r\n    <span class=\"bot\"></span>\r\n</label>",
+    "css": ".menuButton { display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 13%; color: #090909; width: 3.5em; height: 3.5em; border-radius: 0.5em; background: #e8e8e8; border: 1px solid #e8e8e8; transition: all .3s; box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff; } .menuButton:hover { border: 1px solid white; } .menuButton:active { color: #666; box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff; } input[type = \"checkbox\"] { -webkit-appearance: none; display: none; visibility: hidden; } .menuButton span { width: 30px; height: 4px; background: #131313; border-radius: 100px; transition: 0.3s ease; } input[type]:checked ~ span.top { transform: translateY(290%)rotate(45deg); width: 40px; } input[type]:checked ~ span.bot { transform: translateY(-270%) rotate(-45deg); width: 40px; box-shadow: 0 0 10px #495057; } input[type]:checked ~ span.mid { transform: translateX(-20px); opacity: 0; }"
+  },
+  {
+    "id": "u-checkboxes-019",
+    "zhTitle": "勾选动效 #018",
+    "title": "Animated Checkbox #018",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox\">\r\n  <input type=\"checkbox\">\r\n  <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox { display: inline-flex; align-items: center; cursor: pointer; } .checkbox input[type=\"checkbox\"] { opacity: 0; position: absolute; } .checkbox .checkmark { display: inline-flex; justify-content: center; align-items: center; width: 20px; height: 20px; border: 1px solid #ccc; border-radius: 50%; transition: background-color 0.2s ease; } .checkbox input[type=\"checkbox\"]:checked + .checkmark { background-color: #0078d4; border-color: #0078d4; } .checkbox input[type=\"checkbox\"]:checked + .checkmark:after { content: \"\"; display: block; width: 6px; height: 6px; border-radius: 50%; background-color: #fff; transition: transform 0.2s ease; transform: scale(1); } .checkbox .checkmark:after { content: \"\"; display: block; width: 6px; height: 6px; border-radius: 50%; background-color: transparent; transform: scale(0); transition: transform 0.2s ease; }"
+  },
+  {
+    "id": "u-checkboxes-020",
+    "zhTitle": "勾选动效 #019",
+    "title": "Animated Checkbox #019",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "todo"
+    ],
+    "html": "<div id=\"checklist\">\r\n  <input checked=\"\" value=\"1\" name=\"r\" type=\"checkbox\" id=\"01\">\r\n  <label for=\"01\">Bread</label>\r\n  <input value=\"2\" name=\"r\" type=\"checkbox\" id=\"02\">\r\n  <label for=\"02\">Cheese</label>\r\n  <input value=\"3\" name=\"r\" type=\"checkbox\" id=\"03\">\r\n  <label for=\"03\">Coffee</label>\r\n</div>",
+    "css": "#checklist { --background: #fff; --text: #414856; --check: #4f29f0; --disabled: #c3c8de; --width: 100px; --height: 180px; --border-radius: 10px; background: var(--background); width: var(--width); height: var(--height); border-radius: var(--border-radius); position: relative; box-shadow: 0 10px 30px rgba(65, 72, 86, 0.05); padding: 30px 85px; display: grid; grid-template-columns: 30px auto; align-items: center; justify-content: center; } #checklist label { color: var(--text); position: relative; cursor: pointer; display: grid; align-items: center; width: fit-content; transition: color 0.3s ease; margin-right: 20px; } #checklist label::before, #checklist label::after { content: \"\"; position: absolute; } #checklist label::before { height: 2px; width: 8px; left: -27px; background: var(--check); border-radius: 2px; transition: background 0.3s ease; } #checklist label:after { height: 4px; width: 4px; top: 8px; left: -25px; border-radius: 50%; } #checklist input[type=\"checkbox\"] { -webkit-appearance: none; -moz-appearance: none; position: relative; height: 15px; width: 15px; outline: none; border: 0; margin: 0 15px 0 0; cursor: pointer; background: var(--background); display: grid; align-items: center; margin-right: 20px; } #checklist input[type=\"checkbox\"]::before, #checklist input[type=\"checkbox\"]::after { content: \"\"; position: absolute; height: 2px; top: auto; background: var(--check); border-radius: 2px; } #checklist input[type=\"checkbox\"]::before { width: 0px; right: 60%; transform-origin: right bottom; } #checklist input[type=\"checkbox\"]::after { width: 0px; left: 40%; transform-origin: left bottom; } #checklist input[type=\"checkbox\"]:checked::before { animation: check-01 0.4s ease forwards; } #checklist input[type=\"checkbox\"]:checked::after { animation: check-02 0.4s ease forwards; } #checklist input[type=\"checkbox\"]:checked + label { color: var(--disabled); animation: move 0.3s ease 0.1s forwards; } #checklist input[type=\"checkbox\"]:checked + label::before { background: var(--disabled); animation: slice 0.4s ease forwards; } #checklist input[type=\"checkbox\"]:checked + label::after { animation: firework 0.5s ease forwards 0.1s; } @keyframes move { 50% { padding-left: 8px; padding-right: 0px; } 100% { padding-right: 4px; } } @keyframes slice { 60% { width: 100%; left: 4px; } 100% { width: 100%; left: -2px; padding-left: 0; } } @keyframes check-01 { 0% { width: 4px; top: auto; transform: rotate(0); } 50% { width: 0px; top: auto; transform: rotate(0); } 51% { width: 0px; top: 8px; transform: rotate(45deg); } 100% { width: 5px; top: 8px; transform: rotate(45deg); } } @keyframes check-02 { 0% { width: 4px; top: auto; transform: rotate(0); } 50% { width: 0px; top: auto; transform: rotate(0); } 51% { width: 0px; top: 8px; transform: rotate(-45deg); } 100% { width: 10px; top: 8px; transform: rotate(-45deg); } } @keyframes firework { 0% { opacity: 1; box-shadow: 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0, 0 0 0 -2px #4f29f0; } 30% { opacity: 1; } 100% { opacity: 0; box-shadow: 0 -15px 0 0px #4f29f0, 14px -8px 0 0px #4f29f0, 14px 8px 0 0px #4f29f0, 0 15px 0 0px #4f29f0, -14px 8px 0 0px #4f29f0, -14px -8px 0 0px #4f29f0; } }"
+  },
+  {
+    "id": "u-checkboxes-021",
+    "zhTitle": "开关切换·勾选动效 #020",
+    "title": "Animated Checkbox #020",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "hamburger",
+      "toggle",
+      "menu"
+    ],
+    "html": "<label class=\"hamburger\">\r\n  <input type=\"checkbox\">\r\n  <svg viewBox=\"0 0 32 32\">\r\n    <path class=\"line line-top-bottom\" d=\"M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22\"></path>\r\n    <path class=\"line\" d=\"M7 16 27 16\"></path>\r\n  </svg>\r\n</label>",
+    "css": ".hamburger { cursor: pointer; } .hamburger input { display: none; } .hamburger svg { height: 3em; transition: transform 600ms cubic-bezier(0.4, 0, 0.2, 1); } .line { fill: none; stroke: white; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; transition: stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1); } .line-top-bottom { stroke-dasharray: 12 63; } .hamburger input:checked + svg { transform: rotate(-45deg); } .hamburger input:checked + svg .line-top-bottom { stroke-dasharray: 20 300; stroke-dashoffset: -32.42; }"
+  },
+  {
+    "id": "u-checkboxes-022",
+    "zhTitle": "勾选动效 #021",
+    "title": "Animated Checkbox #021",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { position: relative; cursor: pointer; font-size: 17px; width: 2em; height: 2em; border-radius: 50%; user-select: none; border: 5px solid white; display: block; } .checkmark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } .checkmark:after { content: ''; position: absolute; top: 25%; left: 25%; background-color: white; width: 50%; height: 50%; border-radius: 50%; transform: scale(0); transition: 100ms ease; } .container input:checked ~ .checkmark:after { transform: scale(1); }"
+  },
+  {
+    "id": "u-checkboxes-023",
+    "zhTitle": "勾选动效 #022",
+    "title": "Animated Checkbox #022",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "like",
+      "heart"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\">\r\n    <svg viewBox=\"0 0 256 256\">\r\n    <rect fill=\"none\" height=\"256\" width=\"256\"></rect>\r\n    <path d=\"M224.6,51.9a59.5,59.5,0,0,0-43-19.9,60.5,60.5,0,0,0-44,17.6L128,59.1l-7.5-7.4C97.2,28.3,59.2,26.3,35.9,47.4a59.9,59.9,0,0,0-2.3,87l83.1,83.1a15.9,15.9,0,0,0,22.6,0l81-81C243.7,113.2,245.6,75.2,224.6,51.9Z\" stroke-width=\"20px\" stroke=\"#FFF\" fill=\"none\"></path></svg>\r\n  </div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; transition: 100ms; } .checkmark { top: 0; left: 0; height: 2em; width: 2em; transition: 100ms; animation: dislike_effect 400ms ease; } .container input:checked ~ .checkmark path { fill: #FF5353; stroke-width: 0; } .container input:checked ~ .checkmark { animation: like_effect 400ms ease; } .container:hover { transform: scale(1.1); } @keyframes like_effect { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } } @keyframes dislike_effect { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-024",
+    "zhTitle": "勾选动效 #023",
+    "title": "Animated Checkbox #023",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "square"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { position: relative; cursor: pointer; font-size: 17px; width: 2em; height: 2em; user-select: none; border: 5px solid white; display: block; } .checkmark { position: absolute; top: 0; left: 0; width: 100%; height: 100%; } .checkmark:after { content: ''; position: absolute; top: 25%; left: 25%; background-color: white; width: 50%; height: 50%; transform: scale(0); transition: .1s ease; } .container input:checked ~ .checkmark:after { transform: scale(1); }"
+  },
+  {
+    "id": "u-checkboxes-025",
+    "zhTitle": "勾选动效 #024",
+    "title": "Animated Checkbox #024",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "thumb",
+      "like"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\">\r\n    <svg fill=\"none\" viewBox=\"0 0 24 24\">\r\n    <path stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke-width=\"1.3\" stroke=\"#FFFFFF\" d=\"M8 10V20M8 10L4 9.99998V20L8 20M8 10L13.1956 3.93847C13.6886 3.3633 14.4642 3.11604 15.1992 3.29977L15.2467 3.31166C16.5885 3.64711 17.1929 5.21057 16.4258 6.36135L14 9.99998H18.5604C19.8225 9.99998 20.7691 11.1546 20.5216 12.3922L19.3216 18.3922C19.1346 19.3271 18.3138 20 17.3604 20L8 20\"></path>\r\n    </svg>\r\n  </div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 25px; user-select: none; transition: 100ms; } .checkmark { top: 0; left: 0; height: 2em; width: 2em; transition: 100ms; animation: dislike_401 400ms ease; } .container input:checked ~ .checkmark path { fill: #1C7DFF; stroke-width: 1.2; stroke: #212121; } .container input:checked ~ .checkmark { animation: like_401 400ms ease; } .container:hover { transform: scale(1.1); } @keyframes like_401 { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } } @keyframes dislike_401 { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-026",
+    "zhTitle": "翻转交互·勾选动效 #025",
+    "title": "Animated Checkbox #025",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "flip",
+      "transition",
+      "cool checkbox"
+    ],
+    "html": "<label class=\"custom-checkbox\">\r\n  <input name=\"dummy\" type=\"checkbox\">\r\n  <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".custom-checkbox { display: inline-flex; align-items: center; cursor: pointer; user-select: none; font-size: 16px; color: #333; transition: color 0.3s; } .custom-checkbox input[type=\"checkbox\"] { display: none; } .custom-checkbox .checkmark { width: 24px; height: 24px; border: 2px solid #333; border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-right: 10px; transition: background-color 0.3s, border-color 0.3s, transform 0.3s; transform-style: preserve-3d; } .custom-checkbox .checkmark::before { content: \"\\2713\"; font-size: 16px; color: transparent; transition: color 0.3s, transform 0.3s; } .custom-checkbox input[type=\"checkbox\"]:checked + .checkmark { background-color: #333; border-color: #333; transform: scale(1.1) rotateZ(360deg) rotateY(360deg); } .custom-checkbox input[type=\"checkbox\"]:checked + .checkmark::before { color: #fff; } .custom-checkbox:hover { color: #666; } .custom-checkbox:hover .checkmark { border-color: #666; background-color: #f0f0f0; transform: scale(1.05); } .custom-checkbox input[type=\"checkbox\"]:focus + .checkmark { box-shadow: 0 0 3px 2px rgba(0, 0, 0, 0.2); outline: none; } .custom-checkbox .checkmark, .custom-checkbox input[type=\"checkbox\"]:checked + .checkmark { transition: background-color 1.3s, border-color 1.3s, color 1.3s, transform 0.3s; }"
+  },
+  {
+    "id": "u-checkboxes-027",
+    "zhTitle": "勾选动效 #026",
+    "title": "Animated Checkbox #026",
+    "category": "勾选与单选",
+    "tags": [
+      "icon",
+      "animation",
+      "active",
+      "checkbox"
+    ],
+    "html": "<div class=\"bookmark-checkbox\">\r\n  <input\r\n    type=\"checkbox\"\r\n    id=\"bookmark-toggle\"\r\n    class=\"bookmark-checkbox__input\"\r\n  />\r\n  <label for=\"bookmark-toggle\" class=\"bookmark-checkbox__label\">\r\n    <svg class=\"bookmark-checkbox__icon\" viewBox=\"0 0 24 24\">\r\n      <path\r\n        class=\"bookmark-checkbox__icon-back\"\r\n        d=\"M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z\"\r\n      ></path>\r\n      <path class=\"bookmark-checkbox__icon-check\" d=\"M8 11l3 3 5-5\"></path>\r\n    </svg>\r\n  </label>\r\n</div>",
+    "css": ".bookmark-checkbox { display: inline-block; } .bookmark-checkbox__input { display: none; } .bookmark-checkbox__label { cursor: pointer; } .bookmark-checkbox__icon { width: 2em; height: 2em; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s, fill 0.3s; } .bookmark-checkbox__icon-back { stroke: #333; transition: transform 0.3s; } .bookmark-checkbox__icon-check { stroke: #fff; stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 0.3s, transform 0.3s; transform: translateX(2px); } .bookmark-checkbox__input:checked + .bookmark-checkbox__label .bookmark-checkbox__icon { fill: #ff5a5f; } .bookmark-checkbox__input:checked + .bookmark-checkbox__label .bookmark-checkbox__icon-back { stroke: #ff5a5f; transform: scale(1.1); animation: bookmark-pop 0.4s ease; } .bookmark-checkbox__input:checked + .bookmark-checkbox__label .bookmark-checkbox__icon-check { stroke-dashoffset: 0; transition-delay: 0.2s; } @keyframes bookmark-pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1.1); } }"
+  },
+  {
+    "id": "u-checkboxes-028",
+    "zhTitle": "极简线条·勾选动效 #027",
+    "title": "Animated Checkbox #027",
+    "category": "勾选与单选",
+    "tags": [
+      "icon",
+      "animation",
+      "minimalist",
+      "checkbox"
+    ],
+    "html": "<div class=\"uv-checkbox-wrapper\">\r\n  <input type=\"checkbox\" id=\"uv-checkbox\" class=\"uv-checkbox\" />\r\n  <label for=\"uv-checkbox\" class=\"uv-checkbox-label\">\r\n    <div class=\"uv-checkbox-icon\">\r\n      <svg viewBox=\"0 0 24 24\" class=\"uv-checkmark\">\r\n        <path d=\"M4.1,12.7 9,17.6 20.3,6.3\" fill=\"none\"></path>\r\n      </svg>\r\n    </div>\r\n    <span class=\"uv-checkbox-text\">Check me!</span>\r\n  </label>\r\n</div>",
+    "css": ".uv-checkbox-wrapper { display: inline-block; } .uv-checkbox { display: none; } .uv-checkbox-label { display: flex; align-items: center; cursor: pointer; } .uv-checkbox-icon { position: relative; width: 2em; height: 2em; border: 2px solid #ccc; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transition: border-color 0.3s ease, border-radius 0.3s ease; } .uv-checkmark { position: absolute; top: 0.1em; left: 0.1em; width: 1.6em; height: 1.6em; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.5s cubic-bezier(0.45, 0.05, 0.55, 0.95); } .uv-checkbox-text { margin-left: 0.5em; transition: color 0.3s ease; } .uv-checkbox:checked + .uv-checkbox-label .uv-checkbox-icon { border-color: #6c5ce7; border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; background-color: #6c5ce7; } .uv-checkbox:checked + .uv-checkbox-label .uv-checkmark { stroke-dashoffset: 0; } .uv-checkbox:checked + .uv-checkbox-label .uv-checkbox-text { color: #6c5ce7; }"
+  },
+  {
+    "id": "u-checkboxes-029",
+    "zhTitle": "勾选动效 #028",
+    "title": "Animated Checkbox #028",
+    "category": "勾选与单选",
+    "tags": [
+      "simple",
+      "button",
+      "checkbox",
+      "menu"
+    ],
+    "html": "<input type=\"checkbox\" class=\"checkbox\" />\r\n<span class=\"button-menu\"></span>\r\n<button class=\"option-a option\">A</button>\r\n<button class=\"option-b option\">B</button>\r\n<button class=\"option-c option\">C</button>",
+    "css": ".button-menu { cursor: pointer; position: absolute; z-index: 1; background-color: #ffdd00; border: 2px solid #1e1e1e; color: #1e1e1e; font-size: 30px; font-weight: 700; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-align: center; -webkit-box-shadow: 0px 3px 10px 0px rgba(16, 16, 16, 0.5); -moz-box-shadow: 0px 3px 10px 0px rgba(16, 16, 16, 0.5); box-shadow: 0px 3px 10px 0px rgba(16, 16, 16, 0.5); } .checkbox { width: 60px; height: 60px; opacity: 0; z-index: 10; cursor: pointer; } .option { position: absolute; background-color: #1e1e1e; border: 2px solid #ffdd00; color: #ffdd00; z-index: -1; width: 55px; height: 55px; border-radius: 50%; cursor: pointer; font-weight: 700; transition: all 0.3s; -webkit-box-shadow: 3px 3px 10px 0px rgba(16, 16, 16, 0.5); -moz-box-shadow: 3px 3px 10px 0px rgba(16, 16, 16, 0.5); box-shadow: 3px 3px 10px 0px rgba(16, 16, 16, 0.5); } .checkbox:hover ~ .button-menu, .checkbox:checked ~ .button-menu { background-color: #eccd00; scale: 0.98; box-shadow: none; } .checkbox:not(:checked) ~ .button-menu::before { content: \"+\"; } .checkbox:checked ~ .button-menu::after { content: \"-\"; scale: 0.98; box-shadow: none; } .checkbox:not(:checked) ~ .option { box-shadow: none; } .option:hover, .option:active, .option:focus { box-shadow: none; scale: 0.98; } .checkbox:checked ~ .option-a { transition-delay: 0.1s; transform: translateY(-70px); } .checkbox:checked ~ .option-b { transition-delay: 0.2s; transform: translateY(-140px); } .checkbox:checked ~ .option-c { transition-delay: 0.3s; transform: translateY(-210px); }"
+  },
+  {
+    "id": "u-checkboxes-030",
+    "zhTitle": "勾选动效 #029",
+    "title": "Animated Checkbox #029",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "rounded",
+      "clean"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 30px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.6em; width: 1.6em; border-radius: 50%; background: #ffeded38; transition: all 0.2s ease; } .checkmark { opacity: 0.4; } .container input:checked ~ .checkmark { background: linear-gradient(144deg,#af40ff,#5b42f3 50%,#00ddeb); opacity: 0.9; transition: all 0.2s ease; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.61em; top: 0.43em; width: 0.25em; height: 0.5em; border: solid rgb(255, 255, 255); border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-031",
+    "zhTitle": "勾选动效 #030",
+    "title": "Animated Checkbox #030",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "hamburger"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\">\r\n  <div class=\"checkmark\">\r\n    <span></span>\r\n    <span></span>\r\n    <span></span>\r\n  </div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; } .checkmark span { width: 32px; height: 2px; background-color: white; position: absolute; transition: all 0.3s ease-in-out; -webkit-transition: all 0.3s ease-in-out; -moz-transition: all 0.3s ease-in-out; -ms-transition: all 0.3s ease-in-out; -o-transition: all 0.3s ease-in-out; } .checkmark span:nth-child(1) { top: 10%; } .checkmark span:nth-child(2) { top: 50%; } .checkmark span:nth-child(3) { top: 90%; } .container input:checked + .checkmark span:nth-child(1) { top: 50%; transform: translateY(-50%) rotate(45deg); -webkit-transform: translateY(-50%) rotate(45deg); -moz-transform: translateY(-50%) rotate(45deg); -ms-transform: translateY(-50%) rotate(45deg); -o-transform: translateY(-50%) rotate(45deg); } .container input:checked + .checkmark span:nth-child(2) { top: 50%; transform: translateY(-50%) rotate(-45deg); -webkit-transform: translateY(-50%) rotate(-45deg); -moz-transform: translateY(-50%) rotate(-45deg); -ms-transform: translateY(-50%) rotate(-45deg); -o-transform: translateY(-50%) rotate(-45deg); } .container input:checked + .checkmark span:nth-child(3) { transform: translateX(-50px); -webkit-transform: translateX(-50px); -moz-transform: translateX(-50px); -ms-transform: translateX(-50px); -o-transform: translateX(-50px); opacity: 0; }"
+  },
+  {
+    "id": "u-checkboxes-032",
+    "zhTitle": "勾选动效 #031",
+    "title": "Animated Checkbox #031",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<div class=\"content\">\r\n  <label class=\"checkBox\">\r\n    <input id=\"ch1\" type=\"checkbox\">\r\n    <div class=\"transition\"></div>\r\n  </label>\r\n</div>",
+    "css": ".clear { clear: both; } .checkBox { display: block; cursor: pointer; width: 30px; height: 30px; border: 3px solid rgba(255, 255, 255, 0); border-radius: 10px; position: relative; overflow: hidden; box-shadow: 0px 0px 0px 2px #fff; } .checkBox div { width: 60px; height: 60px; background-color: #fff; top: -52px; left: -52px; position: absolute; transform: rotateZ(45deg); z-index: 100; } .checkBox input[type=checkbox]:checked + div { left: -10px; top: -10px; } .checkBox input[type=checkbox] { position: absolute; left: 50px; visibility: hidden; } .transition { transition: 300ms ease; }"
+  },
+  {
+    "id": "u-checkboxes-033",
+    "zhTitle": "勾选动效 #032",
+    "title": "Animated Checkbox #032",
+    "category": "勾选与单选",
+    "tags": [
+      "simple",
+      "green",
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox-container\">\r\n  <input type=\"checkbox\" />\r\n  <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox-container input { position: absolute; opacity: 0; cursor: pointer; } .checkbox-container { position: relative; display: inline-block; font-size: 18px; margin-bottom: 12px; cursor: pointer; } .checkmark { position: absolute; top: 0; left: 0; height: 30px; width: 30px; border: 2px solid #ccc; border-radius: 6px; background-color: #fff; transition: all 0.3s ease; } .checkbox-container input:checked ~ .checkmark:after { display: block; animation: checkboxExpand 0.3s ease forwards; } .checkmark:after { content: \"\"; position: absolute; display: none; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg) scale(0); width: 8px; height: 15px; border: solid #fff; border-width: 0 4px 4px 0; } .checkbox-container:hover .checkmark { background-color: #ccc; box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); transform: scale(1.05); } .checkbox-container input:checked ~ .checkmark { background-color: #4caf50; border-color: #4caf50; box-shadow: 0 0 5px rgba(76, 175, 80, 0.5); } @keyframes checkboxExpand { 0% { transform: translate(-50%, -50%) rotate(45deg) scale(0); } 100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-034",
+    "zhTitle": "暗夜质感·昼夜切换勾选动效 #033",
+    "title": "Animated Checkbox #033",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "moon",
+      "sun",
+      "light&dark"
+    ],
+    "html": "<label class=\"theme-switch\" for=\"checkbox\" id=\"themeswitch\">\r\n      <input type=\"checkbox\" id=\"checkbox\">\r\n      <div class=\"slider round\"></div>\r\n      <span class=\"name\"></span>\r\n      <div class=\"back\"></div>\r\n</label>",
+    "css": ".theme-switch { display: flex; flex-direction: row; align-items: center; justify-content: center; cursor: pointer; width: 9em; height: 2.5em; font-size: 20px; font-family: Montserrat; font-weight: 600; color: black; background-color: white; padding: 0.5em; border: 1px solid black; box-shadow: 6px 6px 0px black; transition: .4s; z-index: 1; } .name::before { color: black; content: \"Dark Mode\"; margin-right: 2em; transition: .2s ease-in-out; } .name::after { color: black; content: \"Light Mode\"; margin-right: 1.7em; transition: .2s ease-in-out; display: none; } .theme-switch .slider { position: absolute; background-color: #222; margin-left: 6.2em; width: 25px; height: 25px; border-radius: 50%; border: 4px solid #222; transform: rotate(-120deg); box-shadow: inset 0px 6px #999, inset 0px 6px 1px 1px #999; -moz-box-shadow: inset 0px 6px #999, inset 0px 6px 1px 1px #999; } .theme-switch:hover { color: white; cursor: pointer; box-shadow: none; transform: translateX(6px) translateY(6px); background-color: black; border: none; } .theme-switch:hover .name::before { color: white; } .theme-switch:hover .name::after { color: white; } .theme-switch input[type=checkbox]:checked + .slider { transform: rotate(360deg); box-shadow: none; border: 4px solid #F28C38; background-color: #F28C38; } .theme-switch input[type=checkbox]:checked ~ .name::before { display: none; } .theme-switch input[type=checkbox]:checked ~ .name::after { display: block; } .theme-switch input[type=checkbox] { position: absolute; visibility: hidden; } .slider { transition: 300ms ease; }"
+  },
+  {
+    "id": "u-checkboxes-035",
+    "zhTitle": "勾选动效 #034",
+    "title": "Animated Checkbox #034",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.34em; width: 1.3em; background-color: #ccc; transition: .4s ease-in-out; border-radius: 50%; } .checkmark:hover { background-color: grey; } .container input:checked ~ .checkmark { background-color: #2196F3; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.25em; top: 0.29em; width: 0.50em; height: 0.50em; border: solid white; background-color: white; border-radius: 50%; }"
+  },
+  {
+    "id": "u-checkboxes-036",
+    "zhTitle": "勾选动效 #035",
+    "title": "Animated Checkbox #035",
+    "category": "勾选与单选",
+    "tags": [
+      "neumorphism",
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 2.3em; width: 2.3em; background-color: #ccc; border-radius: 50%; transition: .4s; } .checkmark:hover { box-shadow: inset 17px 17px 16px #b3b3b3, inset -17px -17px 16px #ffffff; } .container input:checked ~ .checkmark { box-shadow: none; background-color: limegreen; transform: rotateX(360deg); } .container input:checked ~ .checkmark:hover { box-shadow: 3px 3px 3px rgba(0,0,0,0.2); } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.96em; top: 0.7em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; box-shadow: 0.1em 0.1em 0em 0 rgba(0,0,0,0.3); transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-037",
+    "zhTitle": "勾选动效 #036",
+    "title": "Animated Checkbox #036",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "circle-checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper-65\">\r\n  <label for=\"cbk1-65\">\r\n    <input id=\"cbk1-65\" type=\"checkbox\">\r\n    <span class=\"cbx\">\r\n      <svg viewBox=\"0 0 12 11\" height=\"11px\" width=\"12px\">\r\n        <polyline points=\"1 6.29411765 4.5 10 11 1\"></polyline>\r\n      </svg>\r\n    </span>\r\n    <span>Checkbox</span>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper-65 *, .checkbox-wrapper-65 ::after, .checkbox-wrapper-65 ::before { box-sizing: border-box; } .checkbox-wrapper-65 .cbx { position: relative; display: block; float: left; width: 18px; height: 18px; border-radius: 4px; background-color: #1c4780; background-image: linear-gradient(#0f698d, #1d3c6b); box-shadow: inset 0 1px 1px rgba(255,255,255,0.15), inset 0 -1px 1px rgba(0,0,0,0.15); transition: all 0.15s ease; } .checkbox-wrapper-65 .cbx svg { position: absolute; top: 3px; left: 3px; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: #fff; stroke-width: 2; stroke-dasharray: 17; stroke-dashoffset: 17; transform: translate3d(0, 0, 0); } .checkbox-wrapper-65 .cbx + span { float: left; margin-left: 6px; } .checkbox-wrapper-65 { user-select: none; } .checkbox-wrapper-65 label { display: inline-block; cursor: pointer; } .checkbox-wrapper-65 input[type=\"checkbox\"] { display: none; visibility: hidden; } .checkbox-wrapper-65 input[type=\"checkbox\"]:checked + .cbx { background-color: #606062; background-image: linear-gradient(#2584d2, #1d52c1); } .checkbox-wrapper-65 input[type=\"checkbox\"]:checked + .cbx svg { stroke-dashoffset: 0; transition: all 0.15s ease; }"
+  },
+  {
+    "id": "u-checkboxes-038",
+    "zhTitle": "勾选动效 #037",
+    "title": "Animated Checkbox #037",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "docs checkbox",
+      "cool checkbox",
+      "circle-checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <input checked=\"\" type=\"checkbox\">\r\n  <svg viewBox=\"0 0 35.6 35.6\">\r\n    <circle class=\"background\" cx=\"17.8\" cy=\"17.8\" r=\"17.8\"></circle>\r\n    <circle class=\"stroke\" cx=\"17.8\" cy=\"17.8\" r=\"14.37\"></circle>\r\n    <polyline class=\"check\" points=\"11.78 18.12 15.55 22.23 25.17 12.87\"></polyline>\r\n  </svg>\r\n</div>",
+    "css": ".checkbox-wrapper:hover .check { stroke-dashoffset: 0; } .checkbox-wrapper { position: relative; display: inline-block; width: 40px; height: 40px; } .checkbox-wrapper .background { fill: rgb(75, 50, 121); transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper .stroke { fill: none; stroke: #fff; stroke-miterlimit: 10; stroke-width: 2px; stroke-dashoffset: 100; stroke-dasharray: 100; transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper .check { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px; stroke-dashoffset: 22; stroke-dasharray: 22; transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper input[type=checkbox] { position: absolute; width: 100%; height: 100%; left: 0; top: 0; margin: 0; opacity: 0; -appearance: none; -webkit-appearance: none; } .checkbox-wrapper input[type=checkbox]:hover { cursor: pointer; } .checkbox-wrapper input[type=checkbox]:checked + svg .background { fill: #421c64; } .checkbox-wrapper input[type=checkbox]:checked + svg .stroke { stroke-dashoffset: 0; } .checkbox-wrapper input[type=checkbox]:checked + svg .check { stroke-dashoffset: 0; }"
+  },
+  {
+    "id": "u-checkboxes-039",
+    "zhTitle": "拨动开关·勾选动效 #038",
+    "title": "Animated Checkbox #038",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "checkmark",
+      "tick switchbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <input id=\"cbtest-19\" type=\"checkbox\">\r\n  <label class=\"check-box\" for=\"cbtest-19\">\r\n</label></div>",
+    "css": ".checkbox-wrapper { box-sizing: border-box; --background-color: #fff; --checkbox-height: 25px; } .checkbox-wrapper input[type=checkbox] { display: none; } .checkbox-wrapper .check-box { height: var(--checkbox-height); width: var(--checkbox-height); background-color: transparent; border: calc(var(--checkbox-height) * .1) solid #000; border-radius: 5px; position: relative; display: inline-block; -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; -moz-transition: border-color ease 0.2s; -o-transition: border-color ease 0.2s; -webkit-transition: border-color ease 0.2s; transition: border-color ease 0.2s; cursor: pointer; } .checkbox-wrapper .check-box::before, .checkbox-wrapper .check-box::after { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; position: absolute; height: 0; width: calc(var(--checkbox-height) * .2); background-color: #4158D0; background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%); display: inline-block; -moz-transform-origin: left top; -ms-transform-origin: left top; -o-transform-origin: left top; -webkit-transform-origin: left top; transform-origin: left top; border-radius: 5px; content: \" \"; -webkit-transition: opacity ease 0.5; -moz-transition: opacity ease 0.5; transition: opacity ease 0.5; } .checkbox-wrapper .check-box::before { top: calc(var(--checkbox-height) * .72); left: calc(var(--checkbox-height) * .41); box-shadow: 0 0 0 calc(var(--checkbox-height) * .05) var(--background-color); -moz-transform: rotate(-135deg); -ms-transform: rotate(-135deg); -o-transform: rotate(-135deg); -webkit-transform: rotate(-135deg); transform: rotate(-135deg); } .checkbox-wrapper .check-box::after { top: calc(var(--checkbox-height) * .37); left: calc(var(--checkbox-height) * .05); -moz-transform: rotate(-45deg); -ms-transform: rotate(-45deg); -o-transform: rotate(-45deg); -webkit-transform: rotate(-45deg); transform: rotate(-45deg); } .checkbox-wrapper input[type=checkbox]:checked + .check-box, .checkbox-wrapper .check-box.checked { border-color: #5900ff; } .checkbox-wrapper input[type=checkbox]:checked + .check-box::after, .checkbox-wrapper .check-box.checked::after { height: calc(var(--checkbox-height) / 2); -moz-animation: dothabottomcheck-19 0.2s ease 0s forwards; -o-animation: dothabottomcheck-19 0.2s ease 0s forwards; -webkit-animation: dothabottomcheck-19 0.2s ease 0s forwards; animation: dothabottomcheck-19 0.2s ease 0s forwards; } .checkbox-wrapper input[type=checkbox]:checked + .check-box::before, .checkbox-wrapper .check-box.checked::before { height: calc(var(--checkbox-height) * 1.2); -moz-animation: dothatopcheck-19 0.4s ease 0s forwards; -o-animation: dothatopcheck-19 0.4s ease 0s forwards; -webkit-animation: dothatopcheck-19 0.4s ease 0s forwards; animation: dothatopcheck-19 0.4s ease 0s forwards; }"
+  },
+  {
+    "id": "u-checkboxes-040",
+    "zhTitle": "开关切换·拨动勾选动效 #039",
+    "title": "Animated Checkbox #039",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "toggle switch",
+      "cool toggle"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <label>\r\n    <input type=\"checkbox\">\r\n    <span class=\"checkbox\"></span>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper *, .checkbox-wrapper *::before, .checkbox-wrapper *::after { box-sizing: border-box; } .checkbox-wrapper label { display: block; width: 35px; height: 35px; cursor: pointer; } .checkbox-wrapper input { visibility: hidden; display: none; } .checkbox-wrapper input:checked ~ .checkbox { transform: rotate(45deg); width: 14px; margin-left: 12px; border-color: #000000; border-top-color: transparent; border-left-color: transparent; border-radius: 0; } .checkbox-wrapper .checkbox { display: block; width: inherit; height: inherit; border: 3px solid #434343; border-radius: 6px; transition: all 0.375s; }"
+  },
+  {
+    "id": "u-checkboxes-041",
+    "zhTitle": "勾选动效 #040",
+    "title": "Animated Checkbox #040",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "checkmark"
+    ],
+    "html": "<label>\r\n    <input type=\"checkbox\" class=\"input\">\r\n    <span class=\"custom-checkbox\"></span>\r\n  </label>",
+    "css": ".input[type=\"checkbox\"] { display: none; } .custom-checkbox { display: inline-block; width: 20px; height: 20px; border: 2px solid #333; border-radius: 4px; position: relative; cursor: pointer; } .custom-checkbox::after { content: \"\"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; background-color: #333; border-radius: 2px; opacity: 0; } .input[type=\"checkbox\"]:checked + .custom-checkbox::after { opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-042",
+    "zhTitle": "勾选动效 #041",
+    "title": "Animated Checkbox #041",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "tick checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <label class=\"container\">\r\n    <input type=\"checkbox\" checked=\"checked\">\r\n    <div class=\"checkmark\"></div>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper *, .checkbox-wrapper ::after, .checkbox-wrapper ::before { box-sizing: border-box; } .checkbox-wrapper .container input { opacity: 1; -webkit-appearance: none; cursor: pointer; height: 50px; width: 50px; box-shadow: -10px -10px 15px rgba(255,255,255,0.5), 10px 10px 15px rgba(0,0,70,0.12); border-radius: 50%; border: 8px solid #ececec; outline: none; display: flex; justify-content: center; align-items: center; transition: .5s; } .checkbox-wrapper .container { display: flex; justify-content: center; align-items: center; } .checkbox-wrapper .container input::after { transition: .5s; font-family: monospace; content: ''; color: #7a7a7a; font-size: 25px; left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid #7a7a7a; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); } .checkbox-wrapper .container input:checked { box-shadow: -10px -10px 15px rgba(255,255,255,0.5), 10px 10px 15px rgba(70,70,70,0.12), inset -10px -10px 15px rgba(216, 212, 212, 0.5), inset 10px 10px 15px rgba(70,70,70,0.12); transition: .5s; } .checkbox-wrapper .container input:checked::after { transition: .5s; border: solid #15bae3; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-043",
+    "zhTitle": "开关切换·拨动勾选动效 #042",
+    "title": "Animated Checkbox #042",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "toggle switch",
+      "cool switch",
+      "tick mark swicth"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <input id=\"_checkbox-26\" type=\"checkbox\">\r\n  <label for=\"_checkbox-26\">\r\n    <div class=\"tick_mark\"></div>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper * { -webkit-tap-highlight-color: transparent; outline: none; } .checkbox-wrapper input[type=\"checkbox\"] { display: none; } .checkbox-wrapper label { --size: 50px; --shadow: calc(var(--size) * .07) calc(var(--size) * .1); position: relative; display: block; width: var(--size); height: var(--size); margin: 0 auto; background-color: #4158D0; background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%); border-radius: 50%; box-shadow: 0 var(--shadow) #ffbeb8; cursor: pointer; transition: 0.2s ease transform, 0.2s ease background-color, 0.2s ease box-shadow; overflow: hidden; z-index: 1; } .checkbox-wrapper label:before { content: \"\"; position: absolute; top: 50%; right: 0; left: 0; width: calc(var(--size) * .7); height: calc(var(--size) * .7); margin: 0 auto; background-color: #fff; transform: translateY(-50%); border-radius: 50%; box-shadow: inset 0 var(--shadow) #ffbeb8; transition: 0.2s ease width, 0.2s ease height; } .checkbox-wrapper label:hover:before { width: calc(var(--size) * .55); height: calc(var(--size) * .55); box-shadow: inset 0 var(--shadow) #ff9d96; } .checkbox-wrapper label:active { transform: scale(0.9); } .checkbox-wrapper .tick_mark { position: absolute; top: -1px; right: 0; left: calc(var(--size) * -.05); width: calc(var(--size) * .6); height: calc(var(--size) * .6); margin: 0 auto; margin-left: calc(var(--size) * .14); transform: rotateZ(-40deg); } .checkbox-wrapper .tick_mark:before, .checkbox-wrapper .tick_mark:after { content: \"\"; position: absolute; background-color: #fff; border-radius: 2px; opacity: 0; transition: 0.2s ease transform, 0.2s ease opacity; } .checkbox-wrapper .tick_mark:before { left: 0; bottom: 0; width: calc(var(--size) * .1); height: calc(var(--size) * .3); box-shadow: -2px 0 5px rgba(0, 0, 0, 0.23); transform: translateY(calc(var(--size) * -.68)); } .checkbox-wrapper .tick_mark:after { left: 0; bottom: 0; width: 100%; height: calc(var(--size) * .1); box-shadow: 0 3px 5px rgba(0, 0, 0, 0.23); transform: translateX(calc(var(--size) * .78)); } .checkbox-wrapper input[type=\"checkbox\"]:checked + label { background-color: #4158D0; background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%); box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px, rgba(0, 0, 0, 0.22) 0px 15px 12px; } .checkbox-wrapper input[type=\"checkbox\"]:checked + label:before { width: 0; height: 0; } .checkbox-wrapper input[type=\"checkbox\"]:checked + label .tick_mark:before, .checkbox-wrapper input[type=\"checkbox\"]:checked + label .tick_mark:after { transform: translate(0); opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-044",
+    "zhTitle": "勾选动效 #043",
+    "title": "Animated Checkbox #043",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "docs checkbox",
+      "cool checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <input checked=\"\" type=\"checkbox\" class=\"check\" id=\"check1-61\">\r\n  <label for=\"check1-61\" class=\"label\">\r\n    <svg width=\"45\" height=\"45\" viewBox=\"0 0 95 95\">\r\n      <rect x=\"30\" y=\"20\" width=\"50\" height=\"50\" stroke=\"black\" fill=\"none\"></rect>\r\n      <g transform=\"translate(0,-952.36222)\">\r\n        <path d=\"m 56,963 c -102,122 6,9 7,9 17,-5 -66,69 -38,52 122,-77 -7,14 18,4 29,-11 45,-43 23,-4\" stroke=\"black\" stroke-width=\"3\" fill=\"none\" class=\"path1\"></path>\r\n      </g>\r\n    </svg>\r\n    <span>Checkbox</span>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper input[type=\"checkbox\"] { visibility: hidden; display: none; } .checkbox-wrapper *, .checkbox-wrapper ::after, .checkbox-wrapper ::before { box-sizing: border-box; user-select: none; } .checkbox-wrapper { position: relative; display: block; overflow: hidden; } .checkbox-wrapper .label { cursor: pointer; } .checkbox-wrapper .check { width: 50px; height: 50px; position: absolute; opacity: 0; } .checkbox-wrapper .label svg { vertical-align: middle; } .checkbox-wrapper .path1 { stroke-dasharray: 400; stroke-dashoffset: 400; transition: .5s stroke-dashoffset; opacity: 0; } .checkbox-wrapper .check:checked + label svg g path { stroke-dashoffset: 0; opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-045",
+    "zhTitle": "勾选动效 #044",
+    "title": "Animated Checkbox #044",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { display: none; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; -webkit-tap-highlight-color: transparent; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #2196F300; border-radius: 0.25em; transition: all 0.25s; } .container input:checked ~ .checkmark { background-color: #2196F3; } .checkmark:after { content: \"\"; position: absolute; transform: rotate(0deg); border: 0.1em solid black; left: 0; top: 0; width: 1.05em; height: 1.05em; border-radius: 0.25em; transition: all 0.25s, border-width 0.1s; } .container input:checked ~ .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border-color: #fff0 white white #fff0; border-width: 0 0.15em 0.15em 0; border-radius: 0em; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-046",
+    "zhTitle": "勾选动效 #045",
+    "title": "Animated Checkbox #045",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\">\r\n  <svg viewBox=\"0 0 64 64\" height=\"2em\" width=\"2em\">\r\n    <path d=\"M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16\" pathLength=\"575.0541381835938\" class=\"path\"></path>\r\n  </svg>\r\n</label>",
+    "css": ".container { cursor: pointer; } .container input { display: none; } .container svg { overflow: visible; } .path { fill: none; stroke: white; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; transition: stroke-dasharray 0.5s ease, stroke-dashoffset 0.5s ease; stroke-dasharray: 241 9999999; stroke-dashoffset: 0; } .container input:checked ~ svg .path { stroke-dasharray: 70.5096664428711 9999999; stroke-dashoffset: -262.2723388671875; }"
+  },
+  {
+    "id": "u-checkboxes-047",
+    "zhTitle": "翻转交互·勾选动效 #046",
+    "title": "Animated Checkbox #046",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "flip"
+    ],
+    "html": "<label for=\"cbx\" class=\"cbx\">\r\n  <div class=\"checkmark\">\r\n  <input checked=\"\" type=\"checkbox\" id=\"cbx\">\r\n  <div class=\"flip\">\r\n    <div class=\"front\"></div>\r\n      <div class=\"back\">\r\n        <svg viewBox=\"0 0 16 14\" height=\"14\" width=\"16\">\r\n          <path d=\"M2 8.5L6 12.5L14 1.5\"></path>\r\n        </svg>\r\n      </div>\r\n    </div>\r\n  </div>\r\n</label>",
+    "css": ".cbx { -webkit-perspective: 20; perspective: 20; position: absolute; top: 50%; left: 50%; margin: -12px; border: 2px solid #e8e8eb; background: #e8e8eb; border-radius: 4px; transform: translate3d(0, 0, 0); cursor: pointer; transition: all 0.3s ease; } .cbx:hover { border-color: #0b76ef; } .flip { display: block; transition: all 0.4s ease; transform-style: preserve-3d; position: relative; width: 20px; height: 20px; } #cbx { display: none; } #cbx:checked + .cbx { border-color: #0b76ef; } #cbx:checked + .flip { transform: rotateY(180deg); } .front, .back { backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 2px; } .front { background: #fff; z-index: 1; } .back { transform: rotateY(180deg); background: #0b76ef; text-align: center; color: #fff; line-height: 20px; box-shadow: 0 0 0 1px #0b76ef; } .back svg { margin-top: 3px; fill: none; } .back svg path { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }"
+  },
+  {
+    "id": "u-checkboxes-049",
+    "zhTitle": "勾选动效 #047",
+    "title": "Animated Checkbox #047",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "about me",
+      "add"
+    ],
+    "html": "<div class=\"checkbox-wrapper-19\">\r\n  <input id=\"cbtest-19\" type=\"checkbox\">\r\n  <label class=\"check-box\" for=\"cbtest-19\">\r\n</label></div>",
+    "css": ".checkbox-wrapper-19 { box-sizing: border-box; --background-color: #fff; --checkbox-height: 25px; } @-moz-keyframes dothabottomcheck-19 { 0% { height: 0; } 100% { height: calc(var(--checkbox-height) / 2); } } @-webkit-keyframes dothabottomcheck-19 { 0% { height: 0; } 100% { height: calc(var(--checkbox-height) / 2); } } @keyframes dothabottomcheck-19 { 0% { height: 0; } 100% { height: calc(var(--checkbox-height) / 2); } } @keyframes dothatopcheck-19 { 0% { height: 0; } 50% { height: 0; } 100% { height: calc(var(--checkbox-height) * 1.2); } } @-webkit-keyframes dothatopcheck-19 { 0% { height: 0; } 50% { height: 0; } 100% { height: calc(var(--checkbox-height) * 1.2); } } @-moz-keyframes dothatopcheck-19 { 0% { height: 0; } 50% { height: 0; } 100% { height: calc(var(--checkbox-height) * 1.2); } } .checkbox-wrapper-19 input[type=checkbox] { display: none; } .checkbox-wrapper-19 .check-box { height: var(--checkbox-height); width: var(--checkbox-height); background-color: transparent; border: calc(var(--checkbox-height) * .1) solid #000; border-radius: 5px; position: relative; display: inline-block; -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; -moz-transition: border-color ease 0.2s; -o-transition: border-color ease 0.2s; -webkit-transition: border-color ease 0.2s; transition: border-color ease 0.2s; cursor: pointer; } .checkbox-wrapper-19 .check-box::before, .checkbox-wrapper-19 .check-box::after { -moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box; position: absolute; height: 0; width: calc(var(--checkbox-height) * .2); background-color: #34b93d; display: inline-block; -moz-transform-origin: left top; -ms-transform-origin: left top; -o-transform-origin: left top; -webkit-transform-origin: left top; transform-origin: left top; border-radius: 5px; content: \" \"; -webkit-transition: opacity ease 0.5; -moz-transition: opacity ease 0.5; transition: opacity ease 0.5; } .checkbox-wrapper-19 .check-box::before { top: calc(var(--checkbox-height) * .72); left: calc(var(--checkbox-height) * .41); box-shadow: 0 0 0 calc(var(--checkbox-height) * .05) var(--background-color); -moz-transform: rotate(-135deg); -ms-transform: rotate(-135deg); -o-transform: rotate(-135deg); -webkit-transform: rotate(-135deg); transform: rotate(-135deg); } .checkbox-wrapper-19 .check-box::after { top: calc(var(--checkbox-height) * .37); left: calc(var(--checkbox-height) * .05); -moz-transform: rotate(-45deg); -ms-transform: rotate(-45deg); -o-transform: rotate(-45deg); -webkit-transform: rotate(-45deg); transform: rotate(-45deg); } .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box, .checkbox-wrapper-19 .check-box.checked { border-color: #34b93d; } .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::after, .checkbox-wrapper-19 .check-box.checked::after { height: calc(var(--checkbox-height) / 2); -moz-animation: dothabottomcheck-19 0.2s ease 0s forwards; -o-animation: dothabottomcheck-19 0.2s ease 0s forwards; -webkit-animation: dothabottomcheck-19 0.2s ease 0s forwards; animation: dothabottomcheck-19 0.2s ease 0s forwards; } .checkbox-wrapper-19 input[type=checkbox]:checked + .check-box::before, .checkbox-wrapper-19 .check-box.checked::before { height: calc(var(--checkbox-height) * 1.2); -moz-animation: dothatopcheck-19 0.4s ease 0s forwards; -o-animation: dothatopcheck-19 0.4s ease 0s forwards; -webkit-animation: dothatopcheck-19 0.4s ease 0s forwards; animation: dothatopcheck-19 0.4s ease 0s forwards; }"
+  },
+  {
+    "id": "u-checkboxes-050",
+    "zhTitle": "勾选动效 #048",
+    "title": "Animated Checkbox #048",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "checkmark"
+    ],
+    "html": "<input type=\"checkbox\" class=\"checkbox\">",
+    "css": ".checkbox { appearance: none; overflow: hidden; min-width: 30px; aspect-ratio: 1/1; border-radius: 30% 70% 70% 30%/30% 30% 70% 70%; border: 2px solid rgb(255, 102, 0); position: relative; transition: all 0.2s ease-in-out; } .checkbox::before { position: absolute; inset: 0; content: \"\"; font-size: 35px; transition: all 0.2s ease-in-out; } .checkbox:checked { border: 2px solid rgb(255, 212, 59); background: linear-gradient(135deg, rgb(255, 212, 59) 0%, rgb(255, 102, 0) 100%); box-shadow: -5px -5px 30px rgba(255, 212, 59, 1), 5px 5px 30px rgba(255, 102, 0, 1); } .checkbox:checked::before { background: linear-gradient(135deg, rgb(255, 212, 59) 0%, rgb(255, 102, 0) 100%); }"
+  },
+  {
+    "id": "u-checkboxes-051",
+    "zhTitle": "勾选动效 #049",
+    "title": "Animated Checkbox #049",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "cool checkbox",
+      "check"
+    ],
+    "html": "<input class=\"checkbox\" type=\"checkbox\">",
+    "css": ".checkbox { appearance: none; width: 30px; aspect-ratio: 1; border-radius: 8px; border: 2px solid black; position: relative; transition: all 0.2s ease-in-out; } .checkbox::before { font-family: \"Quicksand\", sans-serif; position: absolute; bottom: -4px; left: 1px; content: \"✔\"; font-size: 40px; color: rgb(255, 153, 0); transform: scale(0); transition: all 0.2s ease-in-out; } .checkbox:checked::before { animation: zoom 0.5s ease-in-out; transform: scale(1); } @keyframes zoom { 0% { transform: scale(0); } 20% { transform: scale(1.5); } 40% { transform: scale(0.5); } 50% { transform: scale(1); } 70% { transform: scale(1.2); } 90% { transform: scale(0.8); } 100% { transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-052",
+    "zhTitle": "磨砂玻璃·脉冲呼吸勾选动效 #050",
+    "title": "Animated Checkbox #050",
+    "category": "勾选与单选",
+    "tags": [
+      "glassmorphism",
+      "blue",
+      "checkbox",
+      "pulse"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n  <div class=\"glass-effect\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: inline-block; position: relative; cursor: pointer; font-size: 20px; user-select: none; width: 24px; height: 24px; } .checkmark { position: absolute; top: 0; left: 0; height: 100%; width: 100%; background-color: #fff; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); transition: background-color 0.3s ease; z-index: 1; } .glass-effect { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); height: 14px; width: 14px; background-color: rgba(255, 255, 255, 0.2); border-radius: 50%; transition: transform 0.3s ease; z-index: 2; } .container input:checked ~ .checkmark { background-color: #2196F3; } .container input:checked ~ .glass-effect { transform: translate(-50%, -50%) scale(1); } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { content: \"\"; position: absolute; top: 50%; left: 50%; width: 5px; height: 10px; border: solid white; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-053",
+    "zhTitle": "勾选动效 #051",
+    "title": "Animated Checkbox #051",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox__label\" for=\"checkbox\">\r\n  <span class=\"checkbox__container\">\r\n    <input class=\"checkbox\" id=\"checkbox\" type=\"checkbox\" />\r\n\r\n    <span class=\"checkbox__label--text\"> Check box. </span>\r\n  </span>\r\n</label>",
+    "css": ".checkbox__container { --primary-clr-1: #2bbee7; --primary-clr-2: #0e728e; --text-clr-1: #8f8f8f; --checkbox-bg-clr: #33333367; --checkbox-border-clr: #55555575; color: var(--text-clr-1); display: flex; align-items: center; gap: 0.5em; } .checkbox { --dimension: 1.5em; --tick-dimension: 0.15em; appearance: none; margin: 0; position: relative; width: var(--dimension); height: var(--dimension); border: 1px solid transparent; border-radius: 50%; cursor: pointer; rotate: 45deg; } .checkbox:checked { animation: shrink 0.5s ease forwards; } .checkbox:not(:checked) { animation: grow 0.5s 0.75s ease forwards; } @keyframes shrink { 0% { scale: 1; background-color: var(--checkbox-bg-clr); border: solid 1px var(--checkbox-border-clr); } 50% { scale: 0; background-color: var(--checkbox-bg-clr); border: solid 1px var(--checkbox-border-clr); } 51% { scale: 0; background-color: transparent; border: solid 1px transparent; } 100% { scale: 1; background-color: transparent; border: solid 1px transparent; } } @keyframes grow { 0% { scale: 0; background-color: transparent; border: solid 1px transparent; } 100% { scale: 1; background-color: var(--checkbox-bg-clr); border: solid 1px var(--checkbox-border-clr); } } .checkbox:before, .checkbox:after { content: \"\"; position: absolute; top: calc(50% - var(--tick-dimension) / 2); left: calc(50% - var(--tick-dimension) / 2); width: var(--tick-dimension); height: var(--tick-dimension); border-radius: 10rem; } .checkbox::before { background-color: transparent; top: calc(var(--dimension) * 0.65); left: 0; width: var(--tick-dimension); } .checkbox:not(:checked)::before { transition: background-color 0.3s 0.5s ease-in-out, width 0.5s ease-in-out; } .checkbox:checked::before { background-color: var(--primary-clr-1); top: calc(var(--dimension) * 0.65); left: 0; width: calc(var(--dimension) / 2); transition: background-color 0.3s 0.3s ease-in-out, width 0.5s 0.75s ease-in-out; } .checkbox::after { background-color: transparent; top: 0; left: calc((var(--dimension) * 0.5) - var(--tick-dimension)); height: var(--tick-dimension); } .checkbox:not(:checked)::after { transition: background-color 0.3s 0.5s ease-in-out, height 0.5s ease-in-out; } .checkbox:checked::after { background-color: var(--primary-clr-2); top: 0; left: calc((var(--dimension) * 0.5) - var(--tick-dimension)); height: calc(var(--dimension) * 0.75); transition: background-color 0.3s 0.3s ease-in-out, height 0.5s 1s ease-in-out; } .checkbox__label { --hover: #cdcdcd; --checked: #8f8f8f49; --stroke-dimension: 0.05em; cursor: pointer; user-select: none; scale: 1.5; transition: color 0.3s; } .checkbox__label:hover { color: var(--hover); } .checkbox:checked + .checkbox__label--text { color: var(--checked); } .checkbox__label--text { position: relative; } .checkbox__label--text::before { content: \"\"; position: absolute; top: 50%; left: calc(-1 * var(--stroke-dimension)); width: var(--stroke-dimension); height: var(--stroke-dimension); margin-right: 0.5em; border-radius: 1em; } .checkbox__label--text::before { background-color: var(--primary-clr-1); width: 0; transition: width 0.5s, background-color 0.3s 0.5s; } .checkbox:checked + .checkbox__label--text::before { background-color: var(--checked); width: calc(100% + var(--stroke-dimension)); transition: width 1.25s 0.75s, background-color 0.5s 2s; }"
+  },
+  {
+    "id": "u-checkboxes-054",
+    "zhTitle": "勾选动效·悬浮气泡勾选动效 #052",
+    "title": "Animated Checkbox #052",
+    "category": "勾选与单选",
+    "tags": [
+      "tooltip",
+      "action",
+      "checkbox",
+      "code"
+    ],
+    "html": "<div class=\"checkbox-wrapper\">\r\n  <input style=\"display: none;\" type=\"checkbox\" id=\"cbx\" class=\"inp-cbx\" />\r\n  <label for=\"cbx\" class=\"cbx\">\r\n    <span>\r\n      <svg viewBox=\"0 0 12 9\" height=\"9px\" width=\"12px\">\r\n        <polyline points=\"1 5 4 8 11 1\"></polyline>\r\n      </svg>\r\n    </span>\r\n    <span>To-do</span>\r\n  </label>\r\n</div>",
+    "css": ".checkbox-wrapper .cbx { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; cursor: pointer; } .checkbox-wrapper .cbx span { display: inline-block; vertical-align: middle; transform: translate3d(0, 0, 0); } .checkbox-wrapper .cbx span:first-child { position: relative; width: 24px; height: 24px; border-radius: 50%; transform: scale(1); vertical-align: middle; border: 1px solid #b9b8c3; transition: all 0.2s ease; } .checkbox-wrapper .cbx span:first-child svg { position: absolute; z-index: 1; top: 8px; left: 6px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16px; stroke-dashoffset: 16px; transition: all 0.3s ease; transition-delay: 0.1s; transform: translate3d(0, 0, 0); } .checkbox-wrapper .cbx span:first-child:before { content: \"\"; width: 100%; height: 100%; background: #506eec; display: block; transform: scale(0); opacity: 1; border-radius: 50%; transition-delay: 0.2s; } .checkbox-wrapper .cbx span:last-child { margin-left: 8px; } .checkbox-wrapper .cbx span:last-child:after { content: \"\"; position: absolute; top: 8px; left: 0; height: 1px; width: 100%; background: #b9b8c3; transform-origin: 0 0; transform: scaleX(0); } .checkbox-wrapper .cbx:hover span:first-child { border-color: #3c53c7; } .checkbox-wrapper .inp-cbx:checked + .cbx span:first-child { border-color: #3c53c7; background: #3c53c7; animation: check-15 0.6s ease; } .checkbox-wrapper .inp-cbx:checked + .cbx span:first-child svg { stroke-dashoffset: 0; } .checkbox-wrapper .inp-cbx:checked + .cbx span:first-child:before { transform: scale(2.2); opacity: 0; transition: all 0.6s ease; } .checkbox-wrapper .inp-cbx:checked + .cbx span:last-child { color: #b9b8c3; transition: all 0.3s ease; } .checkbox-wrapper .inp-cbx:checked + .cbx span:last-child:after { transform: scaleX(1); transition: all 0.3s ease; } @keyframes check-15 { 50% { transform: scale(1.2); } }"
+  },
+  {
+    "id": "u-checkboxes-055",
+    "zhTitle": "勾选动效·单选动效勾选动效 #053",
+    "title": "Animated Checkbox #053",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "radio"
+    ],
+    "html": "<div class=\"container\">\r\n    <input type=\"checkbox\" id=\"cbx2\" style=\"display: none;\">\r\n    <label for=\"cbx2\" class=\"check\">\r\n        <svg width=\"18px\" height=\"18px\" viewBox=\"0 0 18 18\">\r\n            <path d=\"M 1 9 L 1 9 c 0 -5 3 -8 8 -8 L 9 1 C 14 1 17 5 17 9 L 17 9 c 0 4 -4 8 -8 8 L 9 17 C 5 17 1 14 1 9 L 1 9 Z\"></path>\r\n            <polyline points=\"1 9 7 14 15 4\"></polyline>\r\n        </svg>\r\n    </label>\r\n</div>",
+    "css": ".check { cursor: pointer; position: relative; margin: auto; width: 18px; height: 18px; -webkit-tap-highlight-color: transparent; transform: translate3d(0, 0, 0); } .check:before { content: \"\"; position: absolute; top: -15px; left: -15px; width: 48px; height: 48px; border-radius: 50%; background: rgba(34, 50, 84, 0.03); opacity: 0; transition: opacity 0.2s ease; } .check svg { position: relative; z-index: 1; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: #c8ccd4; stroke-width: 1.5; transform: translate3d(0, 0, 0); transition: all 0.2s ease; } .check svg path { stroke-dasharray: 60; stroke-dashoffset: 0; } .check svg polyline { stroke-dasharray: 22; stroke-dashoffset: 66; } .check:hover:before { opacity: 1; } .check:hover svg { stroke: var(--accent-color, #a3e583); } #cbx2:checked + .check svg { stroke: var(--accent-color, #a3e583); } #cbx2:checked + .check svg path { stroke-dashoffset: 60; transition: all 0.3s linear; } #cbx2:checked + .check svg polyline { stroke-dashoffset: 42; transition: all 0.2s linear; transition-delay: 0.15s; }"
+  },
+  {
+    "id": "u-checkboxes-056",
+    "zhTitle": "勾选动效·单选动效勾选动效 #054",
+    "title": "Animated Checkbox #054",
+    "category": "勾选与单选",
+    "tags": [
+      "neumorphism",
+      "checkbox",
+      "radio"
+    ],
+    "html": "<div class=\"customCheckBoxHolder\">\r\n\r\n    <input type=\"checkbox\" id=\"cCB1\" class=\"customCheckBoxInput\">\r\n    <label for=\"cCB1\" class=\"customCheckBoxWrapper\">\r\n        <div class=\"customCheckBox\">\r\n            <div class=\"inner\">Toggle Me</div>\r\n        </div>\r\n    </label>\r\n\r\n</div>",
+    "css": ".customCheckBoxHolder { margin: 5px; display: flex; } .customCheckBox { width: fit-content; position: relative; overflow: hidden; cursor: pointer; user-select: none; padding: 2px 8px; background-color: rgba(0, 0, 0, 0.16); border-radius: 0px; color: rgba(255, 255, 255, 0.7); transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1); transition-duration: 300ms; transition-property: color, background-color, box-shadow; display: flex; height: 32px; align-items: center; box-shadow: rgba(0, 0, 0, 0.15) 0px 2px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px 1px 1px 0px; outline: none; justify-content: center; min-width: 55px; } .customCheckBox:hover { background-color: #2c2c2c; color: white; box-shadow: rgba(0, 0, 0, 0.23) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.17) 0px 2px 4px 1px; } .customCheckBox .inner { font-size: 18px; font-weight: 900; pointer-events: none; transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1); transition-duration: 300ms; transition-property: transform; transform: translateY(0px); } .customCheckBox:hover .inner { transform: translateY(-2px); } .customCheckBoxWrapper:first-of-type .customCheckBox { border-bottom-left-radius: 5px; border-top-left-radius: 5px; border-right: 0px; } .customCheckBoxWrapper:last-of-type .customCheckBox { border-bottom-right-radius: 5px; border-top-right-radius: 5px; border-left: 0px; } .customCheckBoxInput { display: none; } .customCheckBoxInput:checked + .customCheckBoxWrapper .customCheckBox { background-color: #2d6737; color: white; box-shadow: rgba(0, 0, 0, 0.23) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.17) 0px 2px 4px 1px; } .customCheckBoxInput:checked + .customCheckBoxWrapper .customCheckBox .inner { transform: translateY(-2px); } .customCheckBoxInput:checked + .customCheckBoxWrapper .customCheckBox:hover { background-color: #34723f; box-shadow: rgba(0, 0, 0, 0.26) 0px -4px 1px 0px inset, rgba(255, 255, 255, 0.17) 0px -1px 1px 0px, rgba(0, 0, 0, 0.15) 0px 3px 6px 2px; } .customCheckBoxWrapper .customCheckBox:hover .inner { transform: translateY(-2px); }"
+  },
+  {
+    "id": "u-checkboxes-057",
+    "zhTitle": "投影悬浮·勾选动效 #055",
+    "title": "Animated Checkbox #055",
+    "category": "勾选与单选",
+    "tags": [
+      "green",
+      "checkbox",
+      "shadow"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #ccc; border-radius: 0.2pc; box-shadow: 3px 3px grey; } .container input:checked ~ .checkmark { background-color: #5ee429; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-058",
+    "zhTitle": "勾选动效 #056",
+    "title": "Animated Checkbox #056",
+    "category": "勾选与单选",
+    "tags": [
+      "red",
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: flex; gap: 10px; } .checkmark { position: relative; box-shadow: rgb(255, 84, 0) 0px 0px 0px 2px; background-color: rgba(16, 16, 16, 0.5); height: 20px; width: 20px; margin-right: 10px; flex-shrink: 0; margin-top: -1px; transition: all 0.2s ease 0s; cursor: pointer; transform-origin: 0px 10px; border-radius: 4px; margin: -1px 10px 0px 0px; padding: 0px; box-sizing: border-box; } .container input:checked ~ .checkmark { box-shadow: rgb(255, 84, 0) 0px 0px 0px 2px; background-color: rgba(245, 24, 24, 0.5); height: 20px; width: 20px; margin-right: 10px; flex-shrink: 0; margin-top: -1px; transition: all 0.2s ease 0s; cursor: pointer; transform-origin: 0px 10px; border-radius: 4px; margin: -1px 10px 0px 0px; padding: 0px; box-sizing: border-box; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); transition: all 500ms ease-in-out; }"
+  },
+  {
+    "id": "u-checkboxes-059",
+    "zhTitle": "勾选动效 #057",
+    "title": "Animated Checkbox #057",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"cyberpunk-checkbox-label\">\r\n<input type=\"checkbox\" class=\"cyberpunk-checkbox\">\r\nCheck me</label>",
+    "css": ".cyberpunk-checkbox { appearance: none; width: 20px; height: 20px; border: 2px solid #30cfd0; border-radius: 5px; background-color: transparent; display: inline-block; position: relative; margin-right: 10px; cursor: pointer; } .cyberpunk-checkbox:before { content: \"\"; background-color: #30cfd0; display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); width: 10px; height: 10px; border-radius: 3px; transition: all 0.3s ease-in-out; } .cyberpunk-checkbox:checked:before { transform: translate(-50%, -50%) scale(1); } .cyberpunk-checkbox-label { font-size: 18px; color: #fff; cursor: pointer; user-select: none; display: flex; align-items: center; }"
+  },
+  {
+    "id": "u-checkboxes-060",
+    "zhTitle": "勾选动效 #058",
+    "title": "Animated Checkbox #058",
+    "category": "勾选与单选",
+    "tags": [
+      "neumorphism",
+      "skeuomorphism",
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox\" for=\"checkbox1\">\r\n  <span class=\"label\">Checkbox</span>\r\n  <input checked=\"\" id=\"checkbox1\" type=\"checkbox\">\r\n  <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox { display: flex; align-items: center; margin: 10px; font-family: Arial, sans-serif; color: black; } .checkbox input { display: none; } .checkbox .checkmark { width: 28px; height: 28px; border-radius: 10px; background-color: #ffffff2b; box-shadow: rgba(0, 0, 0, 0.62) 0px 0px 5px inset, rgba(0, 0, 0, 0.21) 0px 0px 0px 24px inset, #22cc3f 0px 0px 0px 0px inset, rgba(224, 224, 224, 0.45) 0px 1px 0px 0px; cursor: pointer; position: relative; } .checkbox .checkmark::after { content: \"\"; width: 18px; height: 18px; border-radius: 5px; background-color: #e3e3e3; box-shadow: transparent 0px 0px 0px 2px, rgba(0, 0, 0, 0.3) 0px 6px 6px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); transition: background-color 0.3s ease-in-out; } .checkbox input:checked + .checkmark { background-color: #22cc3f; box-shadow: rgba(0, 0, 0, 0.62) 0px 0px 5px inset, #22cc3f 0px 0px 0px 2px inset, #22cc3f 0px 0px 0px 24px inset, rgba(224, 224, 224, 0.45) 0px 1px 0px 0px; } .checkbox input:checked + .checkmark::after { background-color: white; } .checkbox .label { margin-right: 10px; user-select: none; font-weight: 700; cursor: pointer; }"
+  },
+  {
+    "id": "u-checkboxes-061",
+    "zhTitle": "勾选动效 #059",
+    "title": "Animated Checkbox #059",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".container { display: block; position: relative; padding-left: 35px; margin-bottom: 12px; cursor: pointer; font-size: 22px; user-select: none; } .container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .checkmark { position: absolute; top: 0; left: 0; height: 25px; width: 25px; background-color: #ccc; } .container input:checked ~ .checkmark { background-color: #2196F3; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 9px; top: 5px; width: 5px; height: 10px; border: solid white; border-width: 0 3px 3px 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-062",
+    "zhTitle": "勾选动效 #060",
+    "title": "Animated Checkbox #060",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #ccc; transition: all 0.3s; border-radius: 5px; } .container input:checked ~ .checkmark { background-color: #47da99; animation: pop 0.5s; animation-direction: alternate; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); } @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(0.9); } 100% { transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-063",
+    "zhTitle": "勾选动效 #061",
+    "title": "Animated Checkbox #061",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "lock"
+    ],
+    "html": "<label class=\"lock-checkbox\">\r\n  <input id=\"lock\" type=\"checkbox\">\r\n  <span class=\"lock-icon\">\r\n    <svg viewBox=\"0 0 24 24\">\r\n      <path d=\"M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM8.9 6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2H8.9V6z\"></path>\r\n    </svg>\r\n  </span>\r\n</label>",
+    "css": ".lock-checkbox { position: relative; display: inline-block; width: 40px; height: 40px; margin-right: 10px; } .lock-checkbox input[type=\"checkbox\"] { opacity: 0; width: 0; height: 0; } .lock-icon { fill: #00ff40; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 34px; transition: all 0.3s; cursor: pointer; } .lock-checkbox input[type=\"checkbox\"]:checked + .lock-icon { fill: #ff0000; }"
+  },
+  {
+    "id": "u-checkboxes-064",
+    "zhTitle": "勾选动效 #062",
+    "title": "Animated Checkbox #062",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "star"
+    ],
+    "html": "<input type=\"checkbox\" id=\"star\">\r\n<label for=\"star\">\r\n  <svg viewBox=\"0 0 24 24\">\r\n    <path d=\"M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z\"></path>\r\n  </svg>\r\n</label>",
+    "css": "input[type=\"checkbox\"] { display: none; } label svg { width: 44px; height: 44px; fill: none; stroke: #000; stroke-width: 2px; } input[type=\"checkbox\"]:checked + label svg { fill: #FFC107; animation: pop_42 0.5s ease-out; } @keyframes pop_42 { 0% { transform: scale(1); } 50% { transform: scale(1.5); } 100% { transform: scale(1); } }"
+  },
+  {
+    "id": "u-checkboxes-065",
+    "zhTitle": "勾选动效 #063",
+    "title": "Animated Checkbox #063",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "hamburger",
+      "rotate",
+      "menu"
+    ],
+    "html": "<input id=\"burger-checkbox\" type=\"checkbox\" />\r\n<label class=\"burger\" for=\"burger-checkbox\">\r\n  <span></span>\r\n  <span></span>\r\n  <span></span>\r\n</label>",
+    "css": ".burger { display: inline-block; cursor: pointer; z-index: 1000; } .burger span { display: block; width: 30px; height: 3px; background: #333; margin: 6px 0; transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55), opacity 0.3s ease; } #burger-checkbox { display: none; } #burger-checkbox:checked + .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); } #burger-checkbox:checked + .burger span:nth-child(2) { opacity: 0; transform: translateX(-20px); } #burger-checkbox:checked + .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }"
+  },
+  {
+    "id": "u-checkboxes-066",
+    "zhTitle": "勾选动效 #064",
+    "title": "Animated Checkbox #064",
+    "category": "勾选与单选",
+    "tags": [
+      "neumorphism",
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { border-radius: 9px; display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; box-shadow: rgba(139, 18, 113, 0.2) 0px 8px 24px; background-image: linear-gradient(45deg, #f3d5f7, #fbf6e7, #e6fcf5); } .checkmark { border-radius: 9px; position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: linear-gradient(45deg, #f8e7fa, #fbf6e7, #e6fcf5); } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid rgb(233, 182, 182); border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-067",
+    "zhTitle": "拨动开关·昼夜切换勾选动效 #065",
+    "title": "Animated Checkbox #065",
+    "category": "勾选与单选",
+    "tags": [
+      "animation",
+      "switch",
+      "checkbox",
+      "moon"
+    ],
+    "html": "<label class=\"theme\">\r\n  <input class=\"input\" checked=\"checked\" type=\"checkbox\">\r\n  <svg width=\"24\" viewBox=\"0 0 24 24\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" stroke=\"currentColor\" height=\"24\" fill=\"none\" class=\"icon icon-sun\"><circle r=\"5\" cy=\"12\" cx=\"12\"></circle><line y2=\"3\" y1=\"1\" x2=\"12\" x1=\"12\"></line><line y2=\"23\" y1=\"21\" x2=\"12\" x1=\"12\"></line><line y2=\"5.64\" y1=\"4.22\" x2=\"5.64\" x1=\"4.22\"></line><line y2=\"19.78\" y1=\"18.36\" x2=\"19.78\" x1=\"18.36\"></line><line y2=\"12\" y1=\"12\" x2=\"3\" x1=\"1\"></line><line y2=\"12\" y1=\"12\" x2=\"23\" x1=\"21\"></line><line y2=\"18.36\" y1=\"19.78\" x2=\"5.64\" x1=\"4.22\"></line><line y2=\"4.22\" y1=\"5.64\" x2=\"19.78\" x1=\"18.36\"></line></svg>\r\n  <svg viewBox=\"0 0 24 24\" class=\"icon icon-moon\"><path d=\"m12.3 4.9c.4-.2.6-.7.5-1.1s-.6-.8-1.1-.8c-4.9.1-8.7 4.1-8.7 9 0 5 4 9 9 9 3.8 0 7.1-2.4 8.4-5.9.2-.4 0-.9-.4-1.2s-.9-.2-1.2.1c-1 .9-2.3 1.4-3.7 1.4-3.1 0-5.7-2.5-5.7-5.7 0-1.9 1.1-3.8 2.9-4.8zm2.8 12.5c.5 0 1 0 1.4-.1-1.2 1.1-2.8 1.7-4.5 1.7-3.9 0-7-3.1-7-7 0-2.5 1.4-4.8 3.5-6-.7 1.1-1 2.4-1 3.8-.1 4.2 3.4 7.6 7.6 7.6z\"></path></svg>\r\n</label>",
+    "css": ".theme { --bg-color: #fff; --main-color: #323232; position: relative; display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; background-color: var(--bg-color); border-radius: 100%; border: 2px solid var(--main-color); box-shadow: 4px 4px var(--main-color); } .input { cursor: pointer; position: absolute; width: 100%; height: 100%; z-index: 10; opacity: 0; } .icon { position: absolute; top: calc(50% -13px); left: calc(50% -13px); width: 26px; height: 26px; } .icon.icon-moon { fill: var(--main-color); } .icon.icon-sun { stroke: var(--main-color); display: none; } .input:checked ~ .icon.icon-sun { display: block; } .input:checked ~ .icon.icon-moon { display: none; } .theme:active { box-shadow: 0px 0px var(--main-color); transform: translate(3px, 3px); }"
+  },
+  {
+    "id": "u-checkboxes-068",
+    "zhTitle": "勾选动效 #066",
+    "title": "Animated Checkbox #066",
+    "category": "勾选与单选",
+    "tags": [
+      "blue",
+      "checkbox",
+      "transition",
+      "checkmark"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container { --input-focus: #2d8cf0; --input-out-of-focus: #ccc; --bg-color: #fff; --bg-color-alt: #666; --main-color: #323232; position: relative; cursor: pointer; } .container input { position: absolute; opacity: 0; } .checkmark { width: 30px; height: 30px; position: relative; top: 0; left: 0; border: 2px solid var(--main-color); border-radius: 5px; box-shadow: 4px 4px var(--main-color); background-color: var(--input-out-of-focus); transition: all 0.3s; } .container input:checked ~ .checkmark { background-color: var(--input-focus); } .checkmark:after { content: \"\"; width: 7px; height: 15px; position: absolute; top: 2px; left: 8px; display: none; border: solid var(--bg-color); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); } .container input:checked ~ .checkmark:after { display: block; }"
+  },
+  {
+    "id": "u-checkboxes-069",
+    "zhTitle": "勾选动效 #067",
+    "title": "Animated Checkbox #067",
+    "category": "勾选与单选",
+    "tags": [
+      "button",
+      "checkbox",
+      "volume"
+    ],
+    "html": "<div class=\"volume\">\r\n  <input type=\"checkbox\" class=\"volume-input\" />\r\n  <div class=\"volume-icon\">\r\n    <svg\r\n      viewBox=\"0 0 24 24\"\r\n      width=\"24\"\r\n      height=\"24\"\r\n      stroke=\"currentColor\"\r\n      stroke-width=\"2\"\r\n      fill=\"none\"\r\n      stroke-linecap=\"round\"\r\n      stroke-linejoin=\"round\"\r\n      class=\"volume-svg\"\r\n    >\r\n      <polygon points=\"11 5 6 9 2 9 2 15 6 15 11 19 11 5\"></polygon>\r\n      <path\r\n        d=\"M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07\"\r\n      ></path>\r\n    </svg>\r\n  </div>\r\n</div>",
+    "css": ".volume { width: 60px; height: 60px; border-radius: 100%; background-color: rgb(205, 191, 247); overflow: hidden; position: relative; } .volume-icon { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transition: all 0.5s ease; overflow: hidden; position: relative; } .volume-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 999; } .volume-icon:before { content: \"\"; display: flex; width: 0px; height: 0px; border-radius: 100%; transition: all 0.2s ease; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background-color: rgb(32, 33, 36); } .volume-input:checked + .volume-icon:before { width: calc(100% + 4px); height: calc(100% + 4px); } .volume-svg { z-index: 2; color: rgb(32, 33, 36); height: 30px; width: 30px; } .volume-input:checked + .volume-icon svg { color: rgb(255, 255, 255); }"
+  },
+  {
+    "id": "u-checkboxes-070",
+    "zhTitle": "勾选动效 #068",
+    "title": "Animated Checkbox #068",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background: #606062; border-radius: 5px; box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.30), 0px 1px 1px rgba(0,5); } .container input:checked ~ .checkmark { background-image: linear-gradient(#b9e9b3,#a8e4a0) } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-071",
+    "zhTitle": "脉冲呼吸·勾选动效 #069",
+    "title": "Animated Checkbox #069",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "pulse",
+      "color"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 1.5rem; user-select: none; } .checkmark { --clr: #0B6E4F; position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #ccc; border-radius: 50%; transition: 300ms; } .container input:checked ~ .checkmark { background-color: var(--clr); border-radius: .5rem; animation: pulse 500ms ease-in-out; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid #E0E0E2; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); } @keyframes pulse { 0% { box-shadow: 0 0 0 #0B6E4F90; rotate: 20deg; } 50% { rotate: -20deg; } 75% { box-shadow: 0 0 0 10px #0B6E4F60; } 100% { box-shadow: 0 0 0 13px #0B6E4F30; rotate: 0; } }"
+  },
+  {
+    "id": "u-checkboxes-072",
+    "zhTitle": "勾选动效 #070",
+    "title": "Animated Checkbox #070",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox-btn\">\r\n    <label for=\"checkbox\"></label>\r\n    <input id=\"checkbox\" type=\"checkbox\">\r\n    <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox-btn { display: block; position: relative; padding-left: 30px; margin-bottom: 10px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } .checkbox-btn input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .checkbox-btn label { cursor: pointer; font-size: 14px; } .checkmark { position: absolute; top: 0; left: 0; height: 25px; width: 25px; border: 2.5px solid #ffffff; transition: .2s linear; } .checkbox-btn input:checked ~ .checkmark { background-color: transparent; } .checkmark:after { content: \"\"; position: absolute; visibility: hidden; opacity: 0; left: 50%; top: 40%; width: 10px; height: 14px; border: 2px solid #0ea021; filter: drop-shadow(0px 0px 10px #0ea021); border-width: 0 2.5px 2.5px 0; transition: .2s linear; transform: translate(-50%, -50%) rotate(-90deg) scale(0.2); } .checkbox-btn input:checked ~ .checkmark:after { visibility: visible; opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); animation: pulse 1s ease-in; } .checkbox-btn input:checked ~ .checkmark { transform: rotate(45deg); border: none; } @keyframes pulse { 0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); } 50% { transform: translate(-50%, -50%) rotate(0deg) scale(1.6); } }"
+  },
+  {
+    "id": "u-checkboxes-073",
+    "zhTitle": "勾选动效 #071",
+    "title": "Animated Checkbox #071",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox-btn\">\r\n    <label for=\"checkbox\"></label>\r\n    <input id=\"checkbox\" type=\"checkbox\">\r\n    <span class=\"checkmark\"></span>\r\n</label>",
+    "css": ".checkbox-btn { display: block; position: relative; padding-left: 30px; margin-bottom: 10px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; } .checkbox-btn input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .checkbox-btn label { cursor: pointer; font-size: 14px; } .checkmark { position: absolute; top: 0; left: 0; height: 18px; width: 18px; border-radius: 5px; border: 3px solid #1663a7; } .checkbox-btn input:checked ~ .checkmark { background-color: transparent; } .checkmark:after { content: \"\"; position: absolute; visibility: hidden; opacity: 0; left: 3.5px; top: 0.5px; width: 3.5px; height: 6px; border: 2.5px solid #1663a7; border-width: 0 2.5px 2.5px 0; transition: .3s ease-in-out; -webkit-transform: rotate(45deg); -ms-transform: rotate(45deg); transform: rotate(45deg); } .checkbox-btn input:checked ~ .checkmark:after { visibility: visible; opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-074",
+    "zhTitle": "勾选动效 #072",
+    "title": "Animated Checkbox #072",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<form class=\"my-form\">\r\n  <div>\r\n    <input id=\"check-1\" type=\"checkbox\" />\r\n    <label for=\"check-1\">Checkbox 1</label>\r\n  </div>\r\n  <div>\r\n    <input checked=\"\" id=\"check-2\" type=\"checkbox\" />\r\n    <label for=\"check-2\">Checkbox 2</label>\r\n  </div>\r\n  <div>\r\n    <input id=\"check-3\" type=\"checkbox\" />\r\n    <label for=\"check-3\">Checkbox 3</label>\r\n  </div>\r\n  <div>\r\n    <input id=\"check-4\" type=\"checkbox\" />\r\n    <label for=\"check-4\">Checkbox 4</label>\r\n  </div>\r\n</form>",
+    "css": ".my-form { --_clr-primary: #666; --_clr-hover: #f33195; --_clr-checked: #127acf; } .my-form > div { --_clr-current: var(--_clr-primary); display: flex; align-items: center; gap: 0.5rem; } .my-form > div + div { margin-block-start: 0.5rem; } .my-form label { cursor: pointer; color: var(--_clr-current); transition: color 150ms ease-in-out; } .my-form input[type=\"checkbox\"] { appearance: none; outline: none; width: 1.5rem; height: 1.5rem; aspect-ratio: 1; padding: 0.25rem; background: transparent; border: 1px solid var(--_clr-current); border-radius: 2px; display: grid; place-content: center; cursor: pointer; } .my-form input[type=\"checkbox\"]::after { content: \"\\2714\"; opacity: 0; transition: opacity 150ms ease-in-out; color: var(--_clr-checked); font-size: inherit; font-family: inherit; } .my-form label:hover, .my-form input[type=\"checkbox\"]:focus-visible, .my-form input[type=\"checkbox\"]:focus-visible + label, .my-form input[type=\"checkbox\"]:hover, .my-form input[type=\"checkbox\"]:hover + label { --_clr-current: var(--_clr-hover); } .my-form input[type=\"checkbox\"]:focus-visible::after, .my-form input[type=\"checkbox\"]:hover::after { opacity: 0.5; color: var(--_clr-hover); } .my-form input[type=\"checkbox\"]:checked + label:not(:hover), .my-form input[type=\"checkbox\"]:checked:not(:hover) { --_clr-current: var(--_clr-checked); } .my-form input[type=\"checkbox\"]:checked::after { opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-075",
+    "zhTitle": "勾选动效 #073",
+    "title": "Animated Checkbox #073",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; background-color: #676767; padding: 4px; border-radius: 25px; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; border-radius: 1rem; background-color: #004000; transition: 0.1s; } .container input:checked ~ .checkmark { background-color: #00de00; box-shadow: 0 0 10px #00ff00; }"
+  },
+  {
+    "id": "u-checkboxes-076",
+    "zhTitle": "勾选动效 #074",
+    "title": "Animated Checkbox #074",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "squishy"
+    ],
+    "html": "<div class=\"cntr\">\r\n  <input checked=\"\" type=\"checkbox\" id=\"cbx\" class=\"hidden-xs-up\">\r\n  <label for=\"cbx\" class=\"cbx\"></label>\r\n</div>",
+    "css": ".cbx { position: relative; top: 1px; width: 27px; height: 27px; border: 1px solid #c8ccd4; border-radius: 3px; vertical-align: middle; transition: background 0.1s ease; cursor: pointer; display: block; } .cbx:after { content: ''; position: absolute; top: 2px; left: 8px; width: 7px; height: 14px; opacity: 0; transform: rotate(45deg) scale(0); border-right: 2px solid #fff; border-bottom: 2px solid #fff; transition: all 0.3s ease; transition-delay: 0.15s; } .lbl { margin-left: 5px; vertical-align: middle; cursor: pointer; } #cbx:checked ~ .cbx { border-color: transparent; background: #6871f1; animation: jelly 0.6s ease; } #cbx:checked ~ .cbx:after { opacity: 1; transform: rotate(45deg) scale(1); } .cntr { position: relative; } @keyframes jelly { from { transform: scale(1, 1); } 30% { transform: scale(1.25, 0.75); } 40% { transform: scale(0.75, 1.25); } 50% { transform: scale(1.15, 0.85); } 65% { transform: scale(0.95, 1.05); } 75% { transform: scale(1.05, 0.95); } to { transform: scale(1, 1); } } .hidden-xs-up { display: none!important; }"
+  },
+  {
+    "id": "u-checkboxes-077",
+    "zhTitle": "勾选动效 #075",
+    "title": "Animated Checkbox #075",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "hamburger",
+      "menu"
+    ],
+    "html": "<label for=\"menu-icon\" class=\"menu-icon\">\r\n  <input id=\"menu-icon\" type=\"checkbox\" />\r\n  <span></span>\r\n  <span></span>\r\n  <span></span>\r\n</label>",
+    "css": ".menu-icon { position: relative; width: 60px; height: 50px; background: rgb(0, 0, 0); padding: 10px; cursor: pointer; } .menu-icon input { display: none; } .menu-icon span { display: block; position: relative; height: 3px; width: 100%; background: rgb(255, 255, 255); border-radius: 10px; opacity: 1; left: 0; margin-bottom: 24%; transition: 0.3s ease-in-out; } .menu-icon span { transform-origin: left center; } .menu-icon input:checked ~ span { background: red; left: 5px; margin-bottom: 28%; } .menu-icon input:checked ~ span:nth-of-type(1) { transform: rotate(45deg); } .menu-icon input:checked ~ span:nth-of-type(2) { opacity: 0; } .menu-icon input:checked ~ span:nth-of-type(3) { transform: rotate(-45deg); }"
+  },
+  {
+    "id": "u-checkboxes-078",
+    "zhTitle": "勾选动效 #076",
+    "title": "Animated Checkbox #076",
+    "category": "勾选与单选",
+    "tags": [
+      "animation",
+      "black",
+      "checkbox",
+      "hamburger"
+    ],
+    "html": "<input class=\"toggle-checkbox\" id=\"toggle\" type=\"checkbox\" />\r\n<label class=\"hamburger\" for=\"toggle\">\r\n  <div class=\"bar\"></div>\r\n  <div class=\"bar\"></div>\r\n  <div class=\"bar\"></div>\r\n</label>",
+    "css": ".toggle-checkbox { display: none; } .hamburger { display: flex; flex-direction: column; justify-content: space-around; width: 35px; height: 24px; cursor: pointer; } .hamburger .bar { width: 100%; height: 4px; background-color: #333; border-radius: 10px; transition: transform 0.3s ease, opacity 0.3s ease; position: relative; } .toggle-checkbox:checked + .hamburger .bar:nth-child(2) { transform: translate(0px, 10px); opacity: 0; transition-delay: 0.3s; } .toggle-checkbox:checked + .hamburger .bar:nth-child(3) { transform: translate(0px, -10px); transition-delay: 0s; } .toggle-checkbox:checked + .hamburger .bar:nth-child(1) { transform: rotate(-45deg) scale(0.7); transition-delay: 0.6s; } .toggle-checkbox:checked + .hamburger .bar:nth-child(3) { transform: rotate(45deg) scale(0.7); transition-delay: 0.6s; }"
+  },
+  {
+    "id": "u-checkboxes-079",
+    "zhTitle": "勾选动效 #077",
+    "title": "Animated Checkbox #077",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"checkbox\">\r\n  <input class=\"checkbox-input\" type=\"checkbox\" />\r\n  <svg class=\"checkbox-check\" width=\"28\" height=\"28\">\r\n    <polyline points=\"20 6 9 17 4 12\"></polyline>\r\n  </svg>\r\n</label>",
+    "css": ".checkbox { display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; } .checkbox:hover .checkbox-check { background: #ff475425; } .checkbox-input { width: 1px; height: 1px; opacity: 0; } .checkbox-input:checked + .checkbox-check { background: #dc143c; stroke-dashoffset: 0; } .checkbox-check { border: 0.2rem solid #dc143c; stroke: #f9f9f9; stroke-dasharray: 25; stroke-dashoffset: 25; stroke-linecap: round; stroke-width: 0.2rem; border-radius: 0.2rem; fill: none; transition: background 0.4s, stroke-dashoffset 0.6s; }"
+  },
+  {
+    "id": "u-checkboxes-080",
+    "zhTitle": "勾选动效 #078",
+    "title": "Animated Checkbox #078",
+    "category": "勾选与单选",
+    "tags": [
+      "simple",
+      "animation",
+      "blue",
+      "checkbox"
+    ],
+    "html": "<div class=\"checkbox\">\r\n  <input type=\"checkbox\" id=\"cbx\" />\r\n  <label for=\"cbx\" class=\"cbx\">\r\n    <div class=\"flip\">\r\n      <div class=\"front\"></div>\r\n      <div class=\"back\">\r\n        <svg viewBox=\"0 0 16 14\" height=\"14\" width=\"16\">\r\n          <path d=\"M2 8.5L6 12.5L14 1.5\"></path>\r\n        </svg>\r\n      </div>\r\n    </div>\r\n  </label>\r\n</div>",
+    "css": ".checkbox { position: relative; } .checkbox input[type=\"checkbox\"] { display: none; visibility: hidden; } .checkbox .cbx { -webkit-perspective: 20; perspective: 20; display: inline-block; border: 2px solid #e8e8eb; background: #e8e8eb; border-radius: 4px; transform: translate3d(0, 0, 0); cursor: pointer; transition: all 0.3s ease; } .checkbox .cbx:hover { border-color: #0b76ef; } .checkbox .flip { display: block; transition: all 0.4s ease; transform-style: preserve-3d; position: relative; width: 20px; height: 20px; } .checkbox input[type=\"checkbox\"]:checked + .cbx { border-color: #0b76ef; } .checkbox input[type=\"checkbox\"]:checked + .cbx .flip { transform: rotateY(180deg); } .checkbox .front, .checkbox .back { backface-visibility: hidden; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 2px; } .checkbox .front { background: #fff; z-index: 1; } .checkbox .back { transform: rotateY(180deg); background: #0b76ef; text-align: center; color: #fff; line-height: 20px; box-shadow: 0 0 0 1px #0b76ef; } .checkbox .back svg { margin-top: 3px; fill: none; } .checkbox .back svg path { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }"
+  },
+  {
+    "id": "u-checkboxes-081",
+    "zhTitle": "勾选动效 #079",
+    "title": "Animated Checkbox #079",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.4em; width: 1.4em; border: 2px solid #2196F3; border-radius: 1rem 0rem 1rem; transform: rotate(45deg); transition: all .5s ease-in-out; } .container input:checked ~ .checkmark { box-shadow: 0px 0px 40px 5px #2196F3; border-radius: 1rem 0rem 1rem; background-color: #2195f31f; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.35em; top: 0.20em; width: 0.25em; height: 0.5em; border: solid #2196F3; border-width: 0 0.15em 0.15em 0; transform: rotate(-5deg); animation: upAnimate 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); } @keyframes upAnimate { from { transform: translate(-20px, -20px) rotate(-5deg); opacity: 0; } to { transform: translate(0, 0) rotate(-5deg); opacity: 1; } }"
+  },
+  {
+    "id": "u-checkboxes-082",
+    "zhTitle": "极简线条·暗夜质感勾选动效 #080",
+    "title": "Animated Checkbox #080",
+    "category": "勾选与单选",
+    "tags": [
+      "minimalist",
+      "checkbox",
+      "dark",
+      "cool checkbox"
+    ],
+    "html": "<label>\r\n  <input class=\"input\" type=\"checkbox\" />\r\n  <span class=\"custom-checkbox\"></span>\r\n</label>",
+    "css": ".input[type=\"checkbox\"] { display: none; } .custom-checkbox { display: inline-block; width: 20px; height: 20px; border: 2px solid lime; border-radius: 50%; position: relative; cursor: pointer; } .custom-checkbox::after { content: \"\"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 10px; height: 10px; background-color: lime; border-radius: 50%; opacity: 0; } .input[type=\"checkbox\"]:checked + .custom-checkbox::after { opacity: 1; }"
+  },
+  {
+    "id": "u-checkboxes-083",
+    "zhTitle": "勾选动效 #081",
+    "title": "Animated Checkbox #081",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #fff; transition: all 0.5s; } .container input:checked ~ .checkmark { border: 2px solid #080; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.55em; top: -0.15em; width: 0.35em; height: 0.7em; border: solid #080; border-width: 0 0.25em 0.25em 0; transform: rotate(45deg); transition: all 0.5s; }"
+  },
+  {
+    "id": "u-checkboxes-084",
+    "zhTitle": "渐变流光·勾选动效 #082",
+    "title": "Animated Checkbox #082",
+    "category": "勾选与单选",
+    "tags": [
+      "gradient",
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 25px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background: black; border-radius: 50px; transition: all 0.7s; --spread: 20px; } .container input:checked ~ .checkmark { background: black; box-shadow: -10px -10px var(--spread) 0px #5B51D8, 0 -10px var(--spread) 0px #833AB4, 10px -10px var(--spread) 0px #E1306C, 10px 0 var(--spread) 0px #FD1D1D, 10px 10px var(--spread) 0px #F77737, 0 10px var(--spread) 0px #FCAF45, -10px 10px var(--spread) 0px #FFDC80; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid #f0f0f0; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-085",
+    "zhTitle": "勾选动效 #083",
+    "title": "Animated Checkbox #083",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; background-color: #343434; border-radius: 5px; transition: all 0.5s; } .container input:checked ~ .checkmark { background-color: #f0f0f0; border: 2px solid #343434; } .checkmark:after { content: \"\"; position: absolute; display: none; filter: drop-shadow(0 0 10px #888); } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.3em; top: 0.05em; width: 0.3em; height: 0.65em; border: solid #343434; border-width: 0 0.2em 0.2em 0; border-radius: 4px; transform: rotate(45deg); animation: bounceFadeIn 0.5s cubic-bezier(0.165, 0.84, 0.44, 1); } @keyframes bounceFadeIn { from { transform: translate(0, -10px) rotate(45deg); opacity: 0; } to { transform: translate(0, 0) rotate(45deg); opacity: 1; } }"
+  },
+  {
+    "id": "u-checkboxes-086",
+    "zhTitle": "渐变流光·勾选动效 #084",
+    "title": "Animated Checkbox #084",
+    "category": "勾选与单选",
+    "tags": [
+      "gradient",
+      "hover",
+      "checkbox",
+      "click effect"
+    ],
+    "html": "<div class=\"checkbox\">\r\n  <input id=\"checkbox1\" class=\"checkbox__input\" type=\"checkbox\">\r\n  <label for=\"checkbox1\" class=\"checkbox__label\">\r\n    <span class=\"checkbox__custom\"></span>\r\n    Chilun\r\n  </label>\r\n</div>",
+    "css": ".checkbox { display: inline-block; position: relative; cursor: pointer; } .checkbox__input { position: absolute; opacity: 0; width: 0; height: 0; } .checkbox__label { display: inline-block; padding-left: 30px; margin-bottom: 10px; position: relative; font-size: 16px; color: #fff; cursor: pointer; transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1); } .checkbox__custom { position: absolute; top: 0; left: 0; width: 20px; height: 20px; background: linear-gradient(#212121, #212121) padding-box, linear-gradient(145deg,#e81cff, #40c9ff) border-box; border: 2px solid transparent; transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1); } .checkbox__input:checked + .checkbox__label .checkbox__custom { background-image: linear-gradient(145deg,#e81cff, #40c9ff); transform: rotate(45deg) scale(0.8); } .checkbox__label:hover .checkbox__custom { transform: scale(1.2); }"
+  },
+  {
+    "id": "u-checkboxes-087",
+    "zhTitle": "投影悬浮·勾选动效 #085",
+    "title": "Animated Checkbox #085",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "shadow",
+      "click effect"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; border: 2px solid #414141; border-radius: 5px; transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1); } .container input:hover ~ .checkmark { border: 2px solid #0974f1; } .container input:checked ~ .checkmark { box-shadow: 0 0 20px rgba(9, 117, 241, 0.8); border: 2px solid #0974f1; } .checkmark:after { content: \"\"; position: absolute; display: none; } .container input:checked ~ .checkmark:after { display: block; } .container .checkmark:after { left: 0.45em; top: 0.25em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-088",
+    "zhTitle": "渐变流光·开关切换勾选动效 #086",
+    "title": "Animated Checkbox #086",
+    "category": "勾选与单选",
+    "tags": [
+      "gradient",
+      "checkbox",
+      "toggle",
+      "click effect"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; overflow: hidden; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; border: 2px solid #414141; transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1); } .container input:checked ~ .checkmark { border-image: linear-gradient(-45deg, #f89b29 0%, #ff0f7b 100% ); border-image-slice: 1; } .checkmark:after { content: \"\"; position: absolute; } .container .checkmark:after { left: 0.45em; top: -2em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1); } .container .checkmark::before { left: 0.45em; top: 2em; width: 0.25em; height: 0.5em; border: solid white; border-width: 0 0.15em 0.15em 0; transform: rotate(45deg); } .container input:checked ~ .checkmark:after { top: 0.25em; }"
+  },
+  {
+    "id": "u-checkboxes-089",
+    "zhTitle": "开关切换·勾选动效 #087",
+    "title": "Animated Checkbox #087",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "toggle",
+      "click effect"
+    ],
+    "html": "<label class=\"container\">\r\n  <input checked=\"checked\" type=\"checkbox\">\r\n  <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .container { display: block; position: relative; cursor: pointer; font-size: 20px; user-select: none; } .checkmark { position: relative; top: 0; left: 0; height: 1.3em; width: 1.3em; border: 2px solid #414141; transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1); } .container input:checked ~ .checkmark { background: #0974f1; border-color: #0974f1; filter: drop-shadow(5px 5px); } .checkmark:after { content: \"\"; position: absolute; } .container .checkmark:after { inset: 0; margin: auto; width: 0.5em; height: 0.5em; background-color: #414141; border-width: 0 0.15em 0.15em 0; } .container input:checked ~ .checkmark:after { width: 0.25em; height: 0.5em; border: solid #414141; border-width: 0 0.15em 0.15em 0; border-color: white; background-color: transparent; transform: rotate(45deg); }"
+  },
+  {
+    "id": "u-checkboxes-090",
+    "zhTitle": "勾选动效 #088",
+    "title": "Animated Checkbox #088",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<div class=\"checkbox-wrapper-13\">\r\n  <input type=\"checkbox\" id=\"c1-13\"> \r\n</div>",
+    "css": "@supports (-webkit-appearance: none) or (-moz-appearance: none) { .checkbox-wrapper-13 input[type=checkbox] { --active: #275EFE; --active-inner: #fff; --focus: 2px rgba(39, 94, 254, .3); --border: #BBC1E1; --border-hover: #275EFE; --background: #fff; --disabled: #F6F8FF; --disabled-inner: #E1E6F9; -webkit-appearance: none; -moz-appearance: none; height: 21px; outline: none; display: inline-block; vertical-align: top; position: relative; margin: 0; cursor: pointer; border: 1px solid var(--bc, var(--border)); background: var(--b, var(--background)); transition: background 0.3s, border-color 0.3s, box-shadow 0.2s; } .checkbox-wrapper-13 input[type=checkbox]:after { content: \"\"; display: block; left: 0; top: 0; position: absolute; transition: transform var(--d-t, 0.3s) var(--d-t-e, ease), opacity var(--d-o, 0.2s); } .checkbox-wrapper-13 input[type=checkbox]:checked { --b: var(--active); --bc: var(--active); --d-o: .3s; --d-t: .6s; --d-t-e: cubic-bezier(.2, .85, .32, 1.2); } .checkbox-wrapper-13 input[type=checkbox]:disabled { --b: var(--disabled); cursor: not-allowed; opacity: 0.9; } .checkbox-wrapper-13 input[type=checkbox]:disabled:checked { --b: var(--disabled-inner); --bc: var(--border); } .checkbox-wrapper-13 input[type=checkbox]:disabled + label { cursor: not-allowed; } .checkbox-wrapper-13 input[type=checkbox]:hover:not(:checked):not(:disabled) { --bc: var(--border-hover); } .checkbox-wrapper-13 input[type=checkbox]:focus { box-shadow: 0 0 0 var(--focus); } .checkbox-wrapper-13 input[type=checkbox]:not(.switch) { width: 21px; } .checkbox-wrapper-13 input[type=checkbox]:not(.switch):after { opacity: var(--o, 0); } .checkbox-wrapper-13 input[type=checkbox]:not(.switch):checked { --o: 1; } .checkbox-wrapper-13 input[type=checkbox] + label { display: inline-block; vertical-align: middle; cursor: pointer; margin-left: 4px; } .checkbox-wrapper-13 input[type=checkbox]:not(.switch) { border-radius: 7px; } .checkbox-wrapper-13 input[type=checkbox]:not(.switch):after { width: 5px; height: 9px; border: 2px solid var(--active-inner); border-top: 0; border-left: 0; left: 7px; top: 4px; transform: rotate(var(--r, 20deg)); } .checkbox-wrapper-13 input[type=checkbox]:not(.switch):checked { --r: 43deg; } } .checkbox-wrapper-13 * { box-sizing: inherit; } .checkbox-wrapper-13 *:before, .checkbox-wrapper-13 *:after { box-sizing: inherit; }"
+  },
+  {
+    "id": "u-checkboxes-091",
+    "zhTitle": "勾选动效 #089",
+    "title": "Animated Checkbox #089",
+    "category": "勾选与单选",
+    "tags": [
+      "animation",
+      "checkbox",
+      "circle"
+    ],
+    "html": "<div class=\"checkbox-wrapper-31\">\r\n  <input checked=\"\" type=\"checkbox\">\r\n  <svg viewBox=\"0 0 35.6 35.6\">\r\n    <circle class=\"background\" cx=\"17.8\" cy=\"17.8\" r=\"17.8\"></circle>\r\n    <circle class=\"stroke\" cx=\"17.8\" cy=\"17.8\" r=\"14.37\"></circle>\r\n    <polyline class=\"check\" points=\"11.78 18.12 15.55 22.23 25.17 12.87\"></polyline>\r\n  </svg>\r\n</div>",
+    "css": ".checkbox-wrapper-31:hover .check { stroke-dashoffset: 0; } .checkbox-wrapper-31 { position: relative; display: inline-block; width: 40px; height: 40px; } .checkbox-wrapper-31 .background { fill: #ccc; transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper-31 .stroke { fill: none; stroke: #fff; stroke-miterlimit: 10; stroke-width: 2px; stroke-dashoffset: 100; stroke-dasharray: 100; transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper-31 .check { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2px; stroke-dashoffset: 22; stroke-dasharray: 22; transition: ease all 0.6s; -webkit-transition: ease all 0.6s; } .checkbox-wrapper-31 input[type=checkbox] { position: absolute; width: 100%; height: 100%; left: 0; top: 0; margin: 0; opacity: 0; -appearance: none; -webkit-appearance: none; } .checkbox-wrapper-31 input[type=checkbox]:hover { cursor: pointer; } .checkbox-wrapper-31 input[type=checkbox]:checked + svg .background { fill: #6cbe45; } .checkbox-wrapper-31 input[type=checkbox]:checked + svg .stroke { stroke-dashoffset: 0; } .checkbox-wrapper-31 input[type=checkbox]:checked + svg .check { stroke-dashoffset: 0; }"
+  },
+  {
+    "id": "u-checkboxes-092",
+    "zhTitle": "勾选动效 #090",
+    "title": "Animated Checkbox #090",
+    "category": "勾选与单选",
+    "tags": [
+      "flashy",
+      "checkbox",
+      "clock",
+      "days"
+    ],
+    "html": "<div class=\"days-btn-container\">\r\n  <input class=\"day-btn\" id=\"monday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"monday\">M</label>\r\n\r\n  <input class=\"day-btn\" id=\"tuesday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"tuesday\">T</label>\r\n\r\n  <input class=\"day-btn\" id=\"wednesday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"wednesday\">W</label>\r\n\r\n  <input class=\"day-btn\" id=\"thursday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"thursday\">T</label>\r\n\r\n  <input class=\"day-btn\" id=\"friday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"friday\">F</label>\r\n\r\n  <input class=\"day-btn\" id=\"saturday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"saturday\">S</label>\r\n\r\n  <input class=\"day-btn\" id=\"sunday\" type=\"checkbox\" checked=\"true\" />\r\n  <label class=\"day-label\" for=\"sunday\">S</label>\r\n</div>",
+    "css": ".days-btn-container { display: flex; width: 300px; align-items: center; justify-content: space-evenly; height: 34px; } .day-btn { display: none; } .day-label { background-color: transparent; font-size: 11px; font-weight: 600; color: #ff5b22; cursor: pointer; border: 2px solid #ff5b22; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; margin: 0 5px; } .day-btn:checked + .day-label { background-color: #ffe53b; background-image: linear-gradient(147deg, #ffe53b 0%, #ff2525 74%); border: none; color: white; }"
+  },
+  {
+    "id": "u-checkboxes-093",
+    "zhTitle": "霓虹发光·勾选动效 #091",
+    "title": "Animated Checkbox #091",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox",
+      "neon"
+    ],
+    "html": "<label class=\"container\">\r\n  <input type=\"checkbox\" checked=\"checked\" id=\"checkbox\" />\r\n  <div class=\"checkmark\">\r\n    <span class=\"off\"></span>\r\n    <span class=\"on\"></span>\r\n  </div>\r\n</label>\r\n<label class=\"label\" for=\"checkbox\">CheckBox</label>",
+    "css": ".container input { position: absolute; opacity: 0; cursor: pointer; height: 0; width: 0; } .label { color: #888; font-size: 1.3rem; margin-left: 10px; cursor: pointer; } .container { display: flex; position: relative; cursor: pointer; user-select: none; justify-content: center; align-items: center; gap: 10px; color: #888; } .checkmark { position: relative; top: 0; left: 0; height: 25px; width: 25px; background-color: #555; border-radius: 50px; transition-duration: 0.5s; overflow: hidden; } .container input:checked ~ .checkmark { background-color: #49be5c; box-shadow: 0 0px 10px #49be5cdc; } .container .off { position: absolute; width: 25px; height: 25px; transition-duration: 0.5s; } .container .on { position: absolute; width: 25px; height: 25px; transform: translateY(25px); transition-duration: 0.5s; } .container .on::before { content: \"\"; height: 16px; width: 16px; border-radius: 50px; background-color: transparent; border: #fff solid 2px; transition-duration: 0.2s; position: absolute; transform: translate(2.5px, 2.5px); } .container .off::before { content: \"\"; height: 15px; width: 3px; background-color: #fff; transition-duration: 0.2s; position: absolute; transform: translate(-1.5px, -7.5px); left: 50%; top: 50%; } .container input:checked ~ .checkmark .on { transform: translateX(0%); } .container input:checked ~ .checkmark .off { transform: translateY(-100%); }"
+  },
+  {
+    "id": "u-checkboxes-094",
+    "zhTitle": "勾选动效 #092",
+    "title": "Animated Checkbox #092",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<label class=\"container\">\r\n    <input checked=\"checked\" type=\"checkbox\">\r\n    <div class=\"checkmark\"></div>\r\n</label>",
+    "css": ".container { display: block; height: 1.5em; width: 1.5em; cursor: pointer; position: relative; } .container input { position: absolute; transform: scale(0); } .container input:checked ~ .checkmark { transform: rotate(45deg); height: 2em; width: .7em; border-color: #32cd32; border-top-color: transparent; border-left-color: transparent; border-radius: 0; } .container .checkmark { display: block; width: inherit; height: inherit; border: 2px solid #32cd32; border-radius: 4px; transition: all .3s; }"
+  },
+  {
+    "id": "u-checkboxes-095",
+    "zhTitle": "勾选动效 #093",
+    "title": "Animated Checkbox #093",
+    "category": "勾选与单选",
+    "tags": [
+      "checkbox"
+    ],
+    "html": "<input checked=\"\" class=\"check\" type=\"checkbox\">",
+    "css": ".check { position: relative; width: 20px; height: 20px; border-radius: 2px; appearance: none; background-color: #bbb; transition: all .3s; } .check::before { content: ''; position: absolute; border: solid #fff; display: block; width: .3em; height: .6em; border-width: 0 .2em .2em 0; z-index: 1; opacity: 0; right: calc(50% - .3em); top: calc(50% - .6em); transform: rotate(0deg); transition: all .3s; transform-origin: center center; } .check:checked { animation: a .3s ease-in forwards; background-color: rgb(120, 190, 120); } .check:checked::before { opacity: 1; transform: rotate(405deg); } @keyframes a { 0% { opacity: 1; transform: scale(1) rotateY(0deg); } 50% { opacity: 0; transform: scale(.8) rotateY(180deg); } 100% { opacity: 1; transform: scale(1) rotateY(360deg); } }"
+  }
+]

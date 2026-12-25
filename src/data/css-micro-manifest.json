@@ -1,0 +1,40 @@
+{
+  "total": 842,
+  "packs": [
+    {
+      "id": "buttons",
+      "name": "微动效按钮",
+      "count": 252
+    },
+    {
+      "id": "loaders",
+      "name": "创意加载器",
+      "count": 212
+    },
+    {
+      "id": "toggles",
+      "name": "动效开关",
+      "count": 142
+    },
+    {
+      "id": "checkboxes",
+      "name": "勾选与单选",
+      "count": 93
+    },
+    {
+      "id": "radios",
+      "name": "创意单选组",
+      "count": 57
+    },
+    {
+      "id": "tooltips",
+      "name": "悬浮提示气泡",
+      "count": 29
+    },
+    {
+      "id": "classic",
+      "name": "经典悬停与加载",
+      "count": 57
+    }
+  ]
+}

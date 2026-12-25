@@ -1,0 +1,83 @@
+{
+  "name": "light-rays",
+  "files": [
+    {
+      "path": "components/chilun/light-rays.tsx",
+      "filename": "light-rays.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState, type CSSProperties } from \"react\"\nimport { motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface LightRaysProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Ref to the root element. */\n  ref?: React.Ref<HTMLDivElement>\n  /** Total number of animated rays. */\n  count?: number\n  /** Base colour used for the gradients. */\n  color?: string\n  /** Pixel radius applied to the blur filter. */\n  blur?: number\n  /** Average seconds each ray takes to complete a cycle. */\n  speed?: number\n  /** CSS length for the ray height. */\n  length?: string\n}\n\ntype LightRay = {\n  id: string\n  left: number\n  rotate: number\n  width: number\n  swing: number\n  delay: number\n  duration: number\n  intensity: number\n}\n\nconst createRays = (count: number, cycle: number): LightRay[] => {\n  if (count <= 0) return []\n\n  return Array.from({ length: count }, (_, index) => {\n    const left = 8 + Math.random() * 84\n    const rotate = -28 + Math.random() * 56\n    const width = 160 + Math.random() * 160\n    const swing = 0.8 + Math.random() * 1.8\n    const delay = Math.random() * cycle\n    const duration = cycle * (0.75 + Math.random() * 0.5)\n    const intensity = 0.6 + Math.random() * 0.5\n\n    return {\n      id: `${index}-${Math.round(left * 10)}`,\n      left,\n      rotate,\n      width,\n      swing,\n      delay,\n      duration,\n      intensity,\n    }\n  })\n}\n\nconst Ray = ({\n  left,\n  rotate,\n  width,\n  swing,\n  delay,\n  duration,\n  intensity,\n}: LightRay) => {\n  return (\n    <motion.div\n      className=\"pointer-events-none absolute -top-[12%] left-[var(--ray-left)] h-[var(--light-rays-length)] w-[var(--ray-width)] origin-top -translate-x-1/2 rounded-full bg-linear-to-b from-[color-mix(in_srgb,var(--light-rays-color)_70%,transparent)] to-transparent opacity-0 mix-blend-screen blur-[var(--light-rays-blur)] motion-reduce:hidden\"\n      style={\n        {\n          \"--ray-left\": `${left}%`,\n          \"--ray-width\": `${width}px`,\n        } as CSSProperties\n      }\n      initial={{ rotate: rotate }}\n      animate={{\n        opacity: [0, intensity, 0],\n        rotate: [rotate - swing, rotate + swing, rotate - swing],\n      }}\n      transition={{\n        duration: duration,\n        repeat: Infinity,\n        ease: \"easeInOut\",\n        delay: delay,\n        repeatDelay: duration * 0.1,\n      }}\n    />\n  )\n}\n\nexport function LightRays({\n  className,\n  style,\n  count = 7,\n  color = \"rgba(160, 210, 255, 0.2)\",\n  blur = 36,\n  speed = 14,\n  length = \"70vh\",\n  ref,\n  ...props\n}: LightRaysProps) {\n  const [rays, setRays] = useState<LightRay[]>([])\n  const cycleDuration = Math.max(speed, 0.1)\n\n  useEffect(() => {\n    setRays(createRays(count, cycleDuration))\n  }, [count, cycleDuration])\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\n        \"pointer-events-none absolute inset-0 isolate overflow-hidden rounded-[inherit]\",\n        className\n      )}\n      style={\n        {\n          \"--light-rays-color\": color,\n          \"--light-rays-blur\": `${blur}px`,\n          \"--light-rays-length\": length,\n          ...style,\n        } as CSSProperties\n      }\n      {...props}\n    >\n      <div className=\"absolute inset-0 overflow-hidden\">\n        <div\n          aria-hidden\n          className=\"absolute inset-0 opacity-60\"\n          style={\n            {\n              background:\n                \"radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--light-rays-color) 45%, transparent), transparent 70%)\",\n            } as CSSProperties\n          }\n        />\n        <div\n          aria-hidden\n          className=\"absolute inset-0 opacity-60\"\n          style={\n            {\n              background:\n                \"radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--light-rays-color) 35%, transparent), transparent 75%)\",\n            } as CSSProperties\n          }\n        />\n        {rays.map((ray) => (\n          <Ray key={ray.id} {...ray} />\n        ))}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "light-rays-demo": {
+      "path": "examples/light-rays-demo.tsx",
+      "filename": "light-rays-demo.tsx",
+      "content": "import { LightRays } from \"@/components/chilun/light-rays\"\n\nexport default function Component() {\n  return (\n    <div className=\"relative h-[500px] w-full overflow-hidden rounded-lg border\">\n      <div className=\"relative z-10 flex h-full flex-col items-center justify-center gap-4 px-6 text-center\">\n        <span className=\"text-xs font-semibold tracking-[0.35em] text-slate-800/60 uppercase dark:text-slate-200/60\">\n          Ambient glow\n        </span>\n        <h1 className=\"text-foreground text-4xl font-bold md:text-5xl\">\n          Light Rays\n        </h1>\n        <p className=\"max-w-md text-sm text-slate-800/80 md:text-base dark:text-slate-200/80\">\n          Drop this component into any container and it will fill the space with\n          softly animated light rays shining from above.\n        </p>\n      </div>\n      <LightRays />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "LightRays",
+      "props": [
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "description": "Ref to the root element."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "Total number of animated rays.",
+          "default": "7"
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Base colour used for the gradients.",
+          "default": "\"rgba(160, 210, 255, 0.2)\""
+        },
+        {
+          "name": "blur",
+          "type": "number",
+          "required": false,
+          "description": "Pixel radius applied to the blur filter.",
+          "default": "36"
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "description": "Average seconds each ray takes to complete a cycle.",
+          "default": "14"
+        },
+        {
+          "name": "length",
+          "type": "string",
+          "required": false,
+          "description": "CSS length for the ray height.",
+          "default": "\"70vh\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「顶部丁达尔光束（LightRays）」组件：从页面顶部柔和洒落并缓缓摆动的氛围感体积光束背景。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `count?: number`（默认 `7`）\n- `color?: string`（默认 `\"rgba(160, 210, 255, 0.2)\"`） — 主色调\n- `blur?: number`（默认 `36`）\n- `speed?: number`（默认 `14`） — 动画速度倍率\n- `length?: string`（默认 `\"70vh\"`）\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `light-rays.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「顶部丁达尔光束（LightRays）」：从页面顶部柔和洒落并缓缓摆动的氛围感体积光束背景。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Light Rays\" (LightRays) component in React + TypeScript + Tailwind CSS + motion/react: Demo of the light-rays component showcasing animated light rays\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `count?: number` (default: `7`) — Total number of animated rays.\n- `color?: string` (default: `\"rgba(160, 210, 255, 0.2)\"`) — Base colour used for the gradients.\n- `blur?: number` (default: `36`) — Pixel radius applied to the blur filter.\n- `speed?: number` (default: `14`) — Average seconds each ray takes to complete a cycle.\n- `length?: string` (default: `\"70vh\"`) — CSS length for the ray height.\n- `className?: string` — Additional CSS classes for the component.\n\n### Delivery\nProvide complete drop-in `light-rays.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

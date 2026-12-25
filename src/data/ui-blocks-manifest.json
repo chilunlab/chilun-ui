@@ -1,0 +1,40 @@
+{
+  "total": 817,
+  "categories": [
+    {
+      "id": "landing",
+      "name": "落地页区块",
+      "count": 183
+    },
+    {
+      "id": "cards",
+      "name": "卡片与列表",
+      "count": 259
+    },
+    {
+      "id": "forms",
+      "name": "表单与认证",
+      "count": 255
+    },
+    {
+      "id": "navigation",
+      "name": "导航与布局",
+      "count": 58
+    },
+    {
+      "id": "data",
+      "name": "数据与控制台",
+      "count": 33
+    },
+    {
+      "id": "ecommerce",
+      "name": "电商与定价",
+      "count": 20
+    },
+    {
+      "id": "feedback",
+      "name": "反馈与弹窗",
+      "count": 9
+    }
+  ]
+}

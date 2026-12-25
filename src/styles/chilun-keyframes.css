@@ -1,0 +1,2972 @@
+/* Chilun UI — Pure CSS Keyframes Bundle (MIT) */
+
+.chilun-anim { animation-duration: 0.9s; animation-fill-mode: both; }
+
+@keyframes chilun-bounce {
+  from,
+  20%,
+  53%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: translate3d(0, 0, 0);
+  }
+
+  40%,
+  43% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -30px, 0) scaleY(1.1);
+  }
+
+  70% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: translate3d(0, -15px, 0) scaleY(1.05);
+  }
+
+  80% {
+    transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+    transform: translate3d(0, 0, 0) scaleY(0.95);
+  }
+
+  90% {
+    transform: translate3d(0, -4px, 0) scaleY(1.02);
+  }
+}
+
+.chilun-kf-bounce {
+  animation-name: chilun-bounce;
+  transform-origin: center bottom;
+}
+
+@keyframes chilun-flash {
+  from,
+  50%,
+  to {
+    opacity: 1;
+  }
+
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+.chilun-kf-flash {
+  animation-name: chilun-flash;
+}
+
+@keyframes chilun-headShake {
+  0% {
+    transform: translateX(0);
+  }
+
+  6.5% {
+    transform: translateX(-6px) rotateY(-9deg);
+  }
+
+  18.5% {
+    transform: translateX(5px) rotateY(7deg);
+  }
+
+  31.5% {
+    transform: translateX(-3px) rotateY(-5deg);
+  }
+
+  43.5% {
+    transform: translateX(2px) rotateY(3deg);
+  }
+
+  50% {
+    transform: translateX(0);
+  }
+}
+
+.chilun-kf-headShake {
+  animation-timing-function: ease-in-out;
+  animation-name: chilun-headShake;
+}
+
+@keyframes chilun-heartBeat {
+  0% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.3);
+  }
+
+  28% {
+    transform: scale(1);
+  }
+
+  42% {
+    transform: scale(1.3);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+.chilun-kf-heartBeat {
+  animation-name: chilun-heartBeat;
+  animation-duration: 1.17s;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes chilun-jello {
+  from,
+  11.1%,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+
+  22.2% {
+    transform: skewX(-12.5deg) skewY(-12.5deg);
+  }
+
+  33.3% {
+    transform: skewX(6.25deg) skewY(6.25deg);
+  }
+
+  44.4% {
+    transform: skewX(-3.125deg) skewY(-3.125deg);
+  }
+
+  55.5% {
+    transform: skewX(1.5625deg) skewY(1.5625deg);
+  }
+
+  66.6% {
+    transform: skewX(-0.78125deg) skewY(-0.78125deg);
+  }
+
+  77.7% {
+    transform: skewX(0.390625deg) skewY(0.390625deg);
+  }
+
+  88.8% {
+    transform: skewX(-0.1953125deg) skewY(-0.1953125deg);
+  }
+}
+
+.chilun-kf-jello {
+  animation-name: chilun-jello;
+  transform-origin: center;
+}
+
+@keyframes chilun-pulse {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+
+  50% {
+    transform: scale3d(1.05, 1.05, 1.05);
+  }
+
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.chilun-kf-pulse {
+  animation-name: chilun-pulse;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes chilun-rubberBand {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+
+  30% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+
+  40% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+
+  50% {
+    transform: scale3d(1.15, 0.85, 1);
+  }
+
+  65% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+
+  75% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.chilun-kf-rubberBand {
+  animation-name: chilun-rubberBand;
+}
+
+@keyframes chilun-shake {
+  from,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate3d(-10px, 0, 0);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+
+.chilun-kf-shake {
+  animation-name: chilun-shake;
+}
+
+@keyframes chilun-shakeX {
+  from,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate3d(-10px, 0, 0);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate3d(10px, 0, 0);
+  }
+}
+
+.chilun-kf-shakeX {
+  animation-name: chilun-shakeX;
+}
+
+@keyframes chilun-shakeY {
+  from,
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translate3d(0, -10px, 0);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+.chilun-kf-shakeY {
+  animation-name: chilun-shakeY;
+}
+
+@keyframes chilun-swing {
+  20% {
+    transform: rotate3d(0, 0, 1, 15deg);
+  }
+
+  40% {
+    transform: rotate3d(0, 0, 1, -10deg);
+  }
+
+  60% {
+    transform: rotate3d(0, 0, 1, 5deg);
+  }
+
+  80% {
+    transform: rotate3d(0, 0, 1, -5deg);
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, 0deg);
+  }
+}
+
+.chilun-kf-swing {
+  transform-origin: top center;
+  animation-name: chilun-swing;
+}
+
+@keyframes chilun-tada {
+  from {
+    transform: scale3d(1, 1, 1);
+  }
+
+  10%,
+  20% {
+    transform: scale3d(0.9, 0.9, 0.9) rotate3d(0, 0, 1, -3deg);
+  }
+
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, 3deg);
+  }
+
+  40%,
+  60%,
+  80% {
+    transform: scale3d(1.1, 1.1, 1.1) rotate3d(0, 0, 1, -3deg);
+  }
+
+  to {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.chilun-kf-tada {
+  animation-name: chilun-tada;
+}
+
+@keyframes chilun-wobble {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  15% {
+    transform: translate3d(-25%, 0, 0) rotate3d(0, 0, 1, -5deg);
+  }
+
+  30% {
+    transform: translate3d(20%, 0, 0) rotate3d(0, 0, 1, 3deg);
+  }
+
+  45% {
+    transform: translate3d(-15%, 0, 0) rotate3d(0, 0, 1, -3deg);
+  }
+
+  60% {
+    transform: translate3d(10%, 0, 0) rotate3d(0, 0, 1, 2deg);
+  }
+
+  75% {
+    transform: translate3d(-5%, 0, 0) rotate3d(0, 0, 1, -1deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-wobble {
+  animation-name: chilun-wobble;
+}
+
+@keyframes chilun-backInDown {
+  0% {
+    transform: translateY(-1200px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  80% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-backInDown {
+  animation-name: chilun-backInDown;
+}
+
+@keyframes chilun-backInLeft {
+  0% {
+    transform: translateX(-2000px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  80% {
+    transform: translateX(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-backInLeft {
+  animation-name: chilun-backInLeft;
+}
+
+@keyframes chilun-backInRight {
+  0% {
+    transform: translateX(2000px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  80% {
+    transform: translateX(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-backInRight {
+  animation-name: chilun-backInRight;
+}
+
+@keyframes chilun-backInUp {
+  0% {
+    transform: translateY(1200px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  80% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-backInUp {
+  animation-name: chilun-backInUp;
+}
+
+@keyframes chilun-backOutDown {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(700px) scale(0.7);
+    opacity: 0.7;
+  }
+}
+
+.chilun-kf-backOutDown {
+  animation-name: chilun-backOutDown;
+}
+
+@keyframes chilun-backOutLeft {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateX(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateX(-2000px) scale(0.7);
+    opacity: 0.7;
+  }
+}
+
+.chilun-kf-backOutLeft {
+  animation-name: chilun-backOutLeft;
+}
+
+@keyframes chilun-backOutRight {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateX(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateX(2000px) scale(0.7);
+    opacity: 0.7;
+  }
+}
+
+.chilun-kf-backOutRight {
+  animation-name: chilun-backOutRight;
+}
+
+@keyframes chilun-backOutUp {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  20% {
+    transform: translateY(0px) scale(0.7);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-700px) scale(0.7);
+    opacity: 0.7;
+  }
+}
+
+.chilun-kf-backOutUp {
+  animation-name: chilun-backOutUp;
+}
+
+@keyframes chilun-bounceIn {
+  from,
+  20%,
+  40%,
+  60%,
+  80%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  20% {
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+
+  40% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(1.03, 1.03, 1.03);
+  }
+
+  80% {
+    transform: scale3d(0.97, 0.97, 0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.chilun-kf-bounceIn {
+  animation-duration: 0.68s;
+  animation-name: chilun-bounceIn;
+}
+
+@keyframes chilun-bounceInDown {
+  from,
+  60%,
+  75%,
+  90%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -3000px, 0) scaleY(3);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate3d(0, 25px, 0) scaleY(0.9);
+  }
+
+  75% {
+    transform: translate3d(0, -10px, 0) scaleY(0.95);
+  }
+
+  90% {
+    transform: translate3d(0, 5px, 0) scaleY(0.985);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-bounceInDown {
+  animation-name: chilun-bounceInDown;
+}
+
+@keyframes chilun-bounceInLeft {
+  from,
+  60%,
+  75%,
+  90%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  0% {
+    opacity: 0;
+    transform: translate3d(-3000px, 0, 0) scaleX(3);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate3d(25px, 0, 0) scaleX(1);
+  }
+
+  75% {
+    transform: translate3d(-10px, 0, 0) scaleX(0.98);
+  }
+
+  90% {
+    transform: translate3d(5px, 0, 0) scaleX(0.995);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-bounceInLeft {
+  animation-name: chilun-bounceInLeft;
+}
+
+@keyframes chilun-bounceInRight {
+  from,
+  60%,
+  75%,
+  90%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  from {
+    opacity: 0;
+    transform: translate3d(3000px, 0, 0) scaleX(3);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate3d(-25px, 0, 0) scaleX(1);
+  }
+
+  75% {
+    transform: translate3d(10px, 0, 0) scaleX(0.98);
+  }
+
+  90% {
+    transform: translate3d(-5px, 0, 0) scaleX(0.995);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-bounceInRight {
+  animation-name: chilun-bounceInRight;
+}
+
+@keyframes chilun-bounceInUp {
+  from,
+  60%,
+  75%,
+  90%,
+  to {
+    animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  from {
+    opacity: 0;
+    transform: translate3d(0, 3000px, 0) scaleY(5);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -20px, 0) scaleY(0.9);
+  }
+
+  75% {
+    transform: translate3d(0, 10px, 0) scaleY(0.95);
+  }
+
+  90% {
+    transform: translate3d(0, -5px, 0) scaleY(0.985);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-bounceInUp {
+  animation-name: chilun-bounceInUp;
+}
+
+@keyframes chilun-bounceOut {
+  20% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+
+  50%,
+  55% {
+    opacity: 1;
+    transform: scale3d(1.1, 1.1, 1.1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+}
+
+.chilun-kf-bounceOut {
+  animation-duration: 0.68s;
+  animation-name: chilun-bounceOut;
+}
+
+@keyframes chilun-bounceOutDown {
+  20% {
+    transform: translate3d(0, 10px, 0) scaleY(0.985);
+  }
+
+  40%,
+  45% {
+    opacity: 1;
+    transform: translate3d(0, -20px, 0) scaleY(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, 2000px, 0) scaleY(3);
+  }
+}
+
+.chilun-kf-bounceOutDown {
+  animation-name: chilun-bounceOutDown;
+}
+
+@keyframes chilun-bounceOutLeft {
+  20% {
+    opacity: 1;
+    transform: translate3d(20px, 0, 0) scaleX(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(-2000px, 0, 0) scaleX(2);
+  }
+}
+
+.chilun-kf-bounceOutLeft {
+  animation-name: chilun-bounceOutLeft;
+}
+
+@keyframes chilun-bounceOutRight {
+  20% {
+    opacity: 1;
+    transform: translate3d(-20px, 0, 0) scaleX(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(2000px, 0, 0) scaleX(2);
+  }
+}
+
+.chilun-kf-bounceOutRight {
+  animation-name: chilun-bounceOutRight;
+}
+
+@keyframes chilun-bounceOutUp {
+  20% {
+    transform: translate3d(0, -10px, 0) scaleY(0.985);
+  }
+
+  40%,
+  45% {
+    opacity: 1;
+    transform: translate3d(0, 20px, 0) scaleY(0.9);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, -2000px, 0) scaleY(3);
+  }
+}
+
+.chilun-kf-bounceOutUp {
+  animation-name: chilun-bounceOutUp;
+}
+
+@keyframes chilun-fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.chilun-kf-fadeIn {
+  animation-name: chilun-fadeIn;
+}
+
+@keyframes chilun-fadeInBottomLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInBottomLeft {
+  animation-name: chilun-fadeInBottomLeft;
+}
+
+@keyframes chilun-fadeInBottomRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInBottomRight {
+  animation-name: chilun-fadeInBottomRight;
+}
+
+@keyframes chilun-fadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInDown {
+  animation-name: chilun-fadeInDown;
+}
+
+@keyframes chilun-fadeInDownBig {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -2000px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInDownBig {
+  animation-name: chilun-fadeInDownBig;
+}
+
+@keyframes chilun-fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInLeft {
+  animation-name: chilun-fadeInLeft;
+}
+
+@keyframes chilun-fadeInLeftBig {
+  from {
+    opacity: 0;
+    transform: translate3d(-2000px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInLeftBig {
+  animation-name: chilun-fadeInLeftBig;
+}
+
+@keyframes chilun-fadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInRight {
+  animation-name: chilun-fadeInRight;
+}
+
+@keyframes chilun-fadeInRightBig {
+  from {
+    opacity: 0;
+    transform: translate3d(2000px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInRightBig {
+  animation-name: chilun-fadeInRightBig;
+}
+
+@keyframes chilun-fadeInTopLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInTopLeft {
+  animation-name: chilun-fadeInTopLeft;
+}
+
+@keyframes chilun-fadeInTopRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, -100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInTopRight {
+  animation-name: chilun-fadeInTopRight;
+}
+
+@keyframes chilun-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInUp {
+  animation-name: chilun-fadeInUp;
+}
+
+@keyframes chilun-fadeInUpBig {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2000px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-fadeInUpBig {
+  animation-name: chilun-fadeInUpBig;
+}
+
+@keyframes chilun-fadeOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.chilun-kf-fadeOut {
+  animation-name: chilun-fadeOut;
+}
+
+@keyframes chilun-fadeOutBottomLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-100%, 100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutBottomLeft {
+  animation-name: chilun-fadeOutBottomLeft;
+}
+
+@keyframes chilun-fadeOutBottomRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutBottomRight {
+  animation-name: chilun-fadeOutBottomRight;
+}
+
+@keyframes chilun-fadeOutDown {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutDown {
+  animation-name: chilun-fadeOutDown;
+}
+
+@keyframes chilun-fadeOutDownBig {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, 2000px, 0);
+  }
+}
+
+.chilun-kf-fadeOutDownBig {
+  animation-name: chilun-fadeOutDownBig;
+}
+
+@keyframes chilun-fadeOutLeft {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.chilun-kf-fadeOutLeft {
+  animation-name: chilun-fadeOutLeft;
+}
+
+@keyframes chilun-fadeOutLeftBig {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(-2000px, 0, 0);
+  }
+}
+
+.chilun-kf-fadeOutLeftBig {
+  animation-name: chilun-fadeOutLeftBig;
+}
+
+@keyframes chilun-fadeOutRight {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.chilun-kf-fadeOutRight {
+  animation-name: chilun-fadeOutRight;
+}
+
+@keyframes chilun-fadeOutRightBig {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(2000px, 0, 0);
+  }
+}
+
+.chilun-kf-fadeOutRightBig {
+  animation-name: chilun-fadeOutRightBig;
+}
+
+@keyframes chilun-fadeOutTopLeft {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-100%, -100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutTopLeft {
+  animation-name: chilun-fadeOutTopLeft;
+}
+
+@keyframes chilun-fadeOutTopRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(100%, -100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutTopRight {
+  animation-name: chilun-fadeOutTopRight;
+}
+
+@keyframes chilun-fadeOutUp {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.chilun-kf-fadeOutUp {
+  animation-name: chilun-fadeOutUp;
+}
+
+@keyframes chilun-fadeOutUpBig {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(0, -2000px, 0);
+  }
+}
+
+.chilun-kf-fadeOutUpBig {
+  animation-name: chilun-fadeOutUpBig;
+}
+
+@keyframes chilun-flip {
+  from {
+    transform: perspective(400px) scale3d(1, 1, 1) translate3d(0, 0, 0) rotate3d(0, 1, 0, -360deg);
+    animation-timing-function: ease-out;
+  }
+
+  40% {
+    transform: perspective(400px) scale3d(1, 1, 1) translate3d(0, 0, 150px)
+      rotate3d(0, 1, 0, -190deg);
+    animation-timing-function: ease-out;
+  }
+
+  50% {
+    transform: perspective(400px) scale3d(1, 1, 1) translate3d(0, 0, 150px)
+      rotate3d(0, 1, 0, -170deg);
+    animation-timing-function: ease-in;
+  }
+
+  80% {
+    transform: perspective(400px) scale3d(0.95, 0.95, 0.95) translate3d(0, 0, 0)
+      rotate3d(0, 1, 0, 0deg);
+    animation-timing-function: ease-in;
+  }
+
+  to {
+    transform: perspective(400px) scale3d(1, 1, 1) translate3d(0, 0, 0) rotate3d(0, 1, 0, 0deg);
+    animation-timing-function: ease-in;
+  }
+}
+
+.chilun-kf-flip {
+  backface-visibility: visible;
+  animation-name: chilun-flip;
+}
+
+@keyframes chilun-flipInX {
+  from {
+    transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+    animation-timing-function: ease-in;
+    opacity: 0;
+  }
+
+  40% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+    animation-timing-function: ease-in;
+  }
+
+  60% {
+    transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+  }
+
+  to {
+    transform: perspective(400px);
+  }
+}
+
+.chilun-kf-flipInX {
+  backface-visibility: visible !important;
+  animation-name: chilun-flipInX;
+}
+
+@keyframes chilun-flipInY {
+  from {
+    transform: perspective(400px) rotate3d(0, 1, 0, 90deg);
+    animation-timing-function: ease-in;
+    opacity: 0;
+  }
+
+  40% {
+    transform: perspective(400px) rotate3d(0, 1, 0, -20deg);
+    animation-timing-function: ease-in;
+  }
+
+  60% {
+    transform: perspective(400px) rotate3d(0, 1, 0, 10deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: perspective(400px) rotate3d(0, 1, 0, -5deg);
+  }
+
+  to {
+    transform: perspective(400px);
+  }
+}
+
+.chilun-kf-flipInY {
+  backface-visibility: visible !important;
+  animation-name: chilun-flipInY;
+}
+
+@keyframes chilun-flipOutX {
+  from {
+    transform: perspective(400px);
+  }
+
+  30% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+    opacity: 1;
+  }
+
+  to {
+    transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-flipOutX {
+  animation-duration: 0.68s;
+  animation-name: chilun-flipOutX;
+  backface-visibility: visible !important;
+}
+
+@keyframes chilun-flipOutY {
+  from {
+    transform: perspective(400px);
+  }
+
+  30% {
+    transform: perspective(400px) rotate3d(0, 1, 0, -15deg);
+    opacity: 1;
+  }
+
+  to {
+    transform: perspective(400px) rotate3d(0, 1, 0, 90deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-flipOutY {
+  animation-duration: 0.68s;
+  backface-visibility: visible !important;
+  animation-name: chilun-flipOutY;
+}
+
+@keyframes chilun-lightSpeedInLeft {
+  from {
+    transform: translate3d(-100%, 0, 0) skewX(30deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: skewX(-20deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: skewX(5deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-lightSpeedInLeft {
+  animation-name: chilun-lightSpeedInLeft;
+  animation-timing-function: ease-out;
+}
+
+@keyframes chilun-lightSpeedInRight {
+  from {
+    transform: translate3d(100%, 0, 0) skewX(-30deg);
+    opacity: 0;
+  }
+
+  60% {
+    transform: skewX(20deg);
+    opacity: 1;
+  }
+
+  80% {
+    transform: skewX(-5deg);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-lightSpeedInRight {
+  animation-name: chilun-lightSpeedInRight;
+  animation-timing-function: ease-out;
+}
+
+@keyframes chilun-lightSpeedOutLeft {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate3d(-100%, 0, 0) skewX(-30deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-lightSpeedOutLeft {
+  animation-name: chilun-lightSpeedOutLeft;
+  animation-timing-function: ease-in;
+}
+
+@keyframes chilun-lightSpeedOutRight {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: translate3d(100%, 0, 0) skewX(30deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-lightSpeedOutRight {
+  animation-name: chilun-lightSpeedOutRight;
+  animation-timing-function: ease-in;
+}
+
+@keyframes chilun-rotateIn {
+  from {
+    transform: rotate3d(0, 0, 1, -200deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-rotateIn {
+  animation-name: chilun-rotateIn;
+  transform-origin: center;
+}
+
+@keyframes chilun-rotateInDownLeft {
+  from {
+    transform: rotate3d(0, 0, 1, -45deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-rotateInDownLeft {
+  animation-name: chilun-rotateInDownLeft;
+  transform-origin: left bottom;
+}
+
+@keyframes chilun-rotateInDownRight {
+  from {
+    transform: rotate3d(0, 0, 1, 45deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-rotateInDownRight {
+  animation-name: chilun-rotateInDownRight;
+  transform-origin: right bottom;
+}
+
+@keyframes chilun-rotateInUpLeft {
+  from {
+    transform: rotate3d(0, 0, 1, 45deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-rotateInUpLeft {
+  animation-name: chilun-rotateInUpLeft;
+  transform-origin: left bottom;
+}
+
+@keyframes chilun-rotateInUpRight {
+  from {
+    transform: rotate3d(0, 0, 1, -90deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.chilun-kf-rotateInUpRight {
+  animation-name: chilun-rotateInUpRight;
+  transform-origin: right bottom;
+}
+
+@keyframes chilun-rotateOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, 200deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-rotateOut {
+  animation-name: chilun-rotateOut;
+  transform-origin: center;
+}
+
+@keyframes chilun-rotateOutDownLeft {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, 45deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-rotateOutDownLeft {
+  animation-name: chilun-rotateOutDownLeft;
+  transform-origin: left bottom;
+}
+
+@keyframes chilun-rotateOutDownRight {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, -45deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-rotateOutDownRight {
+  animation-name: chilun-rotateOutDownRight;
+  transform-origin: right bottom;
+}
+
+@keyframes chilun-rotateOutUpLeft {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, -45deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-rotateOutUpLeft {
+  animation-name: chilun-rotateOutUpLeft;
+  transform-origin: left bottom;
+}
+
+@keyframes chilun-rotateOutUpRight {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate3d(0, 0, 1, 90deg);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-rotateOutUpRight {
+  animation-name: chilun-rotateOutUpRight;
+  transform-origin: right bottom;
+}
+
+@keyframes chilun-slideInDown {
+  from {
+    transform: translate3d(0, -100%, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-slideInDown {
+  animation-name: chilun-slideInDown;
+}
+
+@keyframes chilun-slideInLeft {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-slideInLeft {
+  animation-name: chilun-slideInLeft;
+}
+
+@keyframes chilun-slideInRight {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-slideInRight {
+  animation-name: chilun-slideInRight;
+}
+
+@keyframes chilun-slideInUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-slideInUp {
+  animation-name: chilun-slideInUp;
+}
+
+@keyframes chilun-slideOutDown {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+.chilun-kf-slideOutDown {
+  animation-name: chilun-slideOutDown;
+}
+
+@keyframes chilun-slideOutLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.chilun-kf-slideOutLeft {
+  animation-name: chilun-slideOutLeft;
+}
+
+@keyframes chilun-slideOutRight {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.chilun-kf-slideOutRight {
+  animation-name: chilun-slideOutRight;
+}
+
+@keyframes chilun-slideOutUp {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    visibility: hidden;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.chilun-kf-slideOutUp {
+  animation-name: chilun-slideOutUp;
+}
+
+@keyframes chilun-hinge {
+  0% {
+    animation-timing-function: ease-in-out;
+  }
+
+  20%,
+  60% {
+    transform: rotate3d(0, 0, 1, 80deg);
+    animation-timing-function: ease-in-out;
+  }
+
+  40%,
+  80% {
+    transform: rotate3d(0, 0, 1, 60deg);
+    animation-timing-function: ease-in-out;
+    opacity: 1;
+  }
+
+  to {
+    transform: translate3d(0, 700px, 0);
+    opacity: 0;
+  }
+}
+
+.chilun-kf-hinge {
+  animation-duration: 1.80s;
+  animation-name: chilun-hinge;
+  transform-origin: top left;
+}
+
+@keyframes chilun-jackInTheBox {
+  from {
+    opacity: 0;
+    transform: scale(0.1) rotate(30deg);
+    transform-origin: center bottom;
+  }
+
+  50% {
+    transform: rotate(-10deg);
+  }
+
+  70% {
+    transform: rotate(3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.chilun-kf-jackInTheBox {
+  animation-name: chilun-jackInTheBox;
+}
+
+@keyframes chilun-rollIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0) rotate3d(0, 0, 1, -120deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.chilun-kf-rollIn {
+  animation-name: chilun-rollIn;
+}
+
+@keyframes chilun-rollOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0) rotate3d(0, 0, 1, 120deg);
+  }
+}
+
+.chilun-kf-rollOut {
+  animation-name: chilun-rollOut;
+}
+
+@keyframes chilun-zoomIn {
+  from {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.chilun-kf-zoomIn {
+  animation-name: chilun-zoomIn;
+}
+
+@keyframes chilun-zoomInDown {
+  from {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(0, -1000px, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(0, 60px, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomInDown {
+  animation-name: chilun-zoomInDown;
+}
+
+@keyframes chilun-zoomInLeft {
+  from {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(-1000px, 0, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(10px, 0, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomInLeft {
+  animation-name: chilun-zoomInLeft;
+}
+
+@keyframes chilun-zoomInRight {
+  from {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(1000px, 0, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(-10px, 0, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomInRight {
+  animation-name: chilun-zoomInRight;
+}
+
+@keyframes chilun-zoomInUp {
+  from {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(0, 1000px, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(0, -60px, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomInUp {
+  animation-name: chilun-zoomInUp;
+}
+
+@keyframes chilun-zoomOut {
+  from {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.chilun-kf-zoomOut {
+  animation-name: chilun-zoomOut;
+}
+
+@keyframes chilun-zoomOutDown {
+  40% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(0, -60px, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(0, 2000px, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomOutDown {
+  animation-name: chilun-zoomOutDown;
+  transform-origin: center bottom;
+}
+
+@keyframes chilun-zoomOutLeft {
+  40% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(42px, 0, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.1) translate3d(-2000px, 0, 0);
+  }
+}
+
+.chilun-kf-zoomOutLeft {
+  animation-name: chilun-zoomOutLeft;
+  transform-origin: left center;
+}
+
+@keyframes chilun-zoomOutRight {
+  40% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(-42px, 0, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.1) translate3d(2000px, 0, 0);
+  }
+}
+
+.chilun-kf-zoomOutRight {
+  animation-name: chilun-zoomOutRight;
+  transform-origin: right center;
+}
+
+@keyframes chilun-zoomOutUp {
+  40% {
+    opacity: 1;
+    transform: scale3d(0.475, 0.475, 0.475) translate3d(0, 60px, 0);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale3d(0.1, 0.1, 0.1) translate3d(0, -2000px, 0);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1);
+  }
+}
+
+.chilun-kf-zoomOutUp {
+  animation-name: chilun-zoomOutUp;
+  transform-origin: center bottom;
+}
+
+@keyframes chilun-shake-little {
+  2% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  4% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  6% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  8% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  10% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  12% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  14% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  16% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  18% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  20% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  22% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  24% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  26% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  28% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  30% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  32% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  34% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  36% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  38% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  40% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  42% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  44% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  46% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  48% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  50% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  52% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  54% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  56% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  58% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  60% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  62% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  64% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  66% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  68% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  70% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  72% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  74% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  76% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  78% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  80% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  82% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  84% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  86% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  88% {
+    transform: translate(1px, 1px) rotate(0.5deg);
+  }
+  90% {
+    transform: translate(0px, 0px) rotate(0.5deg);
+  }
+  92% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  94% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  96% {
+    transform: translate(0px, 1px) rotate(0.5deg);
+  }
+  98% {
+    transform: translate(1px, 0px) rotate(0.5deg);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-little { animation-name: chilun-shake-little; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-slow {
+  2% {
+    transform: translate(10px, 3px) rotate(1.5deg);
+  }
+  4% {
+    transform: translate(-4px, -9px) rotate(-2.5deg);
+  }
+  6% {
+    transform: translate(1px, -1px) rotate(-1.5deg);
+  }
+  8% {
+    transform: translate(-3px, -5px) rotate(-0.5deg);
+  }
+  10% {
+    transform: translate(6px, -8px) rotate(-1.5deg);
+  }
+  12% {
+    transform: translate(-8px, 4px) rotate(0.5deg);
+  }
+  14% {
+    transform: translate(3px, 7px) rotate(-1.5deg);
+  }
+  16% {
+    transform: translate(10px, -1px) rotate(0.5deg);
+  }
+  18% {
+    transform: translate(5px, -5px) rotate(-1.5deg);
+  }
+  20% {
+    transform: translate(8px, -4px) rotate(-2.5deg);
+  }
+  22% {
+    transform: translate(0px, 2px) rotate(3.5deg);
+  }
+  24% {
+    transform: translate(-3px, -7px) rotate(-0.5deg);
+  }
+  26% {
+    transform: translate(-2px, 6px) rotate(-0.5deg);
+  }
+  28% {
+    transform: translate(-2px, -5px) rotate(0.5deg);
+  }
+  30% {
+    transform: translate(2px, 9px) rotate(1.5deg);
+  }
+  32% {
+    transform: translate(-9px, -2px) rotate(-0.5deg);
+  }
+  34% {
+    transform: translate(4px, 4px) rotate(3.5deg);
+  }
+  36% {
+    transform: translate(-9px, 9px) rotate(-2.5deg);
+  }
+  38% {
+    transform: translate(1px, -2px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translate(-7px, 9px) rotate(2.5deg);
+  }
+  42% {
+    transform: translate(-8px, -7px) rotate(2.5deg);
+  }
+  44% {
+    transform: translate(1px, 7px) rotate(-0.5deg);
+  }
+  46% {
+    transform: translate(9px, -8px) rotate(-1.5deg);
+  }
+  48% {
+    transform: translate(1px, -7px) rotate(0.5deg);
+  }
+  50% {
+    transform: translate(0px, 1px) rotate(3.5deg);
+  }
+  52% {
+    transform: translate(1px, 7px) rotate(-2.5deg);
+  }
+  54% {
+    transform: translate(-4px, 1px) rotate(-1.5deg);
+  }
+  56% {
+    transform: translate(8px, 1px) rotate(-1.5deg);
+  }
+  58% {
+    transform: translate(5px, 0px) rotate(-0.5deg);
+  }
+  60% {
+    transform: translate(-8px, -1px) rotate(1.5deg);
+  }
+  62% {
+    transform: translate(0px, 9px) rotate(-0.5deg);
+  }
+  64% {
+    transform: translate(-2px, 7px) rotate(3.5deg);
+  }
+  66% {
+    transform: translate(10px, 1px) rotate(3.5deg);
+  }
+  68% {
+    transform: translate(10px, 7px) rotate(3.5deg);
+  }
+  70% {
+    transform: translate(2px, -5px) rotate(1.5deg);
+  }
+  72% {
+    transform: translate(-4px, 10px) rotate(0.5deg);
+  }
+  74% {
+    transform: translate(-8px, 0px) rotate(-1.5deg);
+  }
+  76% {
+    transform: translate(3px, 3px) rotate(-0.5deg);
+  }
+  78% {
+    transform: translate(-9px, -4px) rotate(-2.5deg);
+  }
+  80% {
+    transform: translate(5px, -2px) rotate(0.5deg);
+  }
+  82% {
+    transform: translate(-5px, -3px) rotate(2.5deg);
+  }
+  84% {
+    transform: translate(5px, 10px) rotate(1.5deg);
+  }
+  86% {
+    transform: translate(-8px, 4px) rotate(-2.5deg);
+  }
+  88% {
+    transform: translate(-9px, 2px) rotate(2.5deg);
+  }
+  90% {
+    transform: translate(10px, -4px) rotate(3.5deg);
+  }
+  92% {
+    transform: translate(-4px, -3px) rotate(-1.5deg);
+  }
+  94% {
+    transform: translate(4px, 8px) rotate(1.5deg);
+  }
+  96% {
+    transform: translate(7px, -4px) rotate(-2.5deg);
+  }
+  98% {
+    transform: translate(5px, -2px) rotate(-2.5deg);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-slow { animation-name: chilun-shake-slow; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-hard {
+  2% {
+    transform: translate(-7px, 10px) rotate(3.5deg);
+  }
+  4% {
+    transform: translate(-5px, 7px) rotate(-1.5deg);
+  }
+  6% {
+    transform: translate(0px, 7px) rotate(3.5deg);
+  }
+  8% {
+    transform: translate(0px, -9px) rotate(-0.5deg);
+  }
+  10% {
+    transform: translate(-8px, -5px) rotate(2.5deg);
+  }
+  12% {
+    transform: translate(-1px, 4px) rotate(3.5deg);
+  }
+  14% {
+    transform: translate(8px, 4px) rotate(0.5deg);
+  }
+  16% {
+    transform: translate(-3px, 8px) rotate(0.5deg);
+  }
+  18% {
+    transform: translate(10px, 10px) rotate(-0.5deg);
+  }
+  20% {
+    transform: translate(-4px, 10px) rotate(0.5deg);
+  }
+  22% {
+    transform: translate(6px, 4px) rotate(0.5deg);
+  }
+  24% {
+    transform: translate(-9px, -7px) rotate(-0.5deg);
+  }
+  26% {
+    transform: translate(8px, 3px) rotate(-1.5deg);
+  }
+  28% {
+    transform: translate(-8px, -9px) rotate(2.5deg);
+  }
+  30% {
+    transform: translate(0px, -3px) rotate(-0.5deg);
+  }
+  32% {
+    transform: translate(-3px, 3px) rotate(1.5deg);
+  }
+  34% {
+    transform: translate(8px, 0px) rotate(-1.5deg);
+  }
+  36% {
+    transform: translate(-3px, -5px) rotate(-2.5deg);
+  }
+  38% {
+    transform: translate(-3px, 6px) rotate(-0.5deg);
+  }
+  40% {
+    transform: translate(3px, -6px) rotate(1.5deg);
+  }
+  42% {
+    transform: translate(-6px, -4px) rotate(-1.5deg);
+  }
+  44% {
+    transform: translate(-2px, -7px) rotate(-0.5deg);
+  }
+  46% {
+    transform: translate(9px, 2px) rotate(-0.5deg);
+  }
+  48% {
+    transform: translate(6px, 4px) rotate(3.5deg);
+  }
+  50% {
+    transform: translate(7px, 3px) rotate(0.5deg);
+  }
+  52% {
+    transform: translate(6px, 6px) rotate(0.5deg);
+  }
+  54% {
+    transform: translate(-4px, -5px) rotate(2.5deg);
+  }
+  56% {
+    transform: translate(-8px, 0px) rotate(2.5deg);
+  }
+  58% {
+    transform: translate(-4px, 2px) rotate(-1.5deg);
+  }
+  60% {
+    transform: translate(-6px, 4px) rotate(-0.5deg);
+  }
+  62% {
+    transform: translate(6px, 8px) rotate(0.5deg);
+  }
+  64% {
+    transform: translate(0px, 8px) rotate(-2.5deg);
+  }
+  66% {
+    transform: translate(6px, 8px) rotate(0.5deg);
+  }
+  68% {
+    transform: translate(-6px, 0px) rotate(1.5deg);
+  }
+  70% {
+    transform: translate(1px, -5px) rotate(-0.5deg);
+  }
+  72% {
+    transform: translate(7px, -5px) rotate(1.5deg);
+  }
+  74% {
+    transform: translate(-3px, -7px) rotate(1.5deg);
+  }
+  76% {
+    transform: translate(-4px, -7px) rotate(2.5deg);
+  }
+  78% {
+    transform: translate(-5px, 4px) rotate(3.5deg);
+  }
+  80% {
+    transform: translate(2px, 7px) rotate(-0.5deg);
+  }
+  82% {
+    transform: translate(-6px, 10px) rotate(1.5deg);
+  }
+  84% {
+    transform: translate(-8px, -8px) rotate(1.5deg);
+  }
+  86% {
+    transform: translate(-6px, 4px) rotate(-0.5deg);
+  }
+  88% {
+    transform: translate(-9px, -7px) rotate(3.5deg);
+  }
+  90% {
+    transform: translate(7px, 8px) rotate(-0.5deg);
+  }
+  92% {
+    transform: translate(-2px, -6px) rotate(-0.5deg);
+  }
+  94% {
+    transform: translate(-2px, 8px) rotate(2.5deg);
+  }
+  96% {
+    transform: translate(-5px, 6px) rotate(-1.5deg);
+  }
+  98% {
+    transform: translate(6px, -5px) rotate(2.5deg);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-hard { animation-name: chilun-shake-hard; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-horizontal {
+  2% {
+    transform: translate(3px, 0) rotate(0);
+  }
+  4% {
+    transform: translate(1px, 0) rotate(0);
+  }
+  6% {
+    transform: translate(-6px, 0) rotate(0);
+  }
+  8% {
+    transform: translate(0px, 0) rotate(0);
+  }
+  10% {
+    transform: translate(-8px, 0) rotate(0);
+  }
+  12% {
+    transform: translate(6px, 0) rotate(0);
+  }
+  14% {
+    transform: translate(5px, 0) rotate(0);
+  }
+  16% {
+    transform: translate(-8px, 0) rotate(0);
+  }
+  18% {
+    transform: translate(-6px, 0) rotate(0);
+  }
+  20% {
+    transform: translate(-7px, 0) rotate(0);
+  }
+  22% {
+    transform: translate(4px, 0) rotate(0);
+  }
+  24% {
+    transform: translate(-8px, 0) rotate(0);
+  }
+  26% {
+    transform: translate(-3px, 0) rotate(0);
+  }
+  28% {
+    transform: translate(-7px, 0) rotate(0);
+  }
+  30% {
+    transform: translate(-6px, 0) rotate(0);
+  }
+  32% {
+    transform: translate(8px, 0) rotate(0);
+  }
+  34% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  36% {
+    transform: translate(-2px, 0) rotate(0);
+  }
+  38% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  40% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  42% {
+    transform: translate(1px, 0) rotate(0);
+  }
+  44% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  46% {
+    transform: translate(10px, 0) rotate(0);
+  }
+  48% {
+    transform: translate(-7px, 0) rotate(0);
+  }
+  50% {
+    transform: translate(-7px, 0) rotate(0);
+  }
+  52% {
+    transform: translate(1px, 0) rotate(0);
+  }
+  54% {
+    transform: translate(9px, 0) rotate(0);
+  }
+  56% {
+    transform: translate(-1px, 0) rotate(0);
+  }
+  58% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  60% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  62% {
+    transform: translate(7px, 0) rotate(0);
+  }
+  64% {
+    transform: translate(0px, 0) rotate(0);
+  }
+  66% {
+    transform: translate(-3px, 0) rotate(0);
+  }
+  68% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  70% {
+    transform: translate(7px, 0) rotate(0);
+  }
+  72% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  74% {
+    transform: translate(-1px, 0) rotate(0);
+  }
+  76% {
+    transform: translate(1px, 0) rotate(0);
+  }
+  78% {
+    transform: translate(4px, 0) rotate(0);
+  }
+  80% {
+    transform: translate(3px, 0) rotate(0);
+  }
+  82% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  84% {
+    transform: translate(2px, 0) rotate(0);
+  }
+  86% {
+    transform: translate(-5px, 0) rotate(0);
+  }
+  88% {
+    transform: translate(-9px, 0) rotate(0);
+  }
+  90% {
+    transform: translate(4px, 0) rotate(0);
+  }
+  92% {
+    transform: translate(10px, 0) rotate(0);
+  }
+  94% {
+    transform: translate(6px, 0) rotate(0);
+  }
+  96% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  98% {
+    transform: translate(-4px, 0) rotate(0);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-horizontal { animation-name: chilun-shake-horizontal; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-vertical {
+  2% {
+    transform: translate(0, 0px) rotate(0);
+  }
+  4% {
+    transform: translate(0, 0px) rotate(0);
+  }
+  6% {
+    transform: translate(0, -5px) rotate(0);
+  }
+  8% {
+    transform: translate(0, -4px) rotate(0);
+  }
+  10% {
+    transform: translate(0, -9px) rotate(0);
+  }
+  12% {
+    transform: translate(0, 3px) rotate(0);
+  }
+  14% {
+    transform: translate(0, 9px) rotate(0);
+  }
+  16% {
+    transform: translate(0, -4px) rotate(0);
+  }
+  18% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  20% {
+    transform: translate(0, 8px) rotate(0);
+  }
+  22% {
+    transform: translate(0, 4px) rotate(0);
+  }
+  24% {
+    transform: translate(0, -5px) rotate(0);
+  }
+  26% {
+    transform: translate(0, 4px) rotate(0);
+  }
+  28% {
+    transform: translate(0, 9px) rotate(0);
+  }
+  30% {
+    transform: translate(0, 7px) rotate(0);
+  }
+  32% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  34% {
+    transform: translate(0, 1px) rotate(0);
+  }
+  36% {
+    transform: translate(0, -9px) rotate(0);
+  }
+  38% {
+    transform: translate(0, 4px) rotate(0);
+  }
+  40% {
+    transform: translate(0, 3px) rotate(0);
+  }
+  42% {
+    transform: translate(0, -5px) rotate(0);
+  }
+  44% {
+    transform: translate(0, -2px) rotate(0);
+  }
+  46% {
+    transform: translate(0, -1px) rotate(0);
+  }
+  48% {
+    transform: translate(0, 5px) rotate(0);
+  }
+  50% {
+    transform: translate(0, 7px) rotate(0);
+  }
+  52% {
+    transform: translate(0, -9px) rotate(0);
+  }
+  54% {
+    transform: translate(0, 7px) rotate(0);
+  }
+  56% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  58% {
+    transform: translate(0, 4px) rotate(0);
+  }
+  60% {
+    transform: translate(0, -4px) rotate(0);
+  }
+  62% {
+    transform: translate(0, 6px) rotate(0);
+  }
+  64% {
+    transform: translate(0, -8px) rotate(0);
+  }
+  66% {
+    transform: translate(0, 9px) rotate(0);
+  }
+  68% {
+    transform: translate(0, 4px) rotate(0);
+  }
+  70% {
+    transform: translate(0, 1px) rotate(0);
+  }
+  72% {
+    transform: translate(0, 2px) rotate(0);
+  }
+  74% {
+    transform: translate(0, 5px) rotate(0);
+  }
+  76% {
+    transform: translate(0, -1px) rotate(0);
+  }
+  78% {
+    transform: translate(0, 9px) rotate(0);
+  }
+  80% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  82% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  84% {
+    transform: translate(0, -4px) rotate(0);
+  }
+  86% {
+    transform: translate(0, -3px) rotate(0);
+  }
+  88% {
+    transform: translate(0, 1px) rotate(0);
+  }
+  90% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  92% {
+    transform: translate(0, -7px) rotate(0);
+  }
+  94% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  96% {
+    transform: translate(0, 9px) rotate(0);
+  }
+  98% {
+    transform: translate(0, 10px) rotate(0);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-vertical { animation-name: chilun-shake-vertical; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-rotate {
+  2% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  4% {
+    transform: translate(0, 0) rotate(6.5deg);
+  }
+  6% {
+    transform: translate(0, 0) rotate(2.5deg);
+  }
+  8% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  10% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  12% {
+    transform: translate(0, 0) rotate(5.5deg);
+  }
+  14% {
+    transform: translate(0, 0) rotate(1.5deg);
+  }
+  16% {
+    transform: translate(0, 0) rotate(-5.5deg);
+  }
+  18% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  20% {
+    transform: translate(0, 0) rotate(2.5deg);
+  }
+  22% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  24% {
+    transform: translate(0, 0) rotate(-4.5deg);
+  }
+  26% {
+    transform: translate(0, 0) rotate(-1.5deg);
+  }
+  28% {
+    transform: translate(0, 0) rotate(-1.5deg);
+  }
+  30% {
+    transform: translate(0, 0) rotate(0.5deg);
+  }
+  32% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  34% {
+    transform: translate(0, 0) rotate(-1.5deg);
+  }
+  36% {
+    transform: translate(0, 0) rotate(6.5deg);
+  }
+  38% {
+    transform: translate(0, 0) rotate(-2.5deg);
+  }
+  40% {
+    transform: translate(0, 0) rotate(5.5deg);
+  }
+  42% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  44% {
+    transform: translate(0, 0) rotate(-6.5deg);
+  }
+  46% {
+    transform: translate(0, 0) rotate(7.5deg);
+  }
+  48% {
+    transform: translate(0, 0) rotate(2.5deg);
+  }
+  50% {
+    transform: translate(0, 0) rotate(-4.5deg);
+  }
+  52% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  54% {
+    transform: translate(0, 0) rotate(0.5deg);
+  }
+  56% {
+    transform: translate(0, 0) rotate(-0.5deg);
+  }
+  58% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  60% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  62% {
+    transform: translate(0, 0) rotate(3.5deg);
+  }
+  64% {
+    transform: translate(0, 0) rotate(-2.5deg);
+  }
+  66% {
+    transform: translate(0, 0) rotate(7.5deg);
+  }
+  68% {
+    transform: translate(0, 0) rotate(3.5deg);
+  }
+  70% {
+    transform: translate(0, 0) rotate(6.5deg);
+  }
+  72% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  74% {
+    transform: translate(0, 0) rotate(-2.5deg);
+  }
+  76% {
+    transform: translate(0, 0) rotate(-5.5deg);
+  }
+  78% {
+    transform: translate(0, 0) rotate(1.5deg);
+  }
+  80% {
+    transform: translate(0, 0) rotate(-6.5deg);
+  }
+  82% {
+    transform: translate(0, 0) rotate(5.5deg);
+  }
+  84% {
+    transform: translate(0, 0) rotate(-6.5deg);
+  }
+  86% {
+    transform: translate(0, 0) rotate(-0.5deg);
+  }
+  88% {
+    transform: translate(0, 0) rotate(-5.5deg);
+  }
+  90% {
+    transform: translate(0, 0) rotate(-3.5deg);
+  }
+  92% {
+    transform: translate(0, 0) rotate(4.5deg);
+  }
+  94% {
+    transform: translate(0, 0) rotate(-4.5deg);
+  }
+  96% {
+    transform: translate(0, 0) rotate(-4.5deg);
+  }
+  98% {
+    transform: translate(0, 0) rotate(-4.5deg);
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-rotate { animation-name: chilun-shake-rotate; animation-duration: 0.65s; animation-timing-function: ease-in-out; }
+
+@keyframes chilun-shake-crazy {
+  10% {
+    transform: translate(-3px, -14px) rotate(0deg);
+    opacity: 0.61;
+  }
+  20% {
+    transform: translate(14px, 18px) rotate(-1deg);
+    opacity: 0.14;
+  }
+  30% {
+    transform: translate(-9px, 0px) rotate(-7deg);
+    opacity: 0.91;
+  }
+  40% {
+    transform: translate(-8px, 5px) rotate(-1deg);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate(-4px, 1px) rotate(9deg);
+    opacity: 0.52;
+  }
+  60% {
+    transform: translate(11px, 5px) rotate(-8deg);
+    opacity: 0.43;
+  }
+  70% {
+    transform: translate(0px, -11px) rotate(10deg);
+    opacity: 0.68;
+  }
+  80% {
+    transform: translate(6px, 5px) rotate(-5deg);
+    opacity: 0.1;
+  }
+  90% {
+    transform: translate(-10px, 0px) rotate(9deg);
+    opacity: 0.34;
+  }
+  0%, 100% {
+    transform: translate(0, 0) rotate(0);
+  }
+}
+
+.chilun-kf-shake-crazy { animation-name: chilun-shake-crazy; animation-duration: 0.65s; animation-timing-function: ease-in-out; }

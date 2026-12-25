@@ -1,0 +1,24 @@
+{
+  "name": "moving-gradient",
+  "files": [
+    {
+      "path": "components/chilun/moving-gradient.tsx",
+      "filename": "moving-gradient.tsx",
+      "content": "import type { ComponentPropsWithoutRef } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface MovingGradientProps extends ComponentPropsWithoutRef<\"div\"> {\r\n  animated?: boolean;\r\n  gradientClassName?: string;\r\n}\r\n\r\nexport default function MovingGradient({\r\n  children,\r\n  className,\r\n  animated = true,\r\n  gradientClassName,\r\n  ...props\r\n}: MovingGradientProps) {\r\n  const backgroundClassName = \"pointer-events-none absolute h-full w-full\";\r\n  return (\r\n    <div {...props} className={cn(\"relative overflow-hidden bg-white\", className)}>\r\n      <div\r\n        className={cn(\r\n          \"bg-size bg-linear-to-r from-yellow-500 from-30% via-yellow-700 via-50% to-pink-500 to-80% opacity-15\",\r\n          {\r\n            [backgroundClassName]: true,\r\n            \"animate-bg-position bg-[length:300%_auto]\": animated,\r\n          },\r\n          gradientClassName,\r\n        )}\r\n      />\r\n      <div className={cn(backgroundClassName, \"z-1 blur-lg\")} />\r\n      {children}\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "moving-gradient-demo": {
+      "path": "examples/moving-gradient-demo.tsx",
+      "filename": "moving-gradient-demo.tsx",
+      "content": "import MovingGradient from \"@/components/chilun/moving-gradient\"\n\nexport default function MovingGradientDemo() {\n  return (\n    <MovingGradient className=\"rounded-xl p-6 text-white shadow-lg\">\n      <div className=\"text-sm font-semibold\">Chilun AI 极光渐变容器</div>\n      <div className=\"mt-1 text-xs text-white/80\">平滑循环流光背景动效</div>\n    </MovingGradient>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「流动极光渐变卡片（MovingGradient）」组件：随时间连续流动的流光渐变背景容器，适合视觉焦点与 AI 卡片。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `animated?: boolean`（默认 `true`）\n- `gradientClassName?: string`\n\n### 交付要求\n输出完整可直接运行的 `moving-gradient.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「流动极光渐变卡片（MovingGradient）」：随时间连续流动的流光渐变背景容器，适合视觉焦点与 AI 卡片。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Moving Gradient\" (MovingGradient) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Continuously animated shifting gradient surface ideal for spotlight cards and hero panels.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `animated?: boolean` (default: `true`)\n- `gradientClassName?: string`\n\n### Delivery\nProvide complete drop-in `moving-gradient.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

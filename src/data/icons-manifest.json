@@ -1,0 +1,118 @@
+{
+  "totalLibraries": 14,
+  "totalBundled": 4126,
+  "libraries": [
+    {
+      "prefix": "lucide",
+      "name": "Lucide",
+      "license": "ISC",
+      "desc": "轻盈现代线性图标，现代 React/Tailwind 生态默认首选",
+      "totalInSet": 2204,
+      "count": 360
+    },
+    {
+      "prefix": "tabler",
+      "name": "Tabler Icons",
+      "license": "MIT",
+      "desc": "统一 2px 描边高覆盖度图标集",
+      "totalInSet": 7027,
+      "count": 320
+    },
+    {
+      "prefix": "ph",
+      "name": "Phosphor Icons",
+      "license": "MIT",
+      "desc": "多字重与双色设计系统图标家族",
+      "totalInSet": 9072,
+      "count": 320
+    },
+    {
+      "prefix": "heroicons",
+      "name": "Heroicons",
+      "license": "MIT",
+      "desc": "Tailwind 团队出品的精品 UI 线性与实心图标",
+      "totalInSet": 1288,
+      "count": 300
+    },
+    {
+      "prefix": "hugeicons",
+      "name": "Hugeicons",
+      "license": "MIT (Free)",
+      "desc": "圆角现代 SaaS / Dashboard / 移动端图标",
+      "totalInSet": 6114,
+      "count": 300
+    },
+    {
+      "prefix": "icon-park-outline",
+      "name": "IconPark",
+      "license": "Apache 2.0",
+      "desc": "高一致性线性与双色产品图标",
+      "totalInSet": 2658,
+      "count": 300
+    },
+    {
+      "prefix": "fluent",
+      "name": "Fluent UI",
+      "license": "MIT",
+      "desc": "Fluent Design 系统级精致圆润图标",
+      "totalInSet": 20311,
+      "count": 300
+    },
+    {
+      "prefix": "iconoir",
+      "name": "Iconoir",
+      "license": "MIT",
+      "desc": "极简纯净手工艺感 SVG 图标集",
+      "totalInSet": 1671,
+      "count": 280
+    },
+    {
+      "prefix": "mingcute",
+      "name": "MingCute",
+      "license": "Apache 2.0",
+      "desc": "精致圆润高辨识度图标，中英文界面适配极佳",
+      "totalInSet": 4526,
+      "count": 280
+    },
+    {
+      "prefix": "ri",
+      "name": "Remix Icon",
+      "license": "Apache 2.0",
+      "desc": "中性极简系统图标，线面双风格齐全",
+      "totalInSet": 3188,
+      "count": 280
+    },
+    {
+      "prefix": "solar",
+      "name": "Solar Icons",
+      "license": "CC BY 4.0",
+      "desc": "圆润现代产品图标集，层次细腻优雅",
+      "totalInSet": 10152,
+      "count": 280
+    },
+    {
+      "prefix": "bi",
+      "name": "Bootstrap Icons",
+      "license": "MIT",
+      "desc": "Bootstrap 全场景标准产品图标",
+      "totalInSet": 2078,
+      "count": 280
+    },
+    {
+      "prefix": "feather",
+      "name": "Feather Icons",
+      "license": "MIT",
+      "desc": "经典极简 287 个轻盈 24×24 网格线性图标",
+      "totalInSet": 286,
+      "count": 286
+    },
+    {
+      "prefix": "simple-icons",
+      "name": "Simple Icons",
+      "license": "CC0",
+      "desc": "3,300+ 主流科技品牌、AI 模型与开发工具矢量 Logo",
+      "totalInSet": 3478,
+      "count": 240
+    }
+  ]
+}

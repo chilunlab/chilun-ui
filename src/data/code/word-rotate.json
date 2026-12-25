@@ -1,0 +1,56 @@
+{
+  "name": "word-rotate",
+  "files": [
+    {
+      "path": "components/chilun/word-rotate.tsx",
+      "filename": "word-rotate.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useState } from \"react\"\nimport {\n  AnimatePresence,\n  motion,\n  MotionConfig,\n  type MotionProps,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface WordRotateProps {\n  /** An array of words to rotate through. */\n  words: string[]\n  /** Duration of the animation. */\n  duration?: number\n  /** An object containing motion animation props. */\n  motionProps?: MotionProps\n  /** The class name to be applied to the component. */\n  className?: string\n}\n\nexport function WordRotate({\n  words,\n  duration = 2500,\n  motionProps = {\n    initial: { opacity: 0, y: -50 },\n    animate: { opacity: 1, y: 0 },\n    exit: { opacity: 0, y: 50 },\n    transition: { duration: 0.25, ease: \"easeOut\" },\n  },\n  className,\n}: WordRotateProps) {\n  const [index, setIndex] = useState(0)\n\n  useEffect(() => {\n    const interval = setInterval(() => {\n      setIndex((prevIndex) => (prevIndex + 1) % words.length)\n    }, duration)\n\n    // Clean up interval on unmount\n    return () => clearInterval(interval)\n  }, [words, duration])\n\n  return (\n    <div className=\"overflow-hidden py-2\">\n      <MotionConfig reducedMotion=\"user\">\n        <AnimatePresence mode=\"wait\">\n          <motion.h1\n            key={words[index]}\n            className={cn(className)}\n            {...motionProps}\n          >\n            {words[index]}\n          </motion.h1>\n        </AnimatePresence>\n      </MotionConfig>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "word-rotate-demo": {
+      "path": "examples/word-rotate-demo.tsx",
+      "filename": "word-rotate-demo.tsx",
+      "content": "import { WordRotate } from \"@/components/chilun/word-rotate\"\n\nexport default function WordRotateDemo() {\n  return (\n    <WordRotate\n      className=\"text-4xl font-bold text-black dark:text-white\"\n      words={[\"Word\", \"Rotate\"]}\n    />\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "WordRotate",
+      "props": [
+        {
+          "name": "words",
+          "type": "string[]",
+          "required": true,
+          "description": "An array of words to rotate through."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of the animation.",
+          "default": "2500"
+        },
+        {
+          "name": "motionProps",
+          "type": "MotionProps",
+          "required": false,
+          "description": "An object containing motion animation props.",
+          "default": "{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: \"easeOut\" }, }"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name to be applied to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「词汇垂直翻转轮播（WordRotate）」组件：多个关键词优雅上下切换轮播的动态标题效果。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n\n### 关键 Props\n- `words: string[]` — 轮播词组列表\n- `duration?: number`（默认 `2500`） — 动画周期时长\n- `motionProps?: MotionProps`（默认 `{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: \"easeOut\" }, }`）\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `word-rotate.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「词汇垂直翻转轮播（WordRotate）」：多个关键词优雅上下切换轮播的动态标题效果。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Word Rotate\" (WordRotate) component in React + TypeScript + Tailwind CSS + motion/react: Example showing vertical word rotation animation.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`).\n2. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n\n### Key Props\n- `words: string[]` — An array of words to rotate through.\n- `duration?: number` (default: `2500`) — Duration of the animation.\n- `motionProps?: MotionProps` (default: `{ initial: { opacity: 0, y: -50 }, animate: { opacity: 1, y: 0 }, exit: { opacity: 0, y: 50 }, transition: { duration: 0.25, ease: \"easeOut\" }, }`) — An object containing motion animation props.\n- `className?: string` — The class name to be applied to the component.\n\n### Delivery\nProvide complete drop-in `word-rotate.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

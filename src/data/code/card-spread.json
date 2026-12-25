@@ -1,0 +1,24 @@
+{
+  "name": "card-spread",
+  "files": [
+    {
+      "path": "components/chilun/card-spread.tsx",
+      "filename": "card-spread.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\n\r\n\r\ntype SpreadCard = {\r\n  id: string;\r\n  label: string;\r\n  title: string;\r\n  lines: string[];\r\n  /** Tint for the card's label and rule, light and dark. */\r\n  tone: string;\r\n};\r\n\r\nconst cards: SpreadCard[] = [\r\n  {\r\n    id: \"notes\",\r\n    label: \"Notes\",\r\n    title: \"Kitchen remodel\",\r\n    lines: [\"Farmhouse sink\", \"Subway tiles\", \"Open shelving\"],\r\n    tone: \"text-amber-600 dark:text-amber-400\",\r\n  },\r\n  {\r\n    id: \"shopping\",\r\n    label: \"Shopping\",\r\n    title: \"This week\",\r\n    lines: [\"Milk\", \"Eggs\", \"Spaghetti\"],\r\n    tone: \"text-sky-600 dark:text-sky-400\",\r\n  },\r\n  {\r\n    id: \"reminders\",\r\n    label: \"Reminders\",\r\n    title: \"Saturday\",\r\n    lines: [\"Museum tickets\", \"Groceries\", \"Call mom\"],\r\n    tone: \"text-rose-600 dark:text-rose-400\",\r\n  },\r\n  {\r\n    id: \"ideas\",\r\n    label: \"Ideas\",\r\n    title: \"Weekend trip\",\r\n    lines: [\"Lake cabin\", \"Night hike\", \"Farmers market\"],\r\n    tone: \"text-emerald-600 dark:text-emerald-400\",\r\n  },\r\n];\r\n\r\nfunction Card({ card }: { card: SpreadCard }) {\r\n  return (\r\n    <div className=\"flex h-52 w-40 flex-col rounded-3xl [corner-shape:squircle] bg-card p-4 text-card-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.05),0_1px_1px_rgb(0_0_0/0.03),0_8px_16px_-6px_rgb(0_0_0/0.12)] dark:bg-zinc-900 dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.06),0_12px_24px_-8px_rgb(0_0_0/0.6)]\">\r\n      <span className={cn(\"text-[11px] font-semibold uppercase tracking-wider\", card.tone)}>\r\n        {card.label}\r\n      </span>\r\n      <span className=\"mt-1 text-[15px] font-semibold leading-tight\">{card.title}</span>\r\n      <ul className=\"mt-auto flex flex-col gap-1.5 text-[13px] text-muted-foreground\">\r\n        {card.lines.map((line) => (\r\n          <li key={line} className=\"flex items-center gap-2\">\r\n            <span className={cn(\"size-1.5 shrink-0 rounded-full bg-current\", card.tone)} />\r\n            {line}\r\n          </li>\r\n        ))}\r\n      </ul>\r\n    </div>\r\n  );\r\n}\r\n\r\nexport default function CardSpread({ className }: { className?: string }) {\r\n  return (\r\n    <div className={cn(\"card-spread flex flex-col items-center gap-6 py-6\", className)}>\r\n      <label className=\"card-spread-open relative z-50 inline-flex cursor-pointer select-none items-center rounded-full border border-border bg-background px-3.5 py-1.5 font-medium text-[15px] text-foreground transition-colors hover:bg-accent/10\">\r\n        <input type=\"checkbox\" className=\"card-spread-toggle sr-only\" />\r\n        <span className=\"card-spread-open__text card-spread-open__text--expand\">Spread cards</span>\r\n        <span className=\"card-spread-open__text card-spread-open__text--collapse\">Stack cards</span>\r\n      </label>\r\n\r\n      <div className=\"card-spread-stage relative h-60 w-[30rem] max-w-full\">\r\n        {cards.map((card) => (\r\n          <div key={card.id} className=\"card-spread-item absolute bottom-0 left-1/2 origin-bottom\">\r\n            <Card card={card} />\r\n          </div>\r\n        ))}\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "card-spread-demo": {
+      "path": "examples/card-spread-demo.tsx",
+      "filename": "card-spread-demo.tsx",
+      "content": "import CardSpread from \"@/components/chilun/card-spread\"\n\nexport default function CardSpreadDemo() {\n  return <CardSpread />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「扑克扇形展开卡片组（CardSpread）」组件：悬停时叠放的多张卡片以扇形角度平滑展开的趣味展示动效。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `card-spread.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「扑克扇形展开卡片组（CardSpread）」：悬停时叠放的多张卡片以扇形角度平滑展开的趣味展示动效。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Card Spread\" (CardSpread) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Stacked card deck that fans out smoothly at angled rotations on hover.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `card-spread.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

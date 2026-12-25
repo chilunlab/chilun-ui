@@ -1,0 +1,24 @@
+{
+  "name": "arrow-button",
+  "files": [
+    {
+      "path": "components/chilun/arrow-button.tsx",
+      "filename": "arrow-button.tsx",
+      "content": "\"use client\";\r\nimport { MoveRight } from \"lucide-react\";\r\nimport type React from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface ArrowButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {\r\n  text: string;\r\n  textColor?: string;\r\n  buttonOverlayColor?: string;\r\n  borderColor?: string;\r\n  iconColor?: string;\r\n  className?: string;\r\n}\r\n\r\nexport default function ArrowButton({\r\n  text = \"Open\",\r\n  textColor = \"#bf49ff\",\r\n  buttonOverlayColor = \"#bf49ff\",\r\n  borderColor = \"#c284f9\",\r\n  iconColor = \"white\",\r\n  className,\r\n  ...props\r\n}: ArrowButtonProps) {\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      style={{ borderColor: borderColor }}\r\n      {...props}\r\n      className={cn(\r\n        \"group relative inline-flex items-center justify-center overflow-hidden rounded-full border-2 border-purple-400 bg-background h-12 px-6 text-sm font-semibold shadow-sm transition-transform duration-300 ease-out\",\r\n        className,\r\n      )}\r\n    >\r\n      <span\r\n        style={{ background: buttonOverlayColor }}\r\n        className={cn(\r\n          \"ease absolute inset-0 flex h-full w-full -translate-x-full items-center justify-center bg-purple-400 text-white duration-300 group-hover:translate-x-0\",\r\n        )}\r\n      >\r\n        <MoveRight className=\"size-4\" style={{ color: iconColor }} />\r\n      </span>\r\n      <span\r\n        style={{ color: textColor }}\r\n        className={cn(\r\n          \"absolute flex h-full w-full transform items-center justify-center transition-transform duration-300 ease-in-out group-hover:translate-x-full\",\r\n        )}\r\n      >\r\n        {text}\r\n      </span>\r\n      <span className=\"invisible relative\">{text}</span>\r\n    </button>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "arrow-button-demo": {
+      "path": "examples/arrow-button-demo.tsx",
+      "filename": "arrow-button-demo.tsx",
+      "content": "import ArrowButton from \"@/components/chilun/arrow-button\"\n\nexport default function ArrowButtonDemo() {\n  return <ArrowButton text=\"探索齿轮组件\" textColor=\"#818cf8\" buttonOverlayColor=\"#4f46e5\" borderColor=\"#6366f1\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「箭头展开填充按钮（ArrowButton）」组件：悬停时背景色从左侧滑出并伴随方向箭头位移的交互按钮。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string`（默认 `\"Open\"`） — 展示文本内容\n- `textColor?: string`（默认 `\"#bf49ff\"`）\n- `buttonOverlayColor?: string`（默认 `\"#bf49ff\"`）\n- `borderColor?: string`（默认 `\"#c284f9\"`）\n- `iconColor?: string`（默认 `\"white\"`）\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `arrow-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「箭头展开填充按钮（ArrowButton）」：悬停时背景色从左侧滑出并伴随方向箭头位移的交互按钮。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Arrow Button\" (ArrowButton) component in React + TypeScript + Tailwind CSS + lucide-react: Interactive button with a sliding background fill and kinetic arrow shift on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string` (default: `\"Open\"`)\n- `textColor?: string` (default: `\"#bf49ff\"`)\n- `buttonOverlayColor?: string` (default: `\"#bf49ff\"`)\n- `borderColor?: string` (default: `\"#c284f9\"`)\n- `iconColor?: string` (default: `\"white\"`)\n- `className?: string`\n\n### Delivery\nProvide complete drop-in `arrow-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

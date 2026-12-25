@@ -1,0 +1,24 @@
+{
+  "name": "text-loop",
+  "files": [
+    {
+      "path": "components/chilun/text-loop.tsx",
+      "filename": "text-loop.tsx",
+      "content": "'use client';\nimport { cn } from '@/lib/utils';\nimport {\n  motion,\n  AnimatePresence,\n  Transition,\n  Variants,\n  AnimatePresenceProps,\n} from 'motion/react';\nimport { useState, useEffect, Children } from 'react';\n\nexport type TextLoopProps = {\n  children: React.ReactNode[];\n  className?: string;\n  interval?: number;\n  transition?: Transition;\n  variants?: Variants;\n  onIndexChange?: (index: number) => void;\n  trigger?: boolean;\n  mode?: AnimatePresenceProps['mode'];\n};\n\nexport function TextLoop({\n  children,\n  className,\n  interval = 2,\n  transition = { duration: 0.3 },\n  variants,\n  onIndexChange,\n  trigger = true,\n  mode = 'popLayout',\n}: TextLoopProps) {\n  const [currentIndex, setCurrentIndex] = useState(0);\n  const items = Children.toArray(children);\n\n  useEffect(() => {\n    if (!trigger) return;\n\n    const intervalMs = interval * 1000;\n    const timer = setInterval(() => {\n      setCurrentIndex((current) => {\n        const next = (current + 1) % items.length;\n        onIndexChange?.(next);\n        return next;\n      });\n    }, intervalMs);\n    return () => clearInterval(timer);\n  }, [items.length, interval, onIndexChange, trigger]);\n\n  const motionVariants: Variants = {\n    initial: { y: 20, opacity: 0 },\n    animate: { y: 0, opacity: 1 },\n    exit: { y: -20, opacity: 0 },\n  };\n\n  return (\n    <div className={cn('relative inline-block whitespace-nowrap', className)}>\n      <AnimatePresence mode={mode} initial={false}>\n        <motion.div\n          key={currentIndex}\n          initial='initial'\n          animate='animate'\n          exit='exit'\n          transition={transition}\n          variants={variants || motionVariants}\n        >\n          {items[currentIndex]}\n        </motion.div>\n      </AnimatePresence>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "demos": {
+    "text-loop-demo": {
+      "path": "examples/text-loop-demo.tsx",
+      "filename": "text-loop-demo.tsx",
+      "content": "import { TextLoop } from \"@/components/chilun/text-loop\"\n\nexport default function TextLoopDemo() {\n  return (\n    <div className=\"inline-flex items-center gap-1.5 text-lg font-medium whitespace-pre-wrap\">\n      <span>用齿轮提示词快速构建</span>\n      <TextLoop className=\"font-bold text-foreground\">\n        <span>丝滑动效</span>\n        <span>极简组件</span>\n        <span>产品界面</span>\n        <span>设计系统</span>\n      </TextLoop>\n    </div>\n  )\n}"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「平滑词汇循环轮播（TextLoop）」组件：支持嵌入句子中自动平滑上推切换关键词的轻量级动态文案组件。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `interval?: number`（默认 `2`）\n- `transition?: Transition` — Motion 缓动配置\n- `variants?: Variants`\n- `onIndexChange?: (index: number) => void`\n- `trigger?: boolean`（默认 `true`）\n- `mode?: AnimatePresenceProps['mode']`（默认 `'popLayout'`）\n\n### 交付要求\n输出完整可直接运行的 `text-loop.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「平滑词汇循环轮播（TextLoop）」：支持嵌入句子中自动平滑上推切换关键词的轻量级动态文案组件。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Loop\" (TextLoop) component in React + TypeScript + Tailwind CSS + motion/react: Lightweight inline rotating keyword switcher with vertical slide-up transitions.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`).\n2. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n\n### Key Props\n- `className?: string`\n- `interval?: number` (default: `2`)\n- `transition?: Transition`\n- `variants?: Variants`\n- `onIndexChange?: (index: number) => void`\n- `trigger?: boolean` (default: `true`)\n- `mode?: AnimatePresenceProps['mode']` (default: `'popLayout'`)\n\n### Delivery\nProvide complete drop-in `text-loop.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "nav-tabs",
+  "files": [
+    {
+      "path": "components/chilun/nav-tabs.tsx",
+      "filename": "nav-tabs.tsx",
+      "content": "\"use client\";\r\n\r\nimport { motion } from \"motion/react\";\r\nimport { useState } from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface TabProps {\r\n  text: string;\r\n  selected: boolean;\r\n  setSelected: React.Dispatch<React.SetStateAction<string>>;\r\n}\r\n\r\nexport default function NavTabs({ tabs }: { tabs: string[] }) {\r\n  const [selected, setSelected] = useState<string>(tabs[0]);\r\n\r\n  return (\r\n    <div className=\"flex min-h-11 flex-wrap items-center justify-center gap-1 rounded-full bg-muted p-1\">\r\n      {tabs.map((tab) => (\r\n        <Tab text={tab} selected={selected === tab} setSelected={setSelected} key={tab} />\r\n      ))}\r\n    </div>\r\n  );\r\n}\r\n\r\nconst Tab = ({ text, selected, setSelected }: TabProps) => {\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      onClick={() => setSelected(text)}\r\n      className={cn(\r\n        \"relative h-9 rounded-full px-4 text-sm font-medium transition-colors\",\r\n        selected ? \"text-white\" : \"text-muted-foreground hover:text-foreground\",\r\n      )}\r\n    >\r\n      <span className=\"relative z-10 block min-w-20\">{text}</span>\r\n      {selected && (\r\n        <motion.span\r\n          layoutId=\"tabs\"\r\n          transition={{ type: \"spring\", duration: 0.5 }}\r\n          className=\"absolute inset-0 rounded-full bg-linear-to-r from-indigo-600 to-pink-600\"\r\n        />\r\n      )}\r\n    </button>\r\n  );\r\n};\r\n"
+    }
+  ],
+  "demos": {
+    "nav-tabs-demo": {
+      "path": "examples/nav-tabs-demo.tsx",
+      "filename": "nav-tabs-demo.tsx",
+      "content": "import NavTabs from \"@/components/chilun/nav-tabs\"\n\nexport default function NavTabsDemo() {\n  return <NavTabs tabs={[\"首页\", \"组件\", \"动效\", \"规范\"]} />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「弹性滑块导航标签（NavTabs）」组件：基于 layoutId 弹簧物理过渡的平滑药丸背景滑动选项卡。\n\n### 核心机制\n1. 使用 `motion/react` 共享 `layoutId` 弹簧过渡，使激活背景或字符在状态切换时平滑插值移动。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string` — 展示文本内容\n- `selected: boolean`\n- `setSelected: React.Dispatch<React.SetStateAction<string>>`\n\n### 交付要求\n输出完整可直接运行的 `nav-tabs.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「弹性滑块导航标签（NavTabs）」：基于 layoutId 弹簧物理过渡的平滑药丸背景滑动选项卡。 核心做法：使用 `motion/react` 共享 `layoutId` 弹簧过渡，使激活背景或字符在状态切换时平滑插值移动。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Nav Tabs\" (NavTabs) component in React + TypeScript + Tailwind CSS + motion/react: Spring-animated segmented navigation tabs powered by Framer Motion shared layoutId.\n\n### Core Mechanics\n1. Uses `motion/react` shared `layoutId` spring transitions to glide active backgrounds or characters cleanly between states.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string`\n- `selected: boolean`\n- `setSelected: React.Dispatch<React.SetStateAction<string>>`\n\n### Delivery\nProvide complete drop-in `nav-tabs.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "pointer",
+  "files": [
+    {
+      "path": "components/chilun/pointer.tsx",
+      "filename": "pointer.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState } from \"react\"\nimport {\n  AnimatePresence,\n  motion,\n  useMotionValue,\n  type HTMLMotionProps,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A custom pointer component that displays an animated cursor.\n * Add this as a child to any component to enable a custom pointer when hovering.\n * You can pass custom children to render as the pointer.\n *\n * @component\n * @param {HTMLMotionProps<\"div\">} props - The component props\n */\nexport function Pointer({\n  className,\n  style,\n  children,\n  ...props\n}: HTMLMotionProps<\"div\">): React.ReactNode {\n  const x = useMotionValue(0)\n  const y = useMotionValue(0)\n  const [isActive, setIsActive] = useState<boolean>(false)\n  const containerRef = useRef<HTMLDivElement>(null)\n\n  useEffect(() => {\n    const parentElement =\n      typeof window !== \"undefined\"\n        ? (containerRef.current?.parentElement ?? null)\n        : null\n\n    const handleMouseMove = (e: MouseEvent) => {\n      x.set(e.clientX)\n      y.set(e.clientY)\n      setIsActive(true)\n    }\n\n    const handleMouseEnter = (e: MouseEvent) => {\n      x.set(e.clientX)\n      y.set(e.clientY)\n      setIsActive(true)\n    }\n\n    const handleMouseLeave = () => {\n      setIsActive(false)\n    }\n\n    if (parentElement) {\n      parentElement.style.cursor = \"none\"\n      parentElement.addEventListener(\"mousemove\", handleMouseMove)\n      parentElement.addEventListener(\"mouseenter\", handleMouseEnter)\n      parentElement.addEventListener(\"mouseleave\", handleMouseLeave)\n    }\n\n    return () => {\n      if (parentElement) {\n        parentElement.style.cursor = \"\"\n        parentElement.removeEventListener(\"mousemove\", handleMouseMove)\n        parentElement.removeEventListener(\"mouseenter\", handleMouseEnter)\n        parentElement.removeEventListener(\"mouseleave\", handleMouseLeave)\n      }\n    }\n  }, [x, y])\n\n  return (\n    <>\n      <div ref={containerRef} />\n      <AnimatePresence>\n        {isActive && (\n          <motion.div\n            className=\"pointer-events-none fixed z-50 transform-[translate(-50%,-50%)]\"\n            style={{\n              top: y,\n              left: x,\n              ...style,\n            }}\n            initial={{\n              scale: 0,\n              opacity: 0,\n            }}\n            animate={{\n              scale: 1,\n              opacity: 1,\n            }}\n            exit={{\n              scale: 0,\n              opacity: 0,\n            }}\n            {...props}\n          >\n            {children || (\n              <svg\n                stroke=\"currentColor\"\n                fill=\"currentColor\"\n                strokeWidth=\"1\"\n                viewBox=\"0 0 16 16\"\n                height=\"24\"\n                width=\"24\"\n                xmlns=\"http://www.w3.org/2000/svg\"\n                className={cn(\n                  \"rotate-[-70deg] stroke-white text-black\",\n                  className\n                )}\n              >\n                <path d=\"M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z\" />\n              </svg>\n            )}\n          </motion.div>\n        )}\n      </AnimatePresence>\n    </>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "pointer-demo-1": {
+      "path": "examples/pointer-demo-1.tsx",
+      "filename": "pointer-demo-1.tsx",
+      "content": "\"use client\"\n\nimport { motion } from \"motion/react\"\n\nimport { Pointer } from \"@/components/chilun/pointer\"\n\nexport default function PointerDemo1() {\n  return (\n    <div className=\"grid grid-cols-1 gap-6 md:grid-cols-2 md:grid-rows-2\">\n      <div className=\"border-border rounded-lg border p-4\">\n        <div className=\"relative flex h-40 flex-col items-center justify-center\">\n          <h3 className=\"text-xl font-semibold\">Animated Pointer</h3>\n          <p className=\"text-muted-foreground text-sm\">Animated pointer</p>\n        </div>\n        <Pointer>\n          <motion.div\n            animate={{\n              scale: [0.8, 1, 0.8],\n              rotate: [0, 5, -5, 0],\n            }}\n            transition={{\n              duration: 1.5,\n              repeat: Infinity,\n              ease: \"easeInOut\",\n            }}\n          >\n            <svg\n              width=\"40\"\n              height=\"40\"\n              viewBox=\"0 0 40 40\"\n              fill=\"none\"\n              xmlns=\"http://www.w3.org/2000/svg\"\n              className=\"text-pink-600\"\n            >\n              <motion.path\n                d=\"M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z\"\n                fill=\"currentColor\"\n                animate={{ scale: [1, 1.2, 1] }}\n                transition={{\n                  duration: 0.8,\n                  repeat: Infinity,\n                  ease: \"easeInOut\",\n                }}\n              />\n            </svg>\n          </motion.div>\n        </Pointer>\n      </div>\n\n      <div className=\"border-border rounded-lg border p-4\">\n        <div className=\"relative flex h-40 flex-col items-center justify-center\">\n          <h3 className=\"text-xl font-semibold\">Colored Pointer</h3>\n          <p className=\"text-muted-foreground text-sm\">\n            A custom pointer with different color\n          </p>\n        </div>\n        <Pointer className=\"fill-blue-500\" />\n      </div>\n\n      <div className=\"border-border rounded-lg border p-4\">\n        <div className=\"relative flex h-40 flex-col items-center justify-center\">\n          <h3 className=\"text-xl font-semibold\">Custom Shape</h3>\n          <p className=\"text-muted-foreground text-sm\">\n            A pointer with a custom SVG shape\n          </p>\n        </div>\n        <Pointer>\n          <svg\n            width=\"24\"\n            height=\"24\"\n            viewBox=\"0 0 24 24\"\n            fill=\"none\"\n            xmlns=\"http://www.w3.org/2000/svg\"\n          >\n            <circle cx=\"12\" cy=\"12\" r=\"10\" className=\"fill-purple-500\" />\n            <circle cx=\"12\" cy=\"12\" r=\"5\" className=\"fill-white\" />\n          </svg>\n        </Pointer>\n      </div>\n\n      <div className=\"border-border rounded-lg border p-4\">\n        <div className=\"relative flex h-40 flex-col items-center justify-center\">\n          <h3 className=\"text-xl font-semibold\">Emoji Pointer</h3>\n          <p className=\"text-muted-foreground text-sm\">\n            Using an emoji as a custom pointer\n          </p>\n        </div>\n        <Pointer>\n          <div className=\"text-2xl\">👆</div>\n        </Pointer>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Pointer",
+      "props": [
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "style",
+          "type": "MotionStyle",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode | MotionValueNumber | MotionValueString",
+          "required": false,
+          "description": "Content rendered inside the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「自定义悬浮指针（Pointer）」组件：在指定区域内替换默认光标的灵动自定义跟随指针。\n\n### 核心机制\n1. 基于 `motion/react`（`useMotionValue`, `AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `children?: ReactNode | MotionValueNumber | MotionValueString` — 内部渲染内容\n\n### 交付要求\n输出完整可直接运行的 `pointer.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「自定义悬浮指针（Pointer）」：在指定区域内替换默认光标的灵动自定义跟随指针。 核心做法：基于 `motion/react`（`useMotionValue`, `AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Pointer\" (Pointer) component in React + TypeScript + Tailwind CSS + motion/react: A pointer effect component\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useMotionValue`, `AnimatePresence`).\n2. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n\n### Key Props\n- `className?: string` — Additional CSS classes for the component.\n- `children?: ReactNode | MotionValueNumber | MotionValueString` — Content rendered inside the component.\n\n### Delivery\nProvide complete drop-in `pointer.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

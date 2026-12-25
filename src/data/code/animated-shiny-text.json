@@ -1,0 +1,49 @@
+{
+  "name": "animated-shiny-text",
+  "files": [
+    {
+      "path": "components/chilun/animated-shiny-text.tsx",
+      "filename": "animated-shiny-text.tsx",
+      "content": "import {\n  type ComponentPropsWithoutRef,\n  type CSSProperties,\n  type FC,\n} from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedShinyTextProps extends ComponentPropsWithoutRef<\"span\"> {\n  /** The width of the shimmer in pixels. */\n  shimmerWidth?: number\n}\n\nexport const AnimatedShinyText: FC<AnimatedShinyTextProps> = ({\n  children,\n  className,\n  shimmerWidth = 100,\n  ...props\n}) => {\n  return (\n    <span\n      style={\n        {\n          \"--shiny-width\": `${shimmerWidth}px`,\n        } as CSSProperties\n      }\n      className={cn(\n        \"mx-auto max-w-md text-neutral-600/70 dark:text-neutral-400/70\",\n\n        // Shine effect\n        \"animate-shiny-text bg-size-[var(--shiny-width)_100%] bg-clip-text bg-position-[0_0] bg-no-repeat [transition:background-position_1s_cubic-bezier(.6,.6,0,1)_infinite] motion-reduce:animate-none motion-reduce:bg-none\",\n\n        // Shine gradient\n        \"bg-linear-to-r from-transparent via-black/80 via-50% to-transparent dark:via-white/80\",\n\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "animated-shiny-text-demo": {
+      "path": "examples/animated-shiny-text-demo.tsx",
+      "filename": "animated-shiny-text-demo.tsx",
+      "content": "import { ArrowRightIcon } from \"@radix-ui/react-icons\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AnimatedShinyText } from \"@/components/chilun/animated-shiny-text\"\n\nexport default function AnimatedShinyTextDemo() {\n  return (\n    <div className=\"z-10 flex min-h-64 items-center justify-center\">\n      <div\n        className={cn(\n          \"group rounded-full border border-black/5 bg-neutral-100 text-base text-white transition-all ease-in hover:cursor-pointer hover:bg-neutral-200 dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-800\"\n        )}\n      >\n        <AnimatedShinyText className=\"inline-flex items-center justify-center px-4 py-1 transition ease-out hover:text-neutral-600 hover:duration-300 hover:dark:text-neutral-400\">\n          <span>✨ Introducing Chilun</span>\n          <ArrowRightIcon className=\"ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5\" />\n        </AnimatedShinyText>\n      </div>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-shiny-text: shiny-text 8s infinite;\n}\n\n@keyframes shiny-text {\n  0%, 90%, 100% {\n    background-position: calc(-100% - var(--shiny-width)) 0;\n  }\n  30%, 60% {\n    background-position: calc(100% + var(--shiny-width)) 0;\n  }\n}",
+  "props": [
+    {
+      "exportName": "AnimatedShinyText",
+      "props": [
+        {
+          "name": "shimmerWidth",
+          "type": "number",
+          "required": false,
+          "description": "The width of the shimmer in pixels.",
+          "default": "100"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「流光闪烁文字（AnimatedShinyText）」组件：一道高光束周期性扫过文字表面的微光提示效果。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `shimmerWidth?: number`（默认 `100`）\n- `className?: string` — 自定义容器类名\n- `children?: ReactNode` — 内部渲染内容\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-shiny-text: shiny-text 8s infinite;\n}\n\n@keyframes shiny-text {\n  0%, 90%, 100% {\n    background-position: calc(-100% - var(--shiny-width)) 0;\n  }\n  30%, 60% {\n    background-position: calc(100% + var(--shiny-width)) 0;\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `animated-shiny-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「流光闪烁文字（AnimatedShinyText）」：一道高光束周期性扫过文字表面的微光提示效果。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Animated Shiny Text\" (AnimatedShinyText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing text with a shimmering light effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `shimmerWidth?: number` (default: `100`) — The width of the shimmer in pixels.\n- `className?: string` — Additional CSS classes for the component.\n- `children?: ReactNode` — Content rendered inside the component.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-shiny-text: shiny-text 8s infinite;\n}\n\n@keyframes shiny-text {\n  0%, 90%, 100% {\n    background-position: calc(-100% - var(--shiny-width)) 0;\n  }\n  30%, 60% {\n    background-position: calc(100% + var(--shiny-width)) 0;\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `animated-shiny-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

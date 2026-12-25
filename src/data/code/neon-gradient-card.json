@@ -1,0 +1,69 @@
+{
+  "name": "neon-gradient-card",
+  "files": [
+    {
+      "path": "components/chilun/neon-gradient-card.tsx",
+      "filename": "neon-gradient-card.tsx",
+      "content": "\"use client\"\n\nimport {\n  useEffect,\n  useRef,\n  useState,\n  type CSSProperties,\n  type ReactElement,\n  type ReactNode,\n} from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface NeonColorsProps {\n  firstColor: string\n  secondColor: string\n}\n\ninterface NeonGradientCardProps extends React.HTMLAttributes<HTMLDivElement> {\n  /** Reserved for compatibility. This prop does not change the rendered element. */\n  as?: ReactElement\n  /** Additional CSS classes for the card. */\n  className?: string\n\n  /** Content rendered inside the card. */\n  children?: ReactNode\n\n  /** Border width in pixels. */\n  borderSize?: number\n\n  /** Corner radius in pixels. */\n  borderRadius?: number\n\n  /** Start and end colors of the gradient. */\n  neonColors?: NeonColorsProps\n}\n\nexport const NeonGradientCard: React.FC<NeonGradientCardProps> = ({\n  className,\n  children,\n  borderSize = 2,\n  borderRadius = 20,\n  neonColors = {\n    firstColor: \"#ff00aa\",\n    secondColor: \"#00FFF1\",\n  },\n  ...props\n}) => {\n  const containerRef = useRef<HTMLDivElement>(null)\n  const [dimensions, setDimensions] = useState({ width: 0, height: 0 })\n\n  useEffect(() => {\n    const updateDimensions = () => {\n      if (containerRef.current) {\n        const { offsetWidth, offsetHeight } = containerRef.current\n        setDimensions({ width: offsetWidth, height: offsetHeight })\n      }\n    }\n\n    updateDimensions()\n    window.addEventListener(\"resize\", updateDimensions)\n\n    return () => {\n      window.removeEventListener(\"resize\", updateDimensions)\n    }\n  }, [])\n\n  useEffect(() => {\n    if (containerRef.current) {\n      const { offsetWidth, offsetHeight } = containerRef.current\n      setDimensions({ width: offsetWidth, height: offsetHeight })\n    }\n  }, [children])\n\n  return (\n    <div\n      ref={containerRef}\n      style={\n        {\n          \"--border-size\": `${borderSize}px`,\n          \"--border-radius\": `${borderRadius}px`,\n          \"--neon-first-color\": neonColors.firstColor,\n          \"--neon-second-color\": neonColors.secondColor,\n          \"--card-width\": `${dimensions.width}px`,\n          \"--card-height\": `${dimensions.height}px`,\n          \"--card-content-radius\": `${borderRadius - borderSize}px`,\n          \"--pseudo-element-background-image\": `linear-gradient(0deg, ${neonColors.firstColor}, ${neonColors.secondColor})`,\n          \"--pseudo-element-width\": `${dimensions.width + borderSize * 2}px`,\n          \"--pseudo-element-height\": `${dimensions.height + borderSize * 2}px`,\n          \"--after-blur\": `${dimensions.width / 3}px`,\n        } as CSSProperties\n      }\n      className={cn(\n        \"relative z-10 size-full rounded-(--border-radius)\",\n        className\n      )}\n      {...props}\n    >\n      <div\n        className={cn(\n          \"relative size-full min-h-[inherit] rounded-(--card-content-radius) bg-gray-100 p-6\",\n          \"before:absolute before:-top-(--border-size) before:-left-(--border-size) before:-z-10 before:block\",\n          \"before:h-(--pseudo-element-height) before:w-(--pseudo-element-width) before:rounded-(--border-radius) before:content-['']\",\n          \"before:bg-[linear-gradient(0deg,var(--neon-first-color),var(--neon-second-color))] before:bg-size-[100%_200%]\",\n          \"before:animate-background-position-spin motion-reduce:before:animate-none\",\n          \"after:absolute after:-top-(--border-size) after:-left-(--border-size) after:-z-10 after:block\",\n          \"after:h-(--pseudo-element-height) after:w-(--pseudo-element-width) after:rounded-(--border-radius) after:blur-(--after-blur) after:content-['']\",\n          \"after:bg-[linear-gradient(0deg,var(--neon-first-color),var(--neon-second-color))] after:bg-size-[100%_200%] after:opacity-80\",\n          \"after:animate-background-position-spin motion-reduce:after:animate-none\",\n          \"dark:bg-neutral-900\",\n          \"wrap-break-word\"\n        )}\n      >\n        {children}\n      </div>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "neon-gradient-card-demo": {
+      "path": "examples/neon-gradient-card-demo.tsx",
+      "filename": "neon-gradient-card-demo.tsx",
+      "content": "import { NeonGradientCard } from \"@/components/chilun/neon-gradient-card\"\n\nexport default function NeonGradientCardDemo() {\n  return (\n    <NeonGradientCard className=\"max-w-sm items-center justify-center text-center\">\n      <span className=\"pointer-events-none z-10 h-full bg-linear-to-br from-[#ff2975] from-35% to-[#00FFF1] bg-clip-text text-center text-3xl leading-none font-bold tracking-tighter text-balance whitespace-pre-wrap text-transparent md:text-5xl xl:text-6xl dark:drop-shadow-[0_5px_5px_rgba(0,0,0,0.8)]\">\n        Neon Gradient Card\n      </span>\n    </NeonGradientCard>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-background-position-spin: background-position-spin 3000ms infinite alternate;\n}\n\n@keyframes background-position-spin {\n  0% {\n    background-position: top center;\n  }\n  100% {\n    background-position: bottom center;\n  }\n}",
+  "props": [
+    {
+      "exportName": "NeonGradientCard",
+      "props": [
+        {
+          "name": "as",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+          "required": false,
+          "description": "Reserved for compatibility. This prop does not change the rendered element."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the card."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the card."
+        },
+        {
+          "name": "borderSize",
+          "type": "number",
+          "required": false,
+          "description": "Border width in pixels.",
+          "default": "2"
+        },
+        {
+          "name": "borderRadius",
+          "type": "number",
+          "required": false,
+          "description": "Corner radius in pixels.",
+          "default": "20"
+        },
+        {
+          "name": "neonColors",
+          "type": "NeonColorsProps",
+          "required": false,
+          "description": "Start and end colors of the gradient.",
+          "default": "{ firstColor: \"#ff00aa\", secondColor: \"#00FFF1\", }"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「霓虹渐变发光卡片（NeonGradientCard）」组件：外围散发流动双色霓虹光晕的炫酷聚焦卡片。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `as?: ReactElement<unknown, string | JSXElementConstructor<any>>`\n- `className?: string` — 自定义容器类名\n- `children?: ReactNode` — 内部渲染内容\n- `borderSize?: number`（默认 `2`）\n- `borderRadius?: number`（默认 `20`）\n- `neonColors?: NeonColorsProps`（默认 `{ firstColor: \"#ff00aa\", secondColor: \"#00FFF1\", }`）\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-background-position-spin: background-position-spin 3000ms infinite alternate;\n}\n\n@keyframes background-position-spin {\n  0% {\n    background-position: top center;\n  }\n  100% {\n    background-position: bottom center;\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `neon-gradient-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「霓虹渐变发光卡片（NeonGradientCard）」：外围散发流动双色霓虹光晕的炫酷聚焦卡片。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Neon Gradient Card\" (NeonGradientCard) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A beautiful neon card effect.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `as?: ReactElement<unknown, string | JSXElementConstructor<any>>` — Reserved for compatibility. This prop does not change the rendered element.\n- `className?: string` — Additional CSS classes for the card.\n- `children?: ReactNode` — Content rendered inside the card.\n- `borderSize?: number` (default: `2`) — Border width in pixels.\n- `borderRadius?: number` (default: `20`) — Corner radius in pixels.\n- `neonColors?: NeonColorsProps` (default: `{ firstColor: \"#ff00aa\", secondColor: \"#00FFF1\", }`) — Start and end colors of the gradient.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-background-position-spin: background-position-spin 3000ms infinite alternate;\n}\n\n@keyframes background-position-spin {\n  0% {\n    background-position: top center;\n  }\n  100% {\n    background-position: bottom center;\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `neon-gradient-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

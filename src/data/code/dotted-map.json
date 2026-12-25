@@ -1,0 +1,127 @@
+{
+  "name": "dotted-map",
+  "files": [
+    {
+      "path": "components/chilun/dotted-map.tsx",
+      "filename": "dotted-map.tsx",
+      "content": "import * as React from \"react\"\nimport { createMap } from \"svg-dotted-map\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface Marker {\n  lat: number\n  lng: number\n  size?: number\n  pulse?: boolean\n}\n\n/** addMarkers returns markers with lat/lng removed; only x, y and other props (e.g. size) remain */\ntype MapMarker<M extends Marker> = Omit<M, \"lat\" | \"lng\"> & {\n  x: number\n  y: number\n}\n\nexport interface DottedMapProps<\n  M extends Marker = Marker,\n> extends React.SVGProps<SVGSVGElement> {\n  /** Width of the SVG map. */\n  width?: number\n  /** Height of the SVG map. */\n  height?: number\n  /** Number of sample points for map generation. */\n  mapSamples?: number\n  /** Array of markers to display on the map. */\n  markers?: M[]\n  /** Color of the map dots (uses currentColor if not set). */\n  dotColor?: string\n  /** Color of the markers. */\n  markerColor?: string\n  /** Radius of the map dots. */\n  dotRadius?: number\n  /** Whether to stagger dots in alternating rows for visual effect. */\n  stagger?: boolean\n  /** Enables built-in pulse animation for markers. */\n  pulse?: boolean\n\n  /** Custom render function for marker overlays. */\n  renderMarkerOverlay?: (args: {\n    marker: MapMarker<M>\n    index: number\n    x: number\n    y: number\n    r: number\n  }) => React.ReactNode\n}\n\nexport function DottedMap<M extends Marker = Marker>({\n  width = 150,\n  height = 75,\n  mapSamples = 5000,\n  markers = [],\n  dotColor = \"currentColor\",\n  markerColor = \"#FF6900\",\n  dotRadius = 0.2,\n  stagger = true,\n  pulse = false,\n  renderMarkerOverlay,\n  className,\n  style,\n  ...svgProps\n}: DottedMapProps<M>) {\n  const { points, addMarkers } = React.useMemo(\n    () => createMap({ width, height, mapSamples }),\n    [width, height, mapSamples]\n  )\n  const processedMarkers = addMarkers(markers)\n\n  // Compute stagger helpers in a single, simple pass\n  const { xStep, yToRowIndex } = React.useMemo(() => {\n    const sorted = [...points].sort((a, b) => a.y - b.y || a.x - b.x)\n    const rowMap = new Map<number, number>()\n    let step = 0\n    let prevY = Number.NaN\n    let prevXInRow = Number.NaN\n\n    for (const p of sorted) {\n      if (p.y !== prevY) {\n        // new row\n        prevY = p.y\n        prevXInRow = Number.NaN\n        if (!rowMap.has(p.y)) rowMap.set(p.y, rowMap.size)\n      }\n      if (!Number.isNaN(prevXInRow)) {\n        const delta = p.x - prevXInRow\n        if (delta > 0) step = step === 0 ? delta : Math.min(step, delta)\n      }\n      prevXInRow = p.x\n    }\n\n    return { xStep: step || 1, yToRowIndex: rowMap }\n  }, [points])\n\n  return (\n    <svg\n      viewBox={`0 0 ${width} ${height}`}\n      className={cn(\"text-gray-500 dark:text-gray-500\", className)}\n      style={{ width: \"100%\", height: \"100%\", ...style }}\n      {...svgProps}\n    >\n      {points.map((point, index) => {\n        const rowIndex = yToRowIndex.get(point.y) ?? 0\n        const offsetX = stagger && rowIndex % 2 === 1 ? xStep / 2 : 0\n        return (\n          <circle\n            cx={point.x + offsetX}\n            cy={point.y}\n            r={dotRadius}\n            fill={dotColor}\n            key={`${point.x}-${point.y}-${index}`}\n          />\n        )\n      })}\n\n      {processedMarkers.map((marker, index) => {\n        const rowIndex = yToRowIndex.get(marker.y) ?? 0\n        const offsetX = stagger && rowIndex % 2 === 1 ? xStep / 2 : 0\n\n        const x = marker.x + offsetX\n        const y = marker.y\n        const r = marker.size ?? dotRadius\n        const shouldPulse = pulse\n          ? marker.pulse !== false\n          : marker.pulse === true\n        const pulseTo = r * 2.8\n\n        return (\n          <g key={`${marker.x}-${marker.y}-${index}`}>\n            <circle cx={x} cy={y} r={r} fill={markerColor} />\n\n            {shouldPulse ? (\n              <g pointerEvents=\"none\">\n                <circle\n                  cx={x}\n                  cy={y}\n                  r={r}\n                  fill=\"none\"\n                  stroke={markerColor}\n                  strokeOpacity={1}\n                  strokeWidth={0.35}\n                >\n                  <animate\n                    attributeName=\"r\"\n                    values={`${r};${pulseTo}`}\n                    dur=\"1.4s\"\n                    repeatCount=\"indefinite\"\n                  />\n                  <animate\n                    attributeName=\"opacity\"\n                    values=\"1;0\"\n                    dur=\"1.4s\"\n                    repeatCount=\"indefinite\"\n                  />\n                </circle>\n                <circle\n                  cx={x}\n                  cy={y}\n                  r={r}\n                  fill=\"none\"\n                  stroke={markerColor}\n                  strokeOpacity={0.9}\n                  strokeWidth={0.3}\n                >\n                  <animate\n                    attributeName=\"r\"\n                    values={`${r};${pulseTo}`}\n                    dur=\"1.4s\"\n                    begin=\"0.7s\"\n                    repeatCount=\"indefinite\"\n                  />\n                  <animate\n                    attributeName=\"opacity\"\n                    values=\"0.9;0\"\n                    dur=\"1.4s\"\n                    begin=\"0.7s\"\n                    repeatCount=\"indefinite\"\n                  />\n                </circle>\n              </g>\n            ) : null}\n\n            {renderMarkerOverlay?.({\n              marker: { ...marker, x, y },\n              index,\n              x,\n              y,\n              r,\n            })}\n          </g>\n        )\n      })}\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "dotted-map-demo": {
+      "path": "examples/dotted-map-demo.tsx",
+      "filename": "dotted-map-demo.tsx",
+      "content": "import * as React from \"react\"\nimport type { TCountryCode } from \"countries-list\"\n\nimport { DottedMap } from \"@/components/chilun/dotted-map\"\nimport type { Marker } from \"@/components/chilun/dotted-map\"\n\ntype CountryCode = Lowercase<TCountryCode>\n\ntype MyMarker = Marker & {\n  overlay: {\n    countryCode: CountryCode\n    label: string\n  }\n}\n\nconst markers: MyMarker[] = [\n  {\n    lat: 37.5665,\n    lng: 126.978,\n    size: 2.8,\n    overlay: { countryCode: \"kr\", label: \"Seoul\" },\n  },\n  {\n    lat: 40.7128,\n    lng: -74.006,\n    size: 2.8,\n    overlay: { countryCode: \"us\", label: \"NYC\" },\n  },\n]\n\nexport default function Component() {\n  const id = React.useId()\n  return (\n    <div className=\"relative h-[500px] w-full overflow-hidden rounded-lg border\">\n      <div className=\"to-background absolute inset-0 bg-radial from-transparent to-200%\" />\n      <DottedMap<MyMarker>\n        markers={markers}\n        renderMarkerOverlay={({ marker, x, y, r, index }) => {\n          const { countryCode, label } = marker.overlay\n          const href = `https://flagcdn.com/w80/${countryCode}.webp` // FlagCDN  [oai_citation:7‡Flagpedia](https://flagpedia.net/download/api)\n\n          const clipId = `${id}-flag-clip-${index}`.replace(/:/g, \"-\")\n          const imgR = r * 0.75\n\n          const fontSize = r * 0.9\n          const pillH = r * 1.5\n          const pillW = label.length * (fontSize * 0.62) + r * 1.4\n          const pillX = x + r + r * 0.6\n          const pillY = y - pillH / 2\n\n          return (\n            <g style={{ pointerEvents: \"none\" }}>\n              <clipPath id={clipId}>\n                <circle cx={x} cy={y} r={imgR} />\n              </clipPath>\n\n              <image\n                href={href}\n                x={x - imgR}\n                y={y - imgR}\n                width={imgR * 2}\n                height={imgR * 2}\n                preserveAspectRatio=\"xMidYMid slice\"\n                clipPath={`url(#${clipId})`}\n              />\n\n              <rect\n                x={pillX}\n                y={pillY}\n                width={pillW}\n                height={pillH}\n                rx={pillH / 2}\n                fill=\"rgba(0,0,0,0.55)\"\n              />\n              <text\n                x={pillX + r * 0.7}\n                y={y + fontSize * 0.35}\n                fontSize={fontSize}\n                fill=\"white\"\n              >\n                {label}\n              </text>\n            </g>\n          )\n        }}\n      />\n    </div>\n  )\n}\n"
+    },
+    "dotted-map-demo-2": {
+      "path": "examples/dotted-map-demo-2.tsx",
+      "filename": "dotted-map-demo-2.tsx",
+      "content": "import { DottedMap } from \"@/components/chilun/dotted-map\"\n\nexport default function Component() {\n  return (\n    <div className=\"relative h-[500px] w-full overflow-hidden rounded-lg border\">\n      <DottedMap dotRadius={0.1} />\n    </div>\n  )\n}\n"
+    },
+    "dotted-map-demo-3": {
+      "path": "examples/dotted-map-demo-3.tsx",
+      "filename": "dotted-map-demo-3.tsx",
+      "content": "import { DottedMap } from \"@/components/chilun/dotted-map\"\nimport type { Marker } from \"@/components/chilun/dotted-map\"\n\nconst markers: Marker[] = [\n  {\n    lat: 37.5665,\n    lng: 126.978,\n    size: 0.3,\n  },\n  {\n    lat: 40.7128,\n    lng: -74.006,\n    size: 0.3,\n    pulse: false,\n  },\n]\n\nexport default function Component() {\n  return (\n    <div className=\"relative h-[500px] w-full overflow-hidden rounded-lg border\">\n      <div className=\"to-background absolute inset-0 bg-radial from-transparent to-200%\" />\n      <DottedMap markers={markers} pulse />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "DottedMap",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "description": "Width of the SVG map.",
+          "default": "150"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "description": "Height of the SVG map.",
+          "default": "75"
+        },
+        {
+          "name": "mapSamples",
+          "type": "number",
+          "required": false,
+          "description": "Number of sample points for map generation.",
+          "default": "5000"
+        },
+        {
+          "name": "markers",
+          "type": "M[]",
+          "required": false,
+          "description": "Array of markers to display on the map.",
+          "default": "[]"
+        },
+        {
+          "name": "dotColor",
+          "type": "string",
+          "required": false,
+          "description": "Color of the map dots (uses currentColor if not set).",
+          "default": "\"currentColor\""
+        },
+        {
+          "name": "markerColor",
+          "type": "string",
+          "required": false,
+          "description": "Color of the markers.",
+          "default": "\"#FF6900\""
+        },
+        {
+          "name": "dotRadius",
+          "type": "number",
+          "required": false,
+          "description": "Radius of the map dots.",
+          "default": "0.2"
+        },
+        {
+          "name": "stagger",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to stagger dots in alternating rows for visual effect.",
+          "default": "true"
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false,
+          "description": "Enables built-in pulse animation for markers.",
+          "default": "false"
+        },
+        {
+          "name": "renderMarkerOverlay",
+          "type": "((args: { marker: MapMarker<M>; index: number; x: number; y: number; r: number; }) => React.ReactNode)",
+          "required": false,
+          "description": "Custom render function for marker overlays."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<SVGSVGElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + svg-dotted-map 实现「点阵世界地图（DottedMap）」组件：支持自定义地标标记点的简约 SVG 点阵世界地图。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `width?: number`（默认 `150`） — 宽度\n- `height?: number`（默认 `75`） — 高度\n- `mapSamples?: number`（默认 `5000`）\n- `markers?: M[]`（默认 `[]`）\n- `dotColor?: string`（默认 `\"currentColor\"`）\n- `markerColor?: string`（默认 `\"#FF6900\"`）\n- `dotRadius?: number`（默认 `0.2`）\n- `stagger?: boolean`（默认 `true`）\n\n### 交付要求\n输出完整可直接运行的 `dotted-map.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + svg-dotted-map 实现「点阵世界地图（DottedMap）」：支持自定义地标标记点的简约 SVG 点阵世界地图。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Dotted Map\" (DottedMap) component in React + TypeScript + Tailwind CSS + svg-dotted-map: A dotted map.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `width?: number` (default: `150`) — Width of the SVG map.\n- `height?: number` (default: `75`) — Height of the SVG map.\n- `mapSamples?: number` (default: `5000`) — Number of sample points for map generation.\n- `markers?: M[]` (default: `[]`) — Array of markers to display on the map.\n- `dotColor?: string` (default: `\"currentColor\"`) — Color of the map dots (uses currentColor if not set).\n- `markerColor?: string` (default: `\"#FF6900\"`) — Color of the markers.\n- `dotRadius?: number` (default: `0.2`) — Radius of the map dots.\n- `stagger?: boolean` (default: `true`) — Whether to stagger dots in alternating rows for visual effect.\n\n### Delivery\nProvide complete drop-in `dotted-map.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

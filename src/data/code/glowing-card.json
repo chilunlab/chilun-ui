@@ -1,0 +1,24 @@
+{
+  "name": "glowing-card",
+  "files": [
+    {
+      "path": "components/chilun/glowing-card.tsx",
+      "filename": "glowing-card.tsx",
+      "content": "import type React from \"react\";\r\n\r\nimport { cn } from \"@/lib/utils\";\r\n\r\ninterface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  /**\r\n   * Starting gradient color.\r\n   */\r\n  fromColor?: string;\r\n  /**\r\n   * Middle gradient color.\r\n   */\r\n  viaColor?: string;\r\n  /**\r\n   * Ending gradient color.\r\n   */\r\n  toColor?: string;\r\n}\r\n\r\nexport default function GlowingCard({\r\n  fromColor = \"#4158D0\",\r\n  viaColor = \"#C850C0\",\r\n  toColor = \"#FFCC70\",\r\n  className,\r\n  ...props\r\n}: GlowCardProps) {\r\n  const gradient = `linear-gradient(to right, ${fromColor}, ${viaColor}, ${toColor})`;\r\n\r\n  return (\r\n    <div\r\n      className={cn(\r\n        \"aspect-[3/4] w-72 rounded-4xl [corner-shape:squircle] p-0.5 shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_1px_1px_rgb(0_0_0/0.03),0_4px_8px_-2px_rgb(0_0_0/0.05),0_16px_32px_-12px_rgb(0_0_0/0.12)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.08),0_16px_32px_-12px_rgb(0_0_0/0.6)] transition-[box-shadow,filter] duration-500 ease-in-out hover:shadow-glow hover:brightness-150\",\r\n        className,\r\n      )}\r\n      style={{ backgroundImage: gradient }}\r\n      {...props}\r\n    >\r\n      <div className=\"relative h-full overflow-hidden rounded-[30px] [corner-shape:squircle]\">\r\n        <div\r\n          aria-hidden\r\n          className=\"blur-20 pointer-events-none absolute inset-0 rounded-[30px] [corner-shape:squircle] transition-[filter] duration-500 ease-in-out\"\r\n          style={{ backgroundImage: gradient }}\r\n        />\r\n        <div className=\"relative flex h-full flex-col gap-2 bg-blue-950 p-6\">\r\n          <div className=\"text-lg font-semibold leading-tight text-white\">Glowing</div>\r\n          <div className=\"flex-1 text-[15px] text-white/80\">\r\n            A glowing card is a card that glows.\r\n          </div>\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "glowing-card-demo": {
+      "path": "examples/glowing-card-demo.tsx",
+      "filename": "glowing-card-demo.tsx",
+      "content": "import GlowingCard from \"@/components/chilun/glowing-card\"\n\nexport default function GlowingCardDemo() {\n  return <GlowingCard fromColor=\"#6366f1\" viaColor=\"#ec4899\" toColor=\"#10b981\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「流光幻彩边框卡片（GlowingCard）」组件：三色柔和渐变外发光边框包裹的现代深色卡片容器。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `fromColor?: string`（默认 `\"#4158D0\"`）\n- `viaColor?: string`（默认 `\"#C850C0\"`）\n- `toColor?: string`（默认 `\"#FFCC70\"`）\n\n### 交付要求\n输出完整可直接运行的 `glowing-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「流光幻彩边框卡片（GlowingCard）」：三色柔和渐变外发光边框包裹的现代深色卡片容器。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Glowing Card\" (GlowingCard) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Dark showcase card wrapped in a soft tri-color animated outer gradient glow.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `fromColor?: string` (default: `\"#4158D0\"`)\n- `viaColor?: string` (default: `\"#C850C0\"`)\n- `toColor?: string` (default: `\"#FFCC70\"`)\n\n### Delivery\nProvide complete drop-in `glowing-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

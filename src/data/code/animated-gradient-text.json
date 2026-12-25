@@ -1,0 +1,68 @@
+{
+  "name": "animated-gradient-text",
+  "files": [
+    {
+      "path": "components/chilun/animated-gradient-text.tsx",
+      "filename": "animated-gradient-text.tsx",
+      "content": "import { type ComponentPropsWithoutRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedGradientTextProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** The speed of the gradient animation. */\n  speed?: number\n  /** The starting color of the gradient. */\n  colorFrom?: string\n  /** The ending color of the gradient. */\n  colorTo?: string\n}\n\nexport function AnimatedGradientText({\n  children,\n  className,\n  speed = 1,\n  colorFrom = \"#ffaa40\",\n  colorTo = \"#9c40ff\",\n  ...props\n}: AnimatedGradientTextProps) {\n  return (\n    <span\n      style={\n        {\n          \"--bg-size\": `${speed * 300}%`,\n          \"--color-from\": colorFrom,\n          \"--color-to\": colorTo,\n        } as React.CSSProperties\n      }\n      className={cn(\n        `animate-gradient inline bg-linear-to-r from-(--color-from) via-(--color-to) to-(--color-from) bg-size-[var(--bg-size)_100%] bg-clip-text text-transparent motion-reduce:animate-none`,\n        className\n      )}\n      {...props}\n    >\n      {children}\n    </span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "animated-gradient-text-demo": {
+      "path": "examples/animated-gradient-text-demo.tsx",
+      "filename": "animated-gradient-text-demo.tsx",
+      "content": "import { ChevronRight } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { AnimatedGradientText } from \"@/components/chilun/animated-gradient-text\"\n\nexport default function AnimatedGradientTextDemo() {\n  return (\n    <div className=\"group relative mx-auto flex items-center justify-center rounded-full px-4 py-1.5 shadow-[inset_0_-8px_10px_#8fdfff1f] transition-shadow duration-500 ease-out hover:shadow-[inset_0_-5px_10px_#8fdfff3f]\">\n      <span\n        className={cn(\n          \"animate-gradient absolute inset-0 block h-full w-full rounded-[inherit] bg-gradient-to-r from-[#ffaa40]/50 via-[#9c40ff]/50 to-[#ffaa40]/50 bg-[length:300%_100%] p-[1px]\"\n        )}\n        style={{\n          WebkitMask:\n            \"linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)\",\n          WebkitMaskComposite: \"destination-out\",\n          mask: \"linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)\",\n          maskComposite: \"subtract\",\n          WebkitClipPath: \"padding-box\",\n        }}\n      />\n      🎉 <hr className=\"mx-2 h-4 w-px shrink-0 bg-neutral-500\" />\n      <AnimatedGradientText className=\"text-sm font-medium\">\n        Introducing Chilun\n      </AnimatedGradientText>\n      <ChevronRight className=\"ml-1 size-4 stroke-neutral-500 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5\" />\n    </div>\n  )\n}\n"
+    },
+    "animated-gradient-text-demo-2": {
+      "path": "examples/animated-gradient-text-demo-2.tsx",
+      "filename": "animated-gradient-text-demo-2.tsx",
+      "content": "import { AnimatedGradientText } from \"@/components/chilun/animated-gradient-text\"\n\nexport default function AnimatedGradientTextDemo() {\n  return (\n    <AnimatedGradientText\n      speed={2}\n      colorFrom=\"#4ade80\"\n      colorTo=\"#06b6d4\"\n      className=\"text-4xl font-semibold tracking-tight\"\n    >\n      Fast Gradient\n    </AnimatedGradientText>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "@theme inline {\n  --animate-gradient: gradient 8s linear infinite;\n}\n\n@keyframes gradient {\n  to {\n    background-position: var(--bg-size, 300%) 0;\n  }\n}",
+  "props": [
+    {
+      "exportName": "AnimatedGradientText",
+      "props": [
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "description": "The speed of the gradient animation.",
+          "default": "1"
+        },
+        {
+          "name": "colorFrom",
+          "type": "string",
+          "required": false,
+          "description": "The starting color of the gradient.",
+          "default": "\"#ffaa40\""
+        },
+        {
+          "name": "colorTo",
+          "type": "string",
+          "required": false,
+          "description": "The ending color of the gradient.",
+          "default": "\"#9c40ff\""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「动态渐变文字（AnimatedGradientText）」组件：平滑循环流动的彩色线性渐变标题文字。\n\n### 核心机制\n1. 配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `speed?: number`（默认 `1`） — 动画速度倍率\n- `colorFrom?: string`（默认 `\"#ffaa40\"`） — 起始渐变色\n- `colorTo?: string`（默认 `\"#9c40ff\"`） — 结束渐变色\n- `className?: string` — 自定义容器类名\n- `children?: ReactNode` — 内部渲染内容\n\n### 配套 CSS\n```css\n@theme inline {\n  --animate-gradient: gradient 8s linear infinite;\n}\n\n@keyframes gradient {\n  to {\n    background-position: var(--bg-size, 300%) 0;\n  }\n}\n```\n\n### 交付要求\n输出完整可直接运行的 `animated-gradient-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「动态渐变文字（AnimatedGradientText）」：平滑循环流动的彩色线性渐变标题文字。 核心做法：配合自定义 `@keyframes` 与 CSS 变量控制动效周期、间距或流光轨迹，无需额外重型动画依赖。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Animated Gradient Text\" (AnimatedGradientText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing text with animated gradient backgrounds.\n\n### Core Mechanics\n1. Pairs Tailwind utility classes with custom `@keyframes` / CSS custom properties for duration, gap, or gradient sweep control.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `speed?: number` (default: `1`) — The speed of the gradient animation.\n- `colorFrom?: string` (default: `\"#ffaa40\"`) — The starting color of the gradient.\n- `colorTo?: string` (default: `\"#9c40ff\"`) — The ending color of the gradient.\n- `className?: string` — Additional CSS classes for the component.\n- `children?: ReactNode` — Content rendered inside the component.\n\n### Companion CSS\n```css\n@theme inline {\n  --animate-gradient: gradient 8s linear infinite;\n}\n\n@keyframes gradient {\n  to {\n    background-position: var(--bg-size, 300%) 0;\n  }\n}\n```\n\n### Delivery\nProvide complete drop-in `animated-gradient-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

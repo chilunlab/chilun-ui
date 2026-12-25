@@ -1,0 +1,48 @@
+{
+  "name": "avatar-circles",
+  "files": [
+    {
+      "path": "components/chilun/avatar-circles.tsx",
+      "filename": "avatar-circles.tsx",
+      "content": "\"use client\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface Avatar {\n  imageUrl: string\n  profileUrl: string\n  alt?: string\n}\ninterface AvatarCirclesProps {\n  /** The class name to be applied to the component. */\n  className?: string\n  /** Extra count shown in the trailing `+N` circle when greater than `0`. */\n  numPeople?: number\n  /** List of avatars with image URL, profile URL, and optional alt. */\n  avatarUrls: Avatar[]\n}\n\nexport const AvatarCircles = ({\n  numPeople,\n  className,\n  avatarUrls,\n}: AvatarCirclesProps) => {\n  return (\n    <div className={cn(\"z-10 flex -space-x-4 rtl:space-x-reverse\", className)}>\n      {avatarUrls.map((url, index) => (\n        <a\n          key={`${url.profileUrl}-${url.imageUrl}-${index}`}\n          className=\"rounded-full\"\n          href={url.profileUrl}\n          target=\"_blank\"\n          rel=\"noopener noreferrer\"\n        >\n          <img\n            className=\"h-10 w-10 rounded-full border-2 border-white object-cover dark:border-gray-800\"\n            src={url.imageUrl}\n            width={40}\n            height={40}\n            alt={url.alt ?? `Avatar ${index + 1}`}\n          />\n        </a>\n      ))}\n      {(numPeople ?? 0) > 0 && (\n        <span className=\"flex h-10 w-10 items-center justify-center rounded-full border-2 border-white bg-black text-center text-xs font-medium text-white dark:border-gray-800 dark:bg-white dark:text-black\">\n          +{numPeople}\n        </span>\n      )}\n    </div>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "avatar-circles-demo": {
+      "path": "examples/avatar-circles-demo.tsx",
+      "filename": "avatar-circles-demo.tsx",
+      "content": "import { AvatarCircles } from \"@/components/chilun/avatar-circles\"\n\nconst avatars = [\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/16860528\",\n    profileUrl: \"#\",\n  },\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/20110627\",\n    profileUrl: \"#\",\n  },\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/106103625\",\n    profileUrl: \"#\",\n  },\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/59228569\",\n    profileUrl: \"#\",\n  },\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/59442788\",\n    profileUrl: \"#\",\n  },\n  {\n    imageUrl: \"https://avatars.githubusercontent.com/u/89768406\",\n    profileUrl: \"#\",\n  },\n]\n\nexport default function AvatarCirclesDemo() {\n  return <AvatarCircles numPeople={99} avatarUrls={avatars} />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "AvatarCircles",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "The class name to be applied to the component."
+        },
+        {
+          "name": "numPeople",
+          "type": "number",
+          "required": false,
+          "description": "Extra count shown in the trailing `+N` circle when greater than `0`."
+        },
+        {
+          "name": "avatarUrls",
+          "type": "Avatar[]",
+          "required": true,
+          "description": "List of avatars with image URL, profile URL, and optional alt."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「重叠头像组（AvatarCircles）」组件：带数量徽章和悬停层次感的圆形头像堆叠展示组件。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `numPeople?: number`\n- `avatarUrls: Avatar[]`\n\n### 交付要求\n输出完整可直接运行的 `avatar-circles.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「重叠头像组（AvatarCircles）」：带数量徽章和悬停层次感的圆形头像堆叠展示组件。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Avatar Circles\" (AvatarCircles) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing overlapping avatar circles.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string` — The class name to be applied to the component.\n- `numPeople?: number` — Extra count shown in the trailing `+N` circle when greater than `0`.\n- `avatarUrls: Avatar[]` — List of avatars with image URL, profile URL, and optional alt.\n\n### Delivery\nProvide complete drop-in `avatar-circles.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

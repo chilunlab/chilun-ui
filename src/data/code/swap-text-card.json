@@ -1,0 +1,24 @@
+{
+  "name": "swap-text-card",
+  "files": [
+    {
+      "path": "components/chilun/swap-text-card.tsx",
+      "filename": "swap-text-card.tsx",
+      "content": "interface FlipTextCardProps {\r\n  initialText: string;\r\n  finalText: string;\r\n}\r\n\r\n/**\r\n * The title rests at the bottom of the card. On hover or focus it slides up out of view and the\r\n * description slides up into the same place.\r\n */\r\nexport default function SwapTextCard({ initialText, finalText }: FlipTextCardProps) {\r\n  return (\r\n    <div\r\n      // biome-ignore lint/a11y/noNoninteractiveTabindex: the card reveals its description on focus too\r\n      tabIndex={0}\r\n      className=\"group/swap flex h-64 w-[420px] max-w-full flex-col justify-between rounded-4xl [corner-shape:squircle] bg-muted p-6 outline-none shadow-[0_0_0_1px_rgb(0_0_0/0.04),0_1px_1px_rgb(0_0_0/0.03),0_4px_8px_-2px_rgb(0_0_0/0.05),0_16px_32px_-12px_rgb(0_0_0/0.12)] focus-visible:ring-2 focus-visible:ring-[#ffcc00] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.08),inset_0_1px_0_rgb(255_255_255/0.08),0_16px_32px_-12px_rgb(0_0_0/0.6)]\"\r\n    >\r\n      <h5 className=\"text-[13px] font-medium uppercase tracking-wide text-muted-foreground\">\r\n        Chilun\r\n      </h5>\r\n      {/* A fixed window at the foot of the card: the title slides up out of it as the description\r\n          slides up into it. */}\r\n      <div className=\"h-32 overflow-hidden\">\r\n        <div className=\"flex flex-col transition-[translate] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/swap:-translate-y-32 group-focus-visible/swap:-translate-y-32 motion-reduce:transition-none\">\r\n          <p className=\"flex h-32 shrink-0 items-end text-lg font-semibold leading-tight text-foreground\">\r\n            {initialText}\r\n          </p>\r\n          <p className=\"flex h-32 shrink-0 items-end text-[15px] leading-snug text-muted-foreground\">\r\n            {finalText}\r\n          </p>\r\n        </div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "swap-text-card-demo": {
+      "path": "examples/swap-text-card-demo.tsx",
+      "filename": "swap-text-card-demo.tsx",
+      "content": "import SwapTextCard from \"@/components/chilun/swap-text-card\"\n\nexport default function SwapTextCardDemo() {\n  return <SwapTextCard initialText=\"Chilun UI 极简交互设计系统\" finalText=\"全量开源源码与大模型工程提示词，一键复制到 Cursor 即可复刻。\" />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「悬停翻转文案卡片（SwapTextCard）」组件：悬停时顶部标题与底部详情文案平滑上下切换的交互信息卡。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `initialText: string`\n- `finalText: string`\n\n### 交付要求\n输出完整可直接运行的 `swap-text-card.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「悬停翻转文案卡片（SwapTextCard）」：悬停时顶部标题与底部详情文案平滑上下切换的交互信息卡。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Swap Text Card\" (SwapTextCard) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Interactive info card that vertically swaps headline and detail text smoothly on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `initialText: string`\n- `finalText: string`\n\n### Delivery\nProvide complete drop-in `swap-text-card.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

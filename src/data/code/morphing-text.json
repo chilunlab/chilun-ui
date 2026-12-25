@@ -1,0 +1,42 @@
+{
+  "name": "morphing-text",
+  "files": [
+    {
+      "path": "components/chilun/morphing-text.tsx",
+      "filename": "morphing-text.tsx",
+      "content": "\"use client\"\n\nimport { useCallback, useEffect, useRef } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst morphTime = 1.5\nconst cooldownTime = 0.5\n\nconst useMorphingText = (texts: string[]) => {\n  const textIndexRef = useRef(0)\n  const morphRef = useRef(0)\n  const cooldownRef = useRef(0)\n  const timeRef = useRef(new Date())\n\n  const text1Ref = useRef<HTMLSpanElement>(null)\n  const text2Ref = useRef<HTMLSpanElement>(null)\n\n  const setStyles = useCallback(\n    (fraction: number) => {\n      const [current1, current2] = [text1Ref.current, text2Ref.current]\n      if (!current1 || !current2) return\n\n      current2.style.filter = `blur(${Math.min(8 / fraction - 8, 100)}px)`\n      current2.style.opacity = `${Math.pow(fraction, 0.4) * 100}%`\n\n      const invertedFraction = 1 - fraction\n      current1.style.filter = `blur(${Math.min(\n        8 / invertedFraction - 8,\n        100\n      )}px)`\n      current1.style.opacity = `${Math.pow(invertedFraction, 0.4) * 100}%`\n\n      current1.textContent = texts[textIndexRef.current % texts.length]\n      current2.textContent = texts[(textIndexRef.current + 1) % texts.length]\n    },\n    [texts]\n  )\n\n  const doMorph = useCallback(() => {\n    morphRef.current -= cooldownRef.current\n    cooldownRef.current = 0\n\n    let fraction = morphRef.current / morphTime\n\n    if (fraction > 1) {\n      cooldownRef.current = cooldownTime\n      fraction = 1\n    }\n\n    setStyles(fraction)\n\n    if (fraction === 1) {\n      textIndexRef.current++\n    }\n  }, [setStyles])\n\n  const doCooldown = useCallback(() => {\n    morphRef.current = 0\n    const [current1, current2] = [text1Ref.current, text2Ref.current]\n    if (current1 && current2) {\n      current2.style.filter = \"none\"\n      current2.style.opacity = \"100%\"\n      current1.style.filter = \"none\"\n      current1.style.opacity = \"0%\"\n    }\n  }, [])\n\n  useEffect(() => {\n    let animationFrameId: number\n\n    const animate = () => {\n      animationFrameId = requestAnimationFrame(animate)\n\n      const newTime = new Date()\n      const dt = (newTime.getTime() - timeRef.current.getTime()) / 1000\n      timeRef.current = newTime\n\n      cooldownRef.current -= dt\n\n      if (cooldownRef.current <= 0) doMorph()\n      else doCooldown()\n    }\n\n    animate()\n    return () => {\n      cancelAnimationFrame(animationFrameId)\n    }\n  }, [doMorph, doCooldown])\n\n  return { text1Ref, text2Ref }\n}\n\ninterface MorphingTextProps {\n  /** Additional classes for the container. */\n  className?: string\n  /** Array of texts to morph between. */\n  texts: string[]\n}\n\nconst Texts: React.FC<Pick<MorphingTextProps, \"texts\">> = ({ texts }) => {\n  const { text1Ref, text2Ref } = useMorphingText(texts)\n  return (\n    <>\n      <span\n        className=\"absolute inset-x-0 top-0 m-auto inline-block w-full\"\n        ref={text1Ref}\n      />\n      <span\n        className=\"absolute inset-x-0 top-0 m-auto inline-block w-full\"\n        ref={text2Ref}\n      />\n    </>\n  )\n}\n\nconst SvgFilters: React.FC = () => (\n  <svg\n    id=\"filters\"\n    className=\"fixed h-0 w-0\"\n    preserveAspectRatio=\"xMidYMid slice\"\n  >\n    <defs>\n      <filter id=\"threshold\">\n        <feColorMatrix\n          in=\"SourceGraphic\"\n          type=\"matrix\"\n          values=\"1 0 0 0 0\n                  0 1 0 0 0\n                  0 0 1 0 0\n                  0 0 0 255 -140\"\n        />\n      </filter>\n    </defs>\n  </svg>\n)\n\nexport const MorphingText: React.FC<MorphingTextProps> = ({\n  texts,\n  className,\n}) => (\n  <div\n    className={cn(\n      \"relative mx-auto h-16 w-full max-w-3xl text-center font-sans text-[40pt] leading-none font-bold filter-[url(#threshold)_blur(0.6px)] md:h-24 lg:text-[6rem]\",\n      className\n    )}\n  >\n    <Texts texts={texts} />\n    <SvgFilters />\n  </div>\n)\n"
+    }
+  ],
+  "demos": {
+    "morphing-text-demo": {
+      "path": "examples/morphing-text-demo.tsx",
+      "filename": "morphing-text-demo.tsx",
+      "content": "import { MorphingText } from \"@/components/chilun/morphing-text\"\n\nconst texts = [\n  \"Hello\",\n  \"Morphing\",\n  \"Text\",\n  \"Animation\",\n  \"React\",\n  \"Component\",\n  \"Smooth\",\n  \"Transition\",\n  \"Engaging\",\n]\n\nexport default function MorphingTextDemo() {\n  return <MorphingText texts={texts} />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "MorphingText",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional classes for the container."
+        },
+        {
+          "name": "texts",
+          "type": "string[]",
+          "required": true,
+          "description": "Array of texts to morph between."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「液态融合变形文字（MorphingText）」组件：利用 SVG 滤镜实现词汇间如液态水银般平滑融合变形。\n\n### 核心机制\n1. 结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。\n2. 在 `useEffect` 中通过定时器或动画帧管理循环状态切换，并在组件卸载时可靠清理计时器。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `texts: string[]`\n\n### 交付要求\n输出完整可直接运行的 `morphing-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「液态融合变形文字（MorphingText）」：利用 SVG 滤镜实现词汇间如液态水银般平滑融合变形。 核心做法：结合内联 SVG 滤镜原语（`feTurbulence` / `feDisplacementMap` / 模糊矩阵）与 `backdrop-filter` 打造折射或液态融合质感。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Morphing Text\" (MorphingText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): A dynamic text morphing component.\n\n### Core Mechanics\n1. Combines inline SVG filter primitives (`feTurbulence` / `feDisplacementMap` / blur) with CSS `backdrop-filter` for optical refraction or gooey blending.\n2. Manages timed state cycles cleanly inside `useEffect` (`setInterval` / `requestAnimationFrame`) with guaranteed cleanup on unmount.\n\n### Key Props\n- `className?: string` — Additional classes for the container.\n- `texts: string[]` — Array of texts to morph between.\n\n### Delivery\nProvide complete drop-in `morphing-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

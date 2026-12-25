@@ -1,0 +1,36 @@
+{
+  "totalIllustrations": 1072,
+  "totalPatterns": 232,
+  "packs": [
+    {
+      "id": "pajamas",
+      "name": "SaaS 界面与空状态",
+      "count": 93,
+      "license": "MIT"
+    },
+    {
+      "id": "flowbite",
+      "name": "现代 3D/扁平场景",
+      "count": 53,
+      "license": "MIT"
+    },
+    {
+      "id": "scenes",
+      "name": "全彩创意插画",
+      "count": 126,
+      "license": "MIT"
+    },
+    {
+      "id": "carbon-tech",
+      "name": "科技与 AI 图腾",
+      "count": 400,
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "carbon-biz",
+      "name": "商业与行业图腾",
+      "count": 400,
+      "license": "Apache-2.0"
+    }
+  ]
+}

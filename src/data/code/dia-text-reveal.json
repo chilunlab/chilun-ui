@@ -1,0 +1,120 @@
+{
+  "name": "dia-text-reveal",
+  "files": [
+    {
+      "path": "components/chilun/dia-text-reveal.tsx",
+      "filename": "dia-text-reveal.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState } from \"react\"\nimport {\n  animate,\n  motion,\n  useInView,\n  useMotionValue,\n  useReducedMotion,\n  useTransform,\n  type HTMLMotionProps,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst DEFAULT_COLORS = [\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"]\nconst BAND_HALF = 17\nconst SWEEP_START = -BAND_HALF\nconst SWEEP_END = 100 + BAND_HALF\n\nconst sweepEase = (t: number) =>\n  t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2\n\nfunction buildGradient(pos: number, colors: string[], textColor: string) {\n  const bandStart = pos - BAND_HALF\n  const bandEnd = pos + BAND_HALF\n\n  if (bandStart >= 100) {\n    return `linear-gradient(90deg, ${textColor}, ${textColor})`\n  }\n  const n = colors.length\n  const parts: string[] = []\n\n  if (bandStart > 0)\n    parts.push(`${textColor} 0%`, `${textColor} ${bandStart.toFixed(2)}%`)\n\n  colors.forEach((c, i) => {\n    const pct = n === 1 ? pos : bandStart + (i / (n - 1)) * BAND_HALF * 2\n    parts.push(`${c} ${pct.toFixed(2)}%`)\n  })\n\n  if (bandEnd < 100)\n    parts.push(`transparent ${bandEnd.toFixed(2)}%`, `transparent 100%`)\n\n  return `linear-gradient(90deg, ${parts.join(\", \")})`\n}\n\nfunction measureWidths(el: HTMLElement, texts: string[]) {\n  const ghost = el.cloneNode() as HTMLElement\n  Object.assign(ghost.style, {\n    position: \"absolute\",\n    visibility: \"hidden\",\n    pointerEvents: \"none\",\n    width: \"auto\",\n    whiteSpace: \"nowrap\",\n  })\n  el.parentElement!.appendChild(ghost)\n  const widths = texts.map((t) => {\n    ghost.textContent = t\n    return ghost.getBoundingClientRect().width\n  })\n  ghost.remove()\n  return widths\n}\n\n/**\n * Props for {@link DiaTextReveal}.\n */\nexport interface DiaTextRevealProps extends Omit<\n  HTMLMotionProps<\"span\">,\n  \"ref\" | \"children\" | \"style\" | \"animate\" | \"transition\" | \"color\"\n> {\n  /**\n   * Text to reveal. Pass multiple strings to rotate when {@link DiaTextRevealProps.repeat} is `true`.\n   */\n  text: string | string[]\n  /**\n   * Colors sampled across the moving gradient band. Defaults to a built-in palette.\n   */\n  colors?: string[]\n  /**\n   * CSS color for revealed text after the sweep and for leading/trailing regions during the animation.\n   * @defaultValue `\"var(--foreground)\"`\n   */\n  textColor?: string\n  /**\n   * Duration of one sweep pass, in seconds.\n   * @defaultValue `1.5`\n   */\n  duration?: number\n  /**\n   * Delay before the sweep starts, in seconds.\n   * @defaultValue `0`\n   */\n  delay?: number\n  /**\n   * When `text` is an array, replay the sweep and advance to the next string after each completion.\n   * @defaultValue `false`\n   */\n  repeat?: boolean\n  /**\n   * Pause between cycles when {@link DiaTextRevealProps.repeat} is `true`, in seconds.\n   * @defaultValue `0.5`\n   */\n  repeatDelay?: number\n  /**\n   * If `true`, the animation starts only after the element enters the viewport.\n   * @defaultValue `true`\n   */\n  startOnView?: boolean\n  /**\n   * Passed to `useInView`: if `true`, in-view detection fires at most once (no replay on scroll-back).\n   * @defaultValue `true`\n   */\n  once?: boolean\n  /**\n   * Additional class names for the animated `span` (e.g. typography utilities).\n   */\n  className?: string\n  /**\n   * When `text` has multiple entries, use the widest string’s width for layout instead of animating width per line.\n   * @defaultValue `false`\n   */\n  fixedWidth?: boolean\n}\n\nexport function DiaTextReveal({\n  text,\n  colors = DEFAULT_COLORS,\n  textColor = \"var(--foreground)\",\n  duration = 1.5,\n  delay = 0,\n  repeat = false,\n  repeatDelay = 0.5,\n  startOnView = true,\n  once = true,\n  className,\n  fixedWidth = false,\n  ...props\n}: DiaTextRevealProps) {\n  const texts = Array.isArray(text) ? text : [text]\n  const isMulti = texts.length > 1\n  const prefersReducedMotion = useReducedMotion()\n\n  const spanRef = useRef<HTMLSpanElement>(null)\n  const opts = { duration, delay, repeat, repeatDelay, texts }\n  const optsRef = useRef(opts)\n  useEffect(() => {\n    optsRef.current = opts\n  })\n\n  const indexRef = useRef(0)\n  const hasPlayedRef = useRef(false)\n  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined)\n  const stopRef = useRef<(() => void) | null>(null)\n\n  const [activeIndex, setActiveIndex] = useState(0)\n  const [measuredWidths, setMeasuredWidths] = useState<number[]>([])\n\n  const sweepPos = useMotionValue(SWEEP_START)\n\n  const backgroundImage = useTransform(sweepPos, (pos) =>\n    buildGradient(pos, colors, textColor)\n  )\n\n  const isInView = useInView(spanRef, { once, amount: 0.1 })\n\n  useEffect(() => {\n    const el = spanRef.current\n    if (!el || !isMulti) return\n    setMeasuredWidths(measureWidths(el, texts))\n  }, [Array.isArray(text) ? text.join(\"\\0\") : text])\n\n  useEffect(() => {\n    if (prefersReducedMotion) {\n      sweepPos.set(SWEEP_END)\n      return\n    }\n    if (startOnView && !isInView) return\n    if (once && hasPlayedRef.current) return\n\n    const play = () => {\n      const { duration, delay, repeat, repeatDelay, texts } = optsRef.current\n\n      sweepPos.set(SWEEP_START)\n\n      const controls = animate(sweepPos, SWEEP_END, {\n        duration,\n        delay,\n        ease: sweepEase,\n        onComplete() {\n          hasPlayedRef.current = true\n          if (!repeat) return\n          timerRef.current = setTimeout(() => {\n            const next = (indexRef.current + 1) % texts.length\n            indexRef.current = next\n            setActiveIndex(next)\n            play()\n          }, repeatDelay * 1000)\n        },\n      })\n\n      stopRef.current = () => controls.stop()\n    }\n    play()\n\n    return () => {\n      stopRef.current?.()\n      clearTimeout(timerRef.current)\n    }\n  }, [isInView, startOnView, once, prefersReducedMotion, sweepPos])\n\n  const fixedW =\n    isMulti && fixedWidth && measuredWidths.length > 0\n      ? Math.max(...measuredWidths)\n      : undefined\n\n  const animatedW =\n    isMulti && !fixedWidth && measuredWidths[activeIndex] != null\n      ? measuredWidths[activeIndex]\n      : undefined\n\n  return (\n    <motion.span\n      ref={spanRef}\n      className={cn(\"align-bottom leading-[100%] text-inherit\", className)}\n      style={{\n        transform: \"translateY(-2px)\",\n        color: \"transparent\",\n        backgroundClip: \"text\",\n        WebkitBackgroundClip: \"text\",\n        backgroundSize: \"100% 100%\",\n        backgroundImage,\n        ...(isMulti && {\n          display: \"inline-block\",\n          overflow: \"hidden\",\n          whiteSpace: \"nowrap\",\n          verticalAlign: \"text-center\",\n          ...(fixedW != null && { width: fixedW }),\n        }),\n      }}\n      animate={animatedW != null ? { width: animatedW } : undefined}\n      transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}\n      {...props}\n    >\n      {texts[activeIndex]}\n    </motion.span>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "dia-text-reveal-demo": {
+      "path": "examples/dia-text-reveal-demo.tsx",
+      "filename": "dia-text-reveal-demo.tsx",
+      "content": "import { DiaTextReveal } from \"@/components/chilun/dia-text-reveal\"\n\nexport default function DiaTextRevealDemo() {\n  return (\n    <div className=\"flex min-h-64 items-center justify-center p-8\">\n      <DiaTextReveal\n        className=\"text-4xl font-bold tracking-tight\"\n        text=\"Chilun\"\n        colors={[\"#A97CF8\", \"#F38CB8\", \"#FDCC92\"]}\n      />\n    </div>\n  )\n}\n"
+    },
+    "dia-text-reveal-demo-2": {
+      "path": "examples/dia-text-reveal-demo-2.tsx",
+      "filename": "dia-text-reveal-demo-2.tsx",
+      "content": "import { DiaTextReveal } from \"@/components/chilun/dia-text-reveal\"\n\nexport default function DiaTextRevealDemo2() {\n  return (\n    <div className=\"flex min-h-56 items-center justify-center p-8\">\n      <DiaTextReveal\n        className=\"text-4xl font-bold tracking-tight\"\n        colors={[\"#22d3ee\", \"#818cf8\", \"#f472b6\", \"#34d399\"]}\n        text=\"Design systems\"\n      />\n    </div>\n  )\n}\n"
+    },
+    "dia-text-reveal-demo-3": {
+      "path": "examples/dia-text-reveal-demo-3.tsx",
+      "filename": "dia-text-reveal-demo-3.tsx",
+      "content": "import { DiaTextReveal } from \"@/components/chilun/dia-text-reveal\"\n\nexport default function DiaTextRevealDemo3() {\n  return (\n    <div className=\"text-foreground flex min-h-64 items-center justify-center p-8\">\n      <h1 className=\"text-center text-3xl font-semibold tracking-tight md:text-4xl\">\n        Learn to{\" \"}\n        <DiaTextReveal\n          repeat\n          repeatDelay={1.2}\n          text={[\"build faster\", \"ship smarter\", \"scale easier\"]}\n        />\n      </h1>\n    </div>\n  )\n}\n"
+    },
+    "dia-text-reveal-demo-4": {
+      "path": "examples/dia-text-reveal-demo-4.tsx",
+      "filename": "dia-text-reveal-demo-4.tsx",
+      "content": "import { DiaTextReveal } from \"@/components/chilun/dia-text-reveal\"\n\nexport default function DiaTextRevealDemo4() {\n  return (\n    <div className=\"flex min-h-56 items-center justify-center p-8\">\n      <DiaTextReveal\n        className=\"text-4xl font-bold tracking-tight\"\n        colors={[\"#f97316\", \"#eab308\", \"#22c55e\", \"#3b82f6\", \"#a855f7\"]}\n        delay={0.35}\n        duration={2.4}\n        text=\"Made with care\"\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "DiaTextReveal",
+      "props": [
+        {
+          "name": "text",
+          "type": "string | string[]",
+          "required": true,
+          "description": "Text to reveal. Pass multiple strings to rotate when `repeat` is `true`."
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "Colors sampled across the moving gradient band. Defaults to a built-in palette.",
+          "default": "[\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"]"
+        },
+        {
+          "name": "textColor",
+          "type": "string",
+          "required": false,
+          "description": "CSS color for revealed text after the sweep and for leading/trailing regions during the animation.",
+          "default": "\"var(--foreground)\""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of one sweep pass, in seconds.",
+          "default": "1.5"
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false,
+          "description": "Delay before the sweep starts, in seconds.",
+          "default": "0"
+        },
+        {
+          "name": "repeat",
+          "type": "boolean",
+          "required": false,
+          "description": "When `text` is an array, replay the sweep and advance to the next string after each completion.",
+          "default": "false"
+        },
+        {
+          "name": "repeatDelay",
+          "type": "number",
+          "required": false,
+          "description": "Pause between cycles when `repeat` is `true`, in seconds.",
+          "default": "0.5"
+        },
+        {
+          "name": "startOnView",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, the animation starts only after the element enters the viewport.",
+          "default": "true"
+        },
+        {
+          "name": "once",
+          "type": "boolean",
+          "required": false,
+          "description": "Passed to `useInView`: if `true`, in-view detection fires at most once (no replay on scroll-back).",
+          "default": "true"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional class names for the animated `span` (e.g. typography utilities)."
+        },
+        {
+          "name": "fixedWidth",
+          "type": "boolean",
+          "required": false,
+          "description": "When `text` has multiple entries, use the widest string’s width for layout instead of animating width per line.",
+          "default": "false"
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「彩带扫光渐显文字（DiaTextReveal）」组件：绚丽横向彩光波段掠过文字后显现最终文字的扫光特效。\n\n### 核心机制\n1. 基于 `motion/react`（`useTransform`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `text: string | string[]` — 展示文本内容\n- `colors?: string[]`（默认 `[\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"]`） — 多色渐变色板\n- `textColor?: string`（默认 `\"var(--foreground)\"`）\n- `duration?: number`（默认 `1.5`） — 动画周期时长\n- `delay?: number`（默认 `0`） — 动画延迟时间\n- `repeat?: boolean`（默认 `false`） — 循环重复次数\n- `repeatDelay?: number`（默认 `0.5`）\n- `startOnView?: boolean`（默认 `true`）\n\n### 交付要求\n输出完整可直接运行的 `dia-text-reveal.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「彩带扫光渐显文字（DiaTextReveal）」：绚丽横向彩光波段掠过文字后显现最终文字的扫光特效。 核心做法：基于 `motion/react`（`useTransform`, `useMotionValue`, `useInView`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Dia Text Reveal\" (DiaTextReveal) component in React + TypeScript + Tailwind CSS + motion/react: A sweeping color band reveal on headline text.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`useTransform`, `useMotionValue`, `useInView`).\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `text: string | string[]` — Text to reveal. Pass multiple strings to rotate when `repeat` is `true`.\n- `colors?: string[]` (default: `[\"#c679c4\", \"#fa3d1d\", \"#ffb005\", \"#e1e1fe\", \"#0358f7\"]`) — Colors sampled across the moving gradient band. Defaults to a built-in palette.\n- `textColor?: string` (default: `\"var(--foreground)\"`) — CSS color for revealed text after the sweep and for leading/trailing regions during the an\n- `duration?: number` (default: `1.5`) — Duration of one sweep pass, in seconds.\n- `delay?: number` (default: `0`) — Delay before the sweep starts, in seconds.\n- `repeat?: boolean` (default: `false`) — When `text` is an array, replay the sweep and advance to the next string after each comple\n- `repeatDelay?: number` (default: `0.5`) — Pause between cycles when `repeat` is `true`, in seconds.\n- `startOnView?: boolean` (default: `true`) — If `true`, the animation starts only after the element enters the viewport.\n\n### Delivery\nProvide complete drop-in `dia-text-reveal.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

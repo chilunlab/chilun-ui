@@ -1,0 +1,99 @@
+{
+  "name": "animated-grid-pattern",
+  "files": [
+    {
+      "path": "components/chilun/animated-grid-pattern.tsx",
+      "filename": "animated-grid-pattern.tsx",
+      "content": "\"use client\"\n\nimport {\n  useCallback,\n  useEffect,\n  useId,\n  useRef,\n  useState,\n  type ComponentPropsWithoutRef,\n} from \"react\"\nimport { motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface AnimatedGridPatternProps extends ComponentPropsWithoutRef<\"svg\"> {\n  /** Width of the pattern. */\n  width?: number\n  /** Height of the pattern. */\n  height?: number\n  /** X offset of the pattern. */\n  x?: number\n  /** Y offset of the pattern. */\n  y?: number\n  /** Stroke dash array of the pattern. */\n  strokeDasharray?: number\n  /** Number of squares in the pattern. */\n  numSquares?: number\n  /** Maximum opacity of the pattern. */\n  maxOpacity?: number\n  /** Duration of the animation. */\n  duration?: number\n  /** Repeat delay of the animation. */\n  repeatDelay?: number\n}\n\ntype Square = {\n  id: number\n  pos: [number, number]\n  iteration: number\n}\n\nexport function AnimatedGridPattern({\n  width = 40,\n  height = 40,\n  x = -1,\n  y = -1,\n  strokeDasharray = 0,\n  numSquares = 50,\n  className,\n  maxOpacity = 0.5,\n  duration = 4,\n  repeatDelay = 0.5,\n  ...props\n}: AnimatedGridPatternProps) {\n  const id = useId()\n  const containerRef = useRef<SVGSVGElement | null>(null)\n  const [dimensions, setDimensions] = useState({ width: 0, height: 0 })\n  const [squares, setSquares] = useState<Array<Square>>([])\n\n  const getPos = useCallback((): [number, number] => {\n    return [\n      Math.floor((Math.random() * dimensions.width) / width),\n      Math.floor((Math.random() * dimensions.height) / height),\n    ]\n  }, [dimensions.height, dimensions.width, height, width])\n\n  const generateSquares = useCallback(\n    (count: number) => {\n      return Array.from({ length: count }, (_, i) => ({\n        id: i,\n        pos: getPos(),\n        iteration: 0,\n      }))\n    },\n    [getPos]\n  )\n\n  const updateSquarePosition = useCallback(\n    (squareId: number) => {\n      setSquares((currentSquares) => {\n        const current = currentSquares[squareId]\n        if (!current || current.id !== squareId) return currentSquares\n\n        const nextSquares = currentSquares.slice()\n        nextSquares[squareId] = {\n          ...current,\n          pos: getPos(),\n          iteration: current.iteration + 1,\n        }\n\n        return nextSquares\n      })\n    },\n    [getPos]\n  )\n\n  useEffect(() => {\n    if (dimensions.width && dimensions.height) {\n      setSquares(generateSquares(numSquares))\n    }\n  }, [dimensions.width, dimensions.height, generateSquares, numSquares])\n\n  useEffect(() => {\n    const element = containerRef.current\n    let resizeObserver: ResizeObserver | null = null\n\n    if (element) {\n      resizeObserver = new ResizeObserver((entries) => {\n        for (const entry of entries) {\n          setDimensions((currentDimensions) => {\n            const nextWidth = entry.contentRect.width\n            const nextHeight = entry.contentRect.height\n            if (\n              currentDimensions.width === nextWidth &&\n              currentDimensions.height === nextHeight\n            ) {\n              return currentDimensions\n            }\n            return { width: nextWidth, height: nextHeight }\n          })\n        }\n      })\n\n      resizeObserver.observe(element)\n    }\n\n    return () => {\n      if (resizeObserver) {\n        resizeObserver.disconnect()\n      }\n    }\n  }, [])\n\n  return (\n    <svg\n      ref={containerRef}\n      aria-hidden=\"true\"\n      className={cn(\n        \"pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30\",\n        className\n      )}\n      {...props}\n    >\n      <defs>\n        <pattern\n          id={id}\n          width={width}\n          height={height}\n          patternUnits=\"userSpaceOnUse\"\n          x={x}\n          y={y}\n        >\n          <path\n            d={`M.5 ${height}V.5H${width}`}\n            fill=\"none\"\n            strokeDasharray={strokeDasharray}\n          />\n        </pattern>\n      </defs>\n      <rect width=\"100%\" height=\"100%\" fill={`url(#${id})`} />\n      <svg x={x} y={y} className=\"overflow-visible\">\n        {squares.map(({ pos: [squareX, squareY], id, iteration }, index) => (\n          <motion.rect\n            initial={{ opacity: 0 }}\n            animate={{ opacity: maxOpacity }}\n            transition={{\n              duration,\n              repeat: 1,\n              delay: index * 0.1,\n              repeatType: \"reverse\",\n              repeatDelay,\n            }}\n            onAnimationComplete={() => updateSquarePosition(id)}\n            key={`${id}-${iteration}`}\n            width={width - 1}\n            height={height - 1}\n            x={squareX * width + 1}\n            y={squareY * height + 1}\n            fill=\"currentColor\"\n            strokeWidth=\"0\"\n          />\n        ))}\n      </svg>\n    </svg>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "animated-grid-pattern-demo": {
+      "path": "examples/animated-grid-pattern-demo.tsx",
+      "filename": "animated-grid-pattern-demo.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { AnimatedGridPattern } from \"@/components/chilun/animated-grid-pattern\"\n\nexport default function AnimatedGridPatternDemo() {\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full items-center justify-center overflow-hidden rounded-lg border p-20\">\n      <AnimatedGridPattern\n        numSquares={30}\n        maxOpacity={0.1}\n        duration={3}\n        repeatDelay={1}\n        className={cn(\n          \"mask-[radial-gradient(500px_circle_at_center,white,transparent)]\",\n          \"inset-x-0 inset-y-[-30%] h-[200%] skew-y-12\"\n        )}\n      />\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "AnimatedGridPattern",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "required": false,
+          "description": "Width of the pattern.",
+          "default": "40"
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "description": "Height of the pattern.",
+          "default": "40"
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "required": false,
+          "description": "X offset of the pattern.",
+          "default": "-1"
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "required": false,
+          "description": "Y offset of the pattern.",
+          "default": "-1"
+        },
+        {
+          "name": "strokeDasharray",
+          "type": "number",
+          "required": false,
+          "description": "Stroke dash array of the pattern.",
+          "default": "0"
+        },
+        {
+          "name": "numSquares",
+          "type": "number",
+          "required": false,
+          "description": "Number of squares in the pattern.",
+          "default": "50"
+        },
+        {
+          "name": "maxOpacity",
+          "type": "number",
+          "required": false,
+          "description": "Maximum opacity of the pattern.",
+          "default": "0.5"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Duration of the animation.",
+          "default": "4"
+        },
+        {
+          "name": "repeatDelay",
+          "type": "number",
+          "required": false,
+          "description": "Repeat delay of the animation.",
+          "default": "0.5"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「动态方格背景（AnimatedGridPattern）」组件：方格依次高亮渐隐的 SVG 动态科技感网格背景。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n3. 借助 `ResizeObserver` / `IntersectionObserver` 自适应容器尺寸或在进入视口时按需触发动效。\n\n### 关键 Props\n- `width?: number`（默认 `40`） — 宽度\n- `height?: number`（默认 `40`） — 高度\n- `x?: number`（默认 `-1`）\n- `y?: number`（默认 `-1`）\n- `strokeDasharray?: number`（默认 `0`）\n- `numSquares?: number`（默认 `50`）\n- `maxOpacity?: number`（默认 `0.5`）\n- `duration?: number`（默认 `4`） — 动画周期时长\n\n### 交付要求\n输出完整可直接运行的 `animated-grid-pattern.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「动态方格背景（AnimatedGridPattern）」：方格依次高亮渐隐的 SVG 动态科技感网格背景。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Animated Grid Pattern\" (AnimatedGridPattern) component in React + TypeScript + Tailwind CSS + motion/react: An animated grid pattern background.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n3. Uses `ResizeObserver` / `IntersectionObserver` to measure container bounds or trigger entrance animations only when visible in viewport.\n\n### Key Props\n- `width?: number` (default: `40`) — Width of the pattern.\n- `height?: number` (default: `40`) — Height of the pattern.\n- `x?: number` (default: `-1`) — X offset of the pattern.\n- `y?: number` (default: `-1`) — Y offset of the pattern.\n- `strokeDasharray?: number` (default: `0`) — Stroke dash array of the pattern.\n- `numSquares?: number` (default: `50`) — Number of squares in the pattern.\n- `maxOpacity?: number` (default: `0.5`) — Maximum opacity of the pattern.\n- `duration?: number` (default: `4`) — Duration of the animation.\n\n### Delivery\nProvide complete drop-in `animated-grid-pattern.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

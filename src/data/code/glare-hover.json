@@ -1,0 +1,125 @@
+{
+  "name": "glare-hover",
+  "files": [
+    {
+      "path": "components/chilun/glare-hover.tsx",
+      "filename": "glare-hover.tsx",
+      "content": "import type { ComponentProps, CSSProperties } from \"react\"\nimport { useMemo } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface GlareHoverProps extends ComponentProps<\"div\"> {\n  /**\n   * Optional CSS width on the root element (e.g. `\"100%\"`, `\"320px\"`).\n   * @example\n   * ```tsx\n   * <GlareHover width=\"100%\">...</GlareHover>\n   * ```\n   */\n  width?: string\n  /**\n   * Optional CSS height on the root element (e.g. `\"auto\"`, `\"200px\"`).\n   * @example\n   * ```tsx\n   * <GlareHover height=\"200px\">...</GlareHover>\n   * ```\n   */\n  height?: string\n  /**\n   * Background color of the wrapper (CSS color string).\n   * @example\n   * ```tsx\n   * <GlareHover background=\"#0a0a0a\">...</GlareHover>\n   * ```\n   */\n  background?: string\n  /**\n   * Glare highlight as `#rrggbb` or `#rgb`; parsed to `rgba` for the gradient.\n   * @example\n   * ```tsx\n   * <GlareHover color=\"#a78bfa\">...</GlareHover>\n   * ```\n   */\n  color?: Color\n  /**\n   * Opacity applied to the glare color when converting hex to `rgba` (0–1).\n   * @example\n   * ```tsx\n   * <GlareHover color=\"#ffffff\" opacity={0.35}>...</GlareHover>\n   * ```\n   */\n  opacity?: number\n  /**\n   * Gradient angle in degrees (`--gh-angle`).\n   * @example\n   * ```tsx\n   * <GlareHover angle={-30}>...</GlareHover>\n   * ```\n   */\n  angle?: number\n  /**\n   * Glare tile size as a percentage of the element (`--gh-size`, `background-size`).\n   * @example\n   * ```tsx\n   * <GlareHover size={280}>...</GlareHover>\n   * ```\n   */\n  size?: number\n  /**\n   * Transition duration for the glare sweep in milliseconds (`--gh-duration`).\n   * @example\n   * ```tsx\n   * <GlareHover duration={500}>...</GlareHover>\n   * ```\n   */\n  duration?: number\n  /**\n   * When `true`, the glare transition only runs on hover (no animation until pointer enters).\n   * @example\n   * ```tsx\n   * <GlareHover playOnce>...</GlareHover>\n   * ```\n   */\n  playOnce?: boolean\n}\n\ntype Color = `#${string}`\ntype RGBA = `rgba(${number},${number},${number},${number})`\n\nfunction parseHEX(color: Color, opacity: number): RGBA | Color {\n  const hex = color.replace(\"#\", \"\")\n  const parse = (h: string) => Number.parseInt(h, 16)\n  if (/^[0-9A-Fa-f]{6}$/.test(hex)) {\n    return `rgba(${parse(hex.slice(0, 2))},${parse(hex.slice(2, 4))},${parse(hex.slice(4, 6))},${opacity})`\n  }\n  if (/^[0-9A-Fa-f]{3}$/.test(hex)) {\n    return `rgba(${parse(hex[0] + hex[0])},${parse(hex[1] + hex[1])},${parse(hex[2] + hex[2])},${opacity})`\n  }\n\n  return color\n}\n\nfunction GlareHover({\n  background = \"#000\",\n  children,\n  color = \"#ffffff\",\n  opacity = 0.5,\n  angle = -45,\n  size = 250,\n  duration = 650,\n  playOnce = false,\n  className,\n  style,\n  width,\n  height,\n  ...props\n}: GlareHoverProps) {\n  const rgba = useMemo(() => parseHEX(color, opacity), [color, opacity])\n\n  const cssVars = {\n    \"--gh-angle\": `${angle}deg`,\n    \"--gh-duration\": `${duration}ms`,\n    \"--gh-size\": `${size}%`,\n    \"--gh-rgba\": rgba,\n    background,\n    ...style,\n    ...(width !== undefined ? { width } : {}),\n    ...(height !== undefined ? { height } : {}),\n  } as CSSProperties\n\n  return (\n    <div\n      {...props}\n      className={cn(\n        \"relative grid size-fit cursor-pointer place-items-center overflow-hidden bg-transparent\",\n        // BEFORE ELEMENT\n        \"before:pointer-events-none before:absolute before:inset-0 before:z-10 before:bg-no-repeat before:content-['']\",\n        // GRADIENT\n        \"before:[background-image:linear-gradient(var(--gh-angle),transparent_60%,var(--gh-rgba)_70%,transparent,transparent_100%)]\",\n        // SIZE + POSITION\n        \"before:[background-size:var(--gh-size)_var(--gh-size),100%_100%]\",\n        \"before:[background-position:-100%_-100%,0_0]\",\n        // TRANSITION\n        !playOnce &&\n          \"before:transition-[background-position] before:duration-[var(--gh-duration)] before:ease-in-out\",\n        playOnce &&\n          \"before:transition-none hover:before:transition-[background-position] hover:before:duration-[var(--gh-duration)]\",\n        // HOVER EFFECT\n        \"hover:before:[background-position:100%_100%,0_0]\",\n        className\n      )}\n      style={cssVars}\n    >\n      {children}\n    </div>\n  )\n}\n\nexport { GlareHover }\n"
+    }
+  ],
+  "demos": {
+    "glare-hover-demo": {
+      "path": "examples/glare-hover-demo.tsx",
+      "filename": "glare-hover-demo.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { GlareHover } from \"@/components/chilun/glare-hover\"\n\nexport default function PricingCard() {\n  return (\n    <GlareHover className=\"rounded-xl\" duration={600}>\n      <Card className=\"w-[340px]\">\n        <CardHeader>\n          <div className=\"flex items-center justify-between\">\n            <CardTitle>Pro</CardTitle>\n            <Badge>Popular</Badge>\n          </div>\n          <CardDescription>For teams that need more.</CardDescription>\n          <div className=\"flex items-baseline gap-1 pt-2\">\n            <span className=\"text-4xl font-semibold tracking-tight\">$49</span>\n            <span className=\"text-muted-foreground text-sm\">/mo</span>\n          </div>\n        </CardHeader>\n        <CardContent className=\"flex flex-col gap-2.5\">\n          {[\n            \"Unlimited projects\",\n            \"Team collaboration\",\n            \"Advanced analytics\",\n          ].map((f) => (\n            <div key={f} className=\"flex items-center gap-2 text-sm\">\n              <svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\">\n                <path\n                  d=\"M12.5 3.5L6 10L2.5 6.5\"\n                  stroke=\"currentColor\"\n                  strokeWidth=\"1.5\"\n                  strokeLinecap=\"round\"\n                  strokeLinejoin=\"round\"\n                />\n              </svg>\n              {f}\n            </div>\n          ))}\n          <div className=\"text-muted-foreground flex items-center gap-2 text-sm\">\n            <svg width=\"15\" height=\"15\" viewBox=\"0 0 15 15\" fill=\"none\">\n              <circle\n                cx=\"7.5\"\n                cy=\"7.5\"\n                r=\"1.5\"\n                fill=\"currentColor\"\n                opacity=\"0.4\"\n              />\n            </svg>\n            SSO (coming soon)\n          </div>\n        </CardContent>\n        <CardFooter>\n          <Button className=\"w-full\">Get started</Button>\n        </CardFooter>\n      </Card>\n    </GlareHover>\n  )\n}\n"
+    },
+    "glare-hover-demo-cta": {
+      "path": "examples/glare-hover-demo-cta.tsx",
+      "filename": "glare-hover-demo-cta.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport {\n  Card,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@/components/ui/card\"\nimport { GlareHover } from \"@/components/chilun/glare-hover\"\n\nexport default function Cta() {\n  return (\n    <GlareHover className=\"rounded-xl\" color=\"#505050\" duration={700}>\n      <Card className=\"w-full text-center\">\n        <CardHeader>\n          <p className=\"text-muted-foreground text-xs font-medium tracking-widest uppercase\">\n            14-day free trial · No card required\n          </p>\n          <CardTitle className=\"text-2xl tracking-tight\">\n            Ready to get started?\n          </CardTitle>\n          <CardDescription className=\"mx-auto max-w-sm\">\n            Join 4,000+ teams already using our platform to ship faster.\n          </CardDescription>\n        </CardHeader>\n        <CardFooter className=\"justify-center gap-2\">\n          <Button>Start free trial</Button>\n          <Button variant=\"outline\">View demo</Button>\n        </CardFooter>\n      </Card>\n    </GlareHover>\n  )\n}\n"
+    },
+    "glare-hover-demo-alert": {
+      "path": "examples/glare-hover-demo-alert.tsx",
+      "filename": "glare-hover-demo-alert.tsx",
+      "content": "import { CheckCircleIcon, InfoIcon, TriangleAlertIcon } from \"lucide-react\"\n\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\nimport { GlareHover } from \"@/components/chilun/glare-hover\"\n\nexport default function Alerts() {\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <GlareHover className=\"rounded-lg\" duration={550} opacity={0.25}>\n        <Alert className=\"[&>svg~*]:pl-10\">\n          <InfoIcon />\n          <AlertTitle>Action required</AlertTitle>\n          <AlertDescription>\n            Your plan expires in 3 days. Renew to keep access.\n          </AlertDescription>\n        </Alert>\n      </GlareHover>\n\n      <GlareHover\n        className=\"w-full rounded-lg\"\n        color=\"#ff6070\"\n        opacity={0.25}\n        duration={550}\n      >\n        <Alert variant=\"destructive\" className=\"bg-background [&>svg~*]:pl-10\">\n          <TriangleAlertIcon />\n          <AlertTitle>Payment declined</AlertTitle>\n          <AlertDescription>\n            Check your card details and try again.\n          </AlertDescription>\n        </Alert>\n      </GlareHover>\n\n      <GlareHover\n        className=\"w-full rounded-lg\"\n        color=\"#60ff70\"\n        opacity={0.25}\n        duration={550}\n      >\n        <Alert className=\"[&>svg~*]:pl-10\">\n          <CheckCircleIcon className=\"stroke-emerald-500\" />\n          <AlertTitle className=\"text-emerald-500\">\n            Subscription confirmed\n          </AlertTitle>\n          <AlertDescription className=\"text-emerald-500\">\n            You have full Pro access until April 5, 2027.\n          </AlertDescription>\n        </Alert>\n      </GlareHover>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "GlareHover",
+      "props": [
+        {
+          "name": "width",
+          "type": "string",
+          "required": false,
+          "description": "Optional CSS width on the root element (e.g. `\"100%\"`, `\"320px\"`)."
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "description": "Optional CSS height on the root element (e.g. `\"auto\"`, `\"200px\"`)."
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "required": false,
+          "description": "Background color of the wrapper (CSS color string).",
+          "default": "\"#000\""
+        },
+        {
+          "name": "color",
+          "type": "`#${string}`",
+          "required": false,
+          "description": "Glare highlight as `#rrggbb` or `#rgb`; parsed to `rgba` for the gradient.",
+          "default": "\"#ffffff\""
+        },
+        {
+          "name": "opacity",
+          "type": "number",
+          "required": false,
+          "description": "Opacity applied to the glare color when converting hex to `rgba` (0–1).",
+          "default": "0.5"
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "required": false,
+          "description": "Gradient angle in degrees (`--gh-angle`).",
+          "default": "-45"
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "description": "Glare tile size as a percentage of the element (`--gh-size`, `background-size`).",
+          "default": "250"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "Transition duration for the glare sweep in milliseconds (`--gh-duration`).",
+          "default": "650"
+        },
+        {
+          "name": "playOnce",
+          "type": "boolean",
+          "required": false,
+          "description": "When `true`, the glare transition only runs on hover (no animation until pointer enters).",
+          "default": "false"
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「对角眩光悬停（GlareHover）」组件：悬停时斜向扫过金属光泽眩光的卡片/容器交互效果。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `width?: string` — 宽度\n- `height?: string` — 高度\n- `background?: string`（默认 `\"#000\"`）\n- `color?: `#${string}``（默认 `\"#ffffff\"`） — 主色调\n- `opacity?: number`（默认 `0.5`）\n- `angle?: number`（默认 `-45`） — 倾斜或渐变角度\n- `size?: number`（默认 `250`） — 元素或光束尺寸\n- `duration?: number`（默认 `650`） — 动画周期时长\n\n### 交付要求\n输出完整可直接运行的 `glare-hover.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「对角眩光悬停（GlareHover）」：悬停时斜向扫过金属光泽眩光的卡片/容器交互效果。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Glare Hover\" (GlareHover) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Pricing card with diagonal hover glare (duration 600ms).\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `width?: string` — Optional CSS width on the root element (e.g. `\"100%\"`, `\"320px\"`).\n- `height?: string` — Optional CSS height on the root element (e.g. `\"auto\"`, `\"200px\"`).\n- `background?: string` (default: `\"#000\"`) — Background color of the wrapper (CSS color string).\n- `color?: `#${string}`` (default: `\"#ffffff\"`) — Glare highlight as `#rrggbb` or `#rgb`; parsed to `rgba` for the gradient.\n- `opacity?: number` (default: `0.5`) — Opacity applied to the glare color when converting hex to `rgba` (0–1).\n- `angle?: number` (default: `-45`) — Gradient angle in degrees (`--gh-angle`).\n- `size?: number` (default: `250`) — Glare tile size as a percentage of the element (`--gh-size`, `background-size`).\n- `duration?: number` (default: `650`) — Transition duration for the glare sweep in milliseconds (`--gh-duration`).\n\n### Delivery\nProvide complete drop-in `glare-hover.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

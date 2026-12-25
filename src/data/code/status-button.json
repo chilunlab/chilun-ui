@@ -1,0 +1,24 @@
+{
+  "name": "status-button",
+  "files": [
+    {
+      "path": "components/chilun/status-button.tsx",
+      "filename": "status-button.tsx",
+      "content": "\"use client\";\r\n\r\nimport { CheckCircle2, CircleDashed } from \"lucide-react\";\r\nimport { AnimatePresence, motion } from \"motion/react\";\r\nimport { useState } from \"react\";\r\n\r\nconst wait = async (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));\r\n\r\nexport default function StatusButton() {\r\n  const [status, setStatus] = useState<\"loading\" | \"Add to cart\" | \"Added to cart\">();\r\n  const isEnabled = !status || status === \"Add to cart\";\r\n\r\n  const changeStatus = async () => {\r\n    if (!isEnabled) {\r\n      return;\r\n    }\r\n\r\n    setStatus(\"loading\");\r\n    await wait(1500);\r\n    setStatus(\"Added to cart\");\r\n    await wait(1500);\r\n    setStatus(\"Add to cart\");\r\n  };\r\n\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      onClick={changeStatus}\r\n      disabled={!isEnabled}\r\n      className=\"group/status relative h-12 min-w-40 overflow-hidden rounded-full bg-teal-500 px-6 text-sm font-semibold text-white transition-colors duration-300 hover:bg-teal-600\"\r\n    >\r\n      <AnimatePresence mode=\"wait\" initial={false}>\r\n        <motion.span\r\n          key={status}\r\n          initial={{ opacity: 0, y: -15 }}\r\n          animate={{ opacity: 1, y: 0 }}\r\n          exit={{ opacity: 0, y: 15 }}\r\n          transition={{ duration: 0.075 }}\r\n          className=\"flex items-center justify-center gap-2\"\r\n        >\r\n          {status === \"Added to cart\" && (\r\n            <motion.span\r\n              className=\"h-fit w-fit\"\r\n              initial={{ scale: 0 }}\r\n              animate={{ scale: 1 }}\r\n              transition={{ delay: 0.075, type: \"spring\" }}\r\n            >\r\n              <CheckCircle2 className=\"size-4 fill-white stroke-teal-500 group-hover/status:stroke-teal-600\" />\r\n            </motion.span>\r\n          )}\r\n\r\n          {status === \"loading\" ? (\r\n            <CircleDashed className=\"size-4 animate-spin\" />\r\n          ) : (\r\n            (status ?? \"Add to cart\")\r\n          )}\r\n        </motion.span>\r\n      </AnimatePresence>\r\n    </button>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "status-button-demo": {
+      "path": "examples/status-button-demo.tsx",
+      "filename": "status-button-demo.tsx",
+      "content": "import StatusButton from \"@/components/chilun/status-button\"\n\nexport default function StatusButtonDemo() {\n  return <StatusButton />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react + motion/react 实现「多状态提交反馈按钮（StatusButton）」组件：点击后自动依次呈现「提交中 -> 已完成」弹簧过渡状态的交互按钮。\n\n### 核心机制\n1. 基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。\n2. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n\n### 交付要求\n输出完整可直接运行的 `status-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react + motion/react 实现「多状态提交反馈按钮（StatusButton）」：点击后自动依次呈现「提交中 -> 已完成」弹簧过渡状态的交互按钮。 核心做法：基于 `motion/react`（`AnimatePresence`）驱动物理弹簧与状态过渡。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Status Button\" (StatusButton) component in React + TypeScript + Tailwind CSS + lucide-react + motion/react: Multi-state submission button transitioning with spring physics from idle to loading to done.\n\n### Core Mechanics\n1. Drives smooth physics-based transitions via `motion/react` (`AnimatePresence`).\n2. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n\n### Delivery\nProvide complete drop-in `status-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

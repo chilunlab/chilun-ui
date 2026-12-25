@@ -1,0 +1,41 @@
+{
+  "total": 444,
+  "categories": [
+    {
+      "id": "basic",
+      "name": "Basic 基础组件",
+      "desc": "按钮、排版、布局、图标、链接、分割线、徽章",
+      "count": 114
+    },
+    {
+      "id": "form",
+      "name": "Form 表单组件",
+      "desc": "输入框、选择器、级联、日期、上传、开关、滑块、校验",
+      "count": 97
+    },
+    {
+      "id": "data",
+      "name": "Data 数据展示",
+      "desc": "表格、树形、卡片、折叠、分页、进度条、骨架屏、时间轴",
+      "count": 82
+    },
+    {
+      "id": "notice",
+      "name": "Notice 反馈通知",
+      "desc": "警告提示、弹窗、抽屉、轻提示、气泡确认、加载态",
+      "count": 57
+    },
+    {
+      "id": "nav",
+      "name": "Nav 导航组件",
+      "desc": "导航栏、侧边栏、选项卡、面包屑、下拉菜单、步骤条",
+      "count": 42
+    },
+    {
+      "id": "mobile",
+      "name": "Mobile & 微信小程序",
+      "desc": "微信官方 WeUI、App 底部栏、SKU、优惠券、动作面板、下拉刷新",
+      "count": 52
+    }
+  ]
+}

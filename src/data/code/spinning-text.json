@@ -1,0 +1,86 @@
+{
+  "name": "spinning-text",
+  "files": [
+    {
+      "path": "components/chilun/spinning-text.tsx",
+      "filename": "spinning-text.tsx",
+      "content": "\"use client\"\n\nimport React, { type ComponentPropsWithoutRef } from \"react\"\nimport {\n  motion,\n  MotionConfig,\n  type Transition,\n  type Variants,\n} from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface SpinningTextProps extends ComponentPropsWithoutRef<\"div\"> {\n  /** Text to arrange in a circle. An array of strings is joined without a separator. */\n  children: string | string[]\n  /** The duration of the full circular rotation animation. */\n  duration?: number\n  /** Determines if the animation should rotate in reverse. */\n  reverse?: boolean\n  /** The radius of the circular path for the text animation. */\n  radius?: number\n  /** Custom transition effects for the animation. */\n  transition?: Transition\n  /** Variants for container and item animations. */\n  variants?: {\n    container?: Variants\n    item?: Variants\n  }\n}\n\nconst BASE_TRANSITION: Transition = {\n  repeat: Infinity,\n  ease: \"linear\",\n}\n\nconst BASE_ITEM_VARIANTS: Variants = {\n  hidden: {\n    opacity: 1,\n  },\n  visible: {\n    opacity: 1,\n  },\n}\n\nexport function SpinningText({\n  children,\n  duration = 10,\n  reverse = false,\n  radius = 5,\n  transition,\n  variants,\n  className,\n  style,\n}: SpinningTextProps) {\n  if (typeof children !== \"string\" && !Array.isArray(children)) {\n    throw new Error(\"children must be a string or an array of strings\")\n  }\n\n  if (Array.isArray(children)) {\n    // Validate all elements are strings\n    if (!children.every((child) => typeof child === \"string\")) {\n      throw new Error(\"all elements in children array must be strings\")\n    }\n    children = children.join(\"\")\n  }\n\n  const letters = children.split(\"\")\n  letters.push(\" \")\n\n  const finalTransition: Transition = {\n    ...BASE_TRANSITION,\n    ...transition,\n    duration: (transition as { duration?: number })?.duration ?? duration,\n  }\n\n  const containerVariants: Variants = {\n    visible: { rotate: reverse ? -360 : 360 },\n    ...variants?.container,\n  }\n\n  const itemVariants: Variants = {\n    ...BASE_ITEM_VARIANTS,\n    ...variants?.item,\n  }\n\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <motion.div\n        className={cn(\"relative\", className)}\n        style={{\n          ...style,\n        }}\n        initial=\"hidden\"\n        animate=\"visible\"\n        variants={containerVariants}\n        transition={finalTransition}\n      >\n        {letters.map((letter, index) => (\n          <motion.span\n            aria-hidden=\"true\"\n            key={`${index}-${letter}`}\n            variants={itemVariants}\n            className=\"absolute top-1/2 left-1/2 inline-block\"\n            style={\n              {\n                \"--index\": index,\n                \"--total\": letters.length,\n                \"--radius\": radius,\n                transform: `\n                    translate(-50%, -50%)\n                    rotate(calc(360deg / var(--total) * var(--index)))\n                    translateY(calc(var(--radius, 5) * -1ch))\n                  `,\n                transformOrigin: \"center\",\n              } as React.CSSProperties\n            }\n          >\n            {letter}\n          </motion.span>\n        ))}\n        <span className=\"sr-only\">{children}</span>\n      </motion.div>\n    </MotionConfig>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "spinning-text-demo": {
+      "path": "examples/spinning-text-demo.tsx",
+      "filename": "spinning-text-demo.tsx",
+      "content": "import { SpinningText } from \"@/components/chilun/spinning-text\"\n\nexport default function SpinningTextBasic() {\n  return <SpinningText>learn more • earn more • grow more •</SpinningText>\n}\n"
+    },
+    "spinning-text-demo-2": {
+      "path": "examples/spinning-text-demo-2.tsx",
+      "filename": "spinning-text-demo-2.tsx",
+      "content": "import { SpinningText } from \"@/components/chilun/spinning-text\"\n\nexport default function SpinningTextBasic() {\n  return (\n    <SpinningText reverse className=\"text-4xl\" duration={4} radius={6}>\n      learn more • earn more • grow more •\n    </SpinningText>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "SpinningText",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | string[]",
+          "required": true,
+          "description": "Text to arrange in a circle. An array of strings is joined without a separator."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "description": "The duration of the full circular rotation animation.",
+          "default": "10"
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "required": false,
+          "description": "Determines if the animation should rotate in reverse.",
+          "default": "false"
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false,
+          "description": "The radius of the circular path for the text animation.",
+          "default": "5"
+        },
+        {
+          "name": "transition",
+          "type": "Transition",
+          "required": false,
+          "description": "Custom transition effects for the animation."
+        },
+        {
+          "name": "variants",
+          "type": "{ container?: Variants; item?: Variants; }",
+          "required": false,
+          "description": "Variants for container and item animations."
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": "Inline styles for the component."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「环形旋转文字（SpinningText）」组件：围绕圆周排列并持续匀速旋转的印章式动态文字。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `children: string | string[]` — 内部渲染内容\n- `duration?: number`（默认 `10`） — 动画周期时长\n- `reverse?: boolean`（默认 `false`） — 是否反向播放\n- `radius?: number`（默认 `5`） — 轨道或圆角半径\n- `transition?: Transition` — Motion 缓动配置\n- `variants?: { container?: Variants; item?: Variants; }`\n- `className?: string` — 自定义容器类名\n\n### 交付要求\n输出完整可直接运行的 `spinning-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「环形旋转文字（SpinningText）」：围绕圆周排列并持续匀速旋转的印章式动态文字。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Spinning Text\" (SpinningText) component in React + TypeScript + Tailwind CSS + motion/react: Example showing spinning text animation.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `children: string | string[]` — Text to arrange in a circle. An array of strings is joined without a separator.\n- `duration?: number` (default: `10`) — The duration of the full circular rotation animation.\n- `reverse?: boolean` (default: `false`) — Determines if the animation should rotate in reverse.\n- `radius?: number` (default: `5`) — The radius of the circular path for the text animation.\n- `transition?: Transition` — Custom transition effects for the animation.\n- `variants?: { container?: Variants; item?: Variants; }` — Variants for container and item animations.\n- `className?: string` — Additional CSS classes for the component.\n\n### Delivery\nProvide complete drop-in `spinning-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

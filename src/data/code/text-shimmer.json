@@ -1,0 +1,24 @@
+{
+  "name": "text-shimmer",
+  "files": [
+    {
+      "path": "components/chilun/text-shimmer.tsx",
+      "filename": "text-shimmer.tsx",
+      "content": "'use client';\r\nimport React, { useMemo, type JSX } from 'react';\r\nimport { motion } from 'motion/react';\r\nimport { cn } from '@/lib/utils';\r\n\r\nexport type TextShimmerProps = {\r\n  children: string;\r\n  as?: React.ElementType;\r\n  className?: string;\r\n  duration?: number;\r\n  spread?: number;\r\n};\r\n\r\nfunction TextShimmerComponent({\r\n  children,\r\n  as: Component = 'p',\r\n  className,\r\n  duration = 2,\r\n  spread = 2,\r\n}: TextShimmerProps) {\r\n  const MotionComponent = motion.create(\r\n    Component as keyof JSX.IntrinsicElements\r\n  );\r\n\r\n  const dynamicSpread = useMemo(() => {\r\n    return children.length * spread;\r\n  }, [children, spread]);\r\n\r\n  return (\r\n    <MotionComponent\r\n      className={cn(\r\n        'relative inline-block bg-[length:250%_100%,auto] bg-clip-text',\r\n        'text-transparent [--base-color:#a1a1aa] [--base-gradient-color:#000]',\r\n        '[background-repeat:no-repeat,padding-box] [--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))]',\r\n        'dark:[--base-color:#71717a] dark:[--base-gradient-color:#ffffff] dark:[--bg:linear-gradient(90deg,#0000_calc(50%-var(--spread)),var(--base-gradient-color),#0000_calc(50%+var(--spread)))]',\r\n        className\r\n      )}\r\n      initial={{ backgroundPosition: '100% center' }}\r\n      animate={{ backgroundPosition: '0% center' }}\r\n      transition={{\r\n        repeat: Infinity,\r\n        duration,\r\n        ease: 'linear',\r\n      }}\r\n      style={\r\n        {\r\n          '--spread': `${dynamicSpread}px`,\r\n          backgroundImage: `var(--bg), linear-gradient(var(--base-color), var(--base-color))`,\r\n        } as React.CSSProperties\r\n      }\r\n    >\r\n      {children}\r\n    </MotionComponent>\r\n  );\r\n}\r\n\r\nexport const TextShimmer = React.memo(TextShimmerComponent);\r\n"
+    }
+  ],
+  "demos": {
+    "text-shimmer-demo": {
+      "path": "examples/text-shimmer-demo.tsx",
+      "filename": "text-shimmer-demo.tsx",
+      "content": "import { TextShimmer } from \"@/components/chilun/text-shimmer\"\n\nexport default function TextShimmerDemo() {\n  return <TextShimmer className=\"text-xl font-semibold\" duration={1.8}>齿轮 AI 正在生成界面代码...</TextShimmer>\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + motion/react 实现「流光扫影文字提示（TextShimmer）」组件：极简平滑流光掠过文字的现代 AI 加载与高光强调动效。\n\n### 核心机制\n1. 通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `as?: React.ElementType`\n- `className?: string` — 自定义容器类名\n- `duration?: number`（默认 `2`） — 动画周期时长\n- `spread?: number`（默认 `2`）\n\n### 交付要求\n输出完整可直接运行的 `text-shimmer.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + motion/react 实现「流光扫影文字提示（TextShimmer）」：极简平滑流光掠过文字的现代 AI 加载与高光强调动效。 核心做法：通过 `motion/react` 的 `initial` / `animate` / `whileHover` 声明式属性与交错延时实现流畅交互动效。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Text Shimmer\" (TextShimmer) component in React + TypeScript + Tailwind CSS + motion/react: Minimalist traveling shimmer highlight gliding across status or headline copy.\n\n### Core Mechanics\n1. Uses `motion/react` declarative `initial` / `animate` / `whileHover` transitions with staggered timing or spring easing.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `as?: React.ElementType`\n- `className?: string`\n- `duration?: number` (default: `2`)\n- `spread?: number` (default: `2`)\n\n### Delivery\nProvide complete drop-in `text-shimmer.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

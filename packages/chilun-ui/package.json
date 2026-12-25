@@ -1,0 +1,36 @@
+{
+  "name": "chilun-ui",
+  "version": "1.0.0",
+  "description": "CLI for Chilun UI (齿轮组件库) — install animated React + Tailwind components and LLM-ready engineering prompts in one command.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.chilunlab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chilunlab/chilun-ui.git",
+    "directory": "packages/chilun-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/chilunlab/chilun-ui/issues"
+  },
+  "bin": {
+    "chilun-ui": "bin/chilun-ui.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "ui",
+    "components",
+    "cli",
+    "ai-prompts",
+    "cursor",
+    "chilun-ui"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

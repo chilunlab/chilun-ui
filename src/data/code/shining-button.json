@@ -1,0 +1,24 @@
+{
+  "name": "shining-button",
+  "files": [
+    {
+      "path": "components/chilun/shining-button.tsx",
+      "filename": "shining-button.tsx",
+      "content": "import { ArrowRight } from \"lucide-react\";\r\n\r\nexport default function ShiningButton() {\r\n  const label = \"See Calendar\";\r\n  return (\r\n    <button\r\n      type=\"button\"\r\n      className=\"group/shine relative flex h-12 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-violet-800 px-6 text-sm font-semibold text-white outline-4 outline-offset-4 outline-violet-800/0 outline-solid transition-colors duration-500 hover:outline-violet-800/100\"\r\n    >\r\n      {label}\r\n      <ArrowRight className=\"size-4 transition-transform duration-700 ease-in-out group-hover/shine:translate-x-2 group-hover/shine:scale-125\" />\r\n      <div className=\"absolute -left-16 top-0 h-full w-12 rotate-[30deg] scale-y-150 bg-white/10 transition-[left] duration-700 ease-in-out group-hover/shine:left-[calc(100%+1rem)]\" />\r\n    </button>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "shining-button-demo": {
+      "path": "examples/shining-button-demo.tsx",
+      "filename": "shining-button-demo.tsx",
+      "content": "import ShiningButton from \"@/components/chilun/shining-button\"\n\nexport default function ShiningButtonDemo() {\n  return <ShiningButton />\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + lucide-react 实现「斜向高光扫掠按钮（ShiningButton）」组件：悬停时斜切高光束划过按钮表面的精致质感按钮。\n\n### 核心机制\n1. 基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 交付要求\n输出完整可直接运行的 `shining-button.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + lucide-react 实现「斜向高光扫掠按钮（ShiningButton）」：悬停时斜切高光束划过按钮表面的精致质感按钮。 核心做法：基于 Tailwind `group` / `group-hover` 与 GPU 加速的 `transform` / `opacity` 过渡实现 60fps 悬停微交互。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Shining Button\" (ShiningButton) component in React + TypeScript + Tailwind CSS + lucide-react: Sleek action button swept by an angled glossy light beam across its surface on hover.\n\n### Core Mechanics\n1. Uses Tailwind `group` / `group-hover` transitions and GPU-accelerated `transform` / `opacity` properties for crisp 60fps hover feedback.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Delivery\nProvide complete drop-in `shining-button.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "blurry-blob",
+  "files": [
+    {
+      "path": "components/chilun/blurry-blob.tsx",
+      "filename": "blurry-blob.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\r\n\r\ninterface BlobProps extends React.HTMLAttributes<HTMLDivElement> {\r\n  firstBlobColor: string;\r\n  secondBlobColor: string;\r\n}\r\n\r\nexport default function BlurryBlob({ className, firstBlobColor, secondBlobColor }: BlobProps) {\r\n  return (\r\n    <div className=\"min-h-52 min-w-52 items-center justify-center\">\r\n      <div className=\"relative w-full max-w-lg\">\r\n        <div\r\n          className={cn(\r\n            \"absolute -right-24 -top-28 h-72 w-72 animate-pop-blob rounded-sm bg-blue-400 p-8 opacity-45 mix-blend-multiply blur-3xl filter\",\r\n            className,\r\n            firstBlobColor,\r\n          )}\r\n        ></div>\r\n        <div\r\n          className={cn(\r\n            \"absolute -left-40 -top-64 h-72 w-72 animate-pop-blob rounded-sm bg-purple-400 p-8 opacity-45 mix-blend-multiply blur-3xl filter\",\r\n            className,\r\n            secondBlobColor,\r\n          )}\r\n        ></div>\r\n      </div>\r\n    </div>\r\n  );\r\n}\r\n"
+    }
+  ],
+  "demos": {
+    "blurry-blob-demo": {
+      "path": "examples/blurry-blob-demo.tsx",
+      "filename": "blurry-blob-demo.tsx",
+      "content": "import BlurryBlob from \"@/components/chilun/blurry-blob\"\n\nexport default function BlurryBlobDemo() {\n  return (\n    <div className=\"relative flex h-56 w-full items-center justify-center overflow-hidden rounded-xl\">\n      <BlurryBlob firstBlobColor=\"bg-indigo-500/70\" secondBlobColor=\"bg-emerald-400/70\" />\n      <span className=\"relative z-10 text-sm font-semibold tracking-tight\">齿轮科技 · Chilun UI</span>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「柔光液态光斑背景（BlurryBlob）」组件：双色动态融合的柔焦液态光斑背景，营造柔和极光氛围。\n\n### 核心机制\n1. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `firstBlobColor: string`\n- `secondBlobColor: string`\n\n### 交付要求\n输出完整可直接运行的 `blurry-blob.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「柔光液态光斑背景（BlurryBlob）」：双色动态融合的柔焦液态光斑背景，营造柔和极光氛围。 核心做法：采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Blurry Blob\" (BlurryBlob) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Soft dual-tone blurred liquid gradient blobs drifting smoothly for ambient hero backdrops.\n\n### Core Mechanics\n1. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `firstBlobColor: string`\n- `secondBlobColor: string`\n\n### Delivery\nProvide complete drop-in `blurry-blob.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

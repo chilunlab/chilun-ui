@@ -1,0 +1,36 @@
+{
+  "name": "chilun-ui-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server for Chilun UI (齿轮组件库) — give Cursor, Claude, Windsurf, and Antigravity direct access to 170+ animated React components & LLM prompts.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://ui.chilunlab.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chilunlab/chilun-ui.git",
+    "directory": "packages/chilun-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/chilunlab/chilun-ui/issues"
+  },
+  "bin": {
+    "chilun-ui-mcp": "bin/chilun-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cursor",
+    "claude",
+    "antigravity",
+    "react",
+    "tailwindcss",
+    "chilun-ui"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

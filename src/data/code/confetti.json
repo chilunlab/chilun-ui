@@ -1,0 +1,281 @@
+{
+  "name": "confetti",
+  "files": [
+    {
+      "path": "components/chilun/confetti.tsx",
+      "filename": "confetti.tsx",
+      "content": "\"use client\"\n\nimport type { ReactNode } from \"react\"\nimport React, {\n  createContext,\n  forwardRef,\n  useCallback,\n  useEffect,\n  useImperativeHandle,\n  useMemo,\n  useRef,\n} from \"react\"\nimport type {\n  GlobalOptions as ConfettiGlobalOptions,\n  CreateTypes as ConfettiInstance,\n  Options as ConfettiOptions,\n} from \"canvas-confetti\"\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport type ConfettiRef = {\n  /** Imperatively triggers a confetti burst on the canvas. */\n  fire: (options?: ConfettiOptions) => Promise<void> | void\n}\n\ntype Props = React.ComponentPropsWithRef<\"canvas\"> & {\n  /**\n   * Default options for automatic or imperative confetti triggers.\n   * @default {}\n   */\n  options?: ConfettiOptions\n  /** Global options passed to `canvas-confetti.create()`. */\n  globalOptions?: ConfettiGlobalOptions\n  /** Prevents automatic confetti firing on component mount. */\n  manualstart?: boolean\n  /** Content to render inside the component. */\n  children?: ReactNode\n}\n\nconst ConfettiContext = createContext<ConfettiRef | null>(null)\n\nconst ConfettiComponent = forwardRef<ConfettiRef, Props>((props, ref) => {\n  const {\n    options,\n    globalOptions = { resize: true, useWorker: true },\n    manualstart = false,\n    children,\n    className,\n    ...rest\n  } = props\n\n  const canvasNodeRef = useRef<HTMLCanvasElement | null>(null)\n  const instanceRef = useRef<ConfettiInstance | null>(null)\n  const optionsRef = useRef(options)\n  const globalOptionsRef = useRef(globalOptions)\n\n  useEffect(() => {\n    optionsRef.current = options\n  }, [options])\n\n  useEffect(() => {\n    globalOptionsRef.current = globalOptions\n  }, [globalOptions])\n\n  useEffect(() => {\n    if (canvasNodeRef.current && !instanceRef.current) {\n      instanceRef.current = confetti.create(canvasNodeRef.current, {\n        resize: true,\n        useWorker: true,\n        ...globalOptionsRef.current,\n      })\n    }\n\n    return () => {\n      instanceRef.current?.reset()\n      instanceRef.current = null\n    }\n  }, [])\n\n  const fire = useCallback(async (opts: ConfettiOptions = {}) => {\n    try {\n      await instanceRef.current?.({\n        ...optionsRef.current,\n        ...opts,\n      })\n    } catch (error) {\n      console.error(\"Confetti error:\", error)\n    }\n  }, [])\n\n  const api = useMemo<ConfettiRef>(() => ({ fire }), [fire])\n\n  useImperativeHandle(ref, () => api, [api])\n\n  useEffect(() => {\n    if (!manualstart) {\n      void fire()\n    }\n  }, [manualstart, fire])\n\n  return (\n    <ConfettiContext.Provider value={api}>\n      <canvas ref={canvasNodeRef} className={className} {...rest} />\n      {children}\n    </ConfettiContext.Provider>\n  )\n})\n\nConfettiComponent.displayName = \"Confetti\"\n\n/** @param [props.options.origin={ x: 0.5, y: 0.5 }] - Starting point as a fraction of the canvas width and height. */\nexport const Confetti = ConfettiComponent\n\nexport interface ConfettiButtonProps extends React.ComponentPropsWithoutRef<\n  typeof Button\n> {\n  /**\n   * Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.\n   * @default {}\n   */\n  options?: ConfettiOptions &\n    ConfettiGlobalOptions & { canvas?: HTMLCanvasElement }\n}\n\n/**\n * @param [props.variant=\"default\"] - Visual variant of the button.\n * @param [props.size=\"default\"] - Size of the button.\n * @param [props.asChild=false] - Render the child element as the button.\n */\nexport const ConfettiButton = forwardRef<\n  HTMLButtonElement,\n  ConfettiButtonProps\n>(({ options, children, onClick, ...props }, ref) => {\n  const handleClick: ConfettiButtonProps[\"onClick\"] = async (event) => {\n    try {\n      onClick?.(event)\n      if (event?.defaultPrevented) return\n\n      const target = event?.currentTarget\n      if (target && \"getBoundingClientRect\" in target) {\n        const rect = target.getBoundingClientRect()\n        const origin = {\n          x: (rect.left + rect.width / 2) / window.innerWidth,\n          y: (rect.top + rect.height / 2) / window.innerHeight,\n        }\n\n        await confetti({\n          zIndex: 9999,\n          ...options,\n          origin,\n        })\n      }\n    } catch (error) {\n      console.error(\"Confetti button error:\", error)\n    }\n  }\n\n  return (\n    <Button ref={ref} type=\"button\" onClick={handleClick} {...props}>\n      {children}\n    </Button>\n  )\n})\n\nConfettiButton.displayName = \"ConfettiButton\"\n"
+    }
+  ],
+  "demos": {
+    "confetti-demo": {
+      "path": "examples/confetti-demo.tsx",
+      "filename": "confetti-demo.tsx",
+      "content": "\"use client\"\n\nimport { useRef } from \"react\"\n\nimport { Confetti, type ConfettiRef } from \"@/components/chilun/confetti\"\n\nexport default function ConfettiDemo() {\n  const confettiRef = useRef<ConfettiRef>(null)\n\n  return (\n    <div className=\"bg-background relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden rounded-lg border\">\n      <span className=\"pointer-events-none bg-linear-to-b from-black to-gray-300/80 bg-clip-text text-center text-8xl leading-none font-semibold whitespace-pre-wrap text-transparent dark:from-white dark:to-slate-900/10\">\n        Confetti\n      </span>\n\n      <Confetti\n        ref={confettiRef}\n        className=\"absolute top-0 left-0 z-0 size-full\"\n        onMouseEnter={() => {\n          confettiRef.current?.fire({})\n        }}\n      />\n    </div>\n  )\n}\n"
+    },
+    "confetti-basic-cannon": {
+      "path": "examples/confetti-basic-cannon.tsx",
+      "filename": "confetti-basic-cannon.tsx",
+      "content": "import { ConfettiButton } from \"@/components/chilun/confetti\"\n\nexport default function ConfettiButtonDemo() {\n  return (\n    <div className=\"relative\">\n      <ConfettiButton>Confetti 🎉</ConfettiButton>\n    </div>\n  )\n}\n"
+    },
+    "confetti-random-direction": {
+      "path": "examples/confetti-random-direction.tsx",
+      "filename": "confetti-random-direction.tsx",
+      "content": "import { ConfettiButton } from \"@/components/chilun/confetti\"\n\nexport default function ConfettiButtonDemo() {\n  return (\n    <div className=\"relative\">\n      <ConfettiButton\n        options={{\n          get angle() {\n            return Math.random() * 360\n          },\n        }}\n      >\n        Random Confetti 🎉\n      </ConfettiButton>\n    </div>\n  )\n}\n"
+    },
+    "confetti-fireworks": {
+      "path": "examples/confetti-fireworks.tsx",
+      "filename": "confetti-fireworks.tsx",
+      "content": "\"use client\"\n\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ConfettiFireworks() {\n  const handleClick = () => {\n    const duration = 5 * 1000\n    const animationEnd = Date.now() + duration\n    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 }\n\n    const randomInRange = (min: number, max: number) =>\n      Math.random() * (max - min) + min\n\n    const interval = window.setInterval(() => {\n      const timeLeft = animationEnd - Date.now()\n\n      if (timeLeft <= 0) {\n        return clearInterval(interval)\n      }\n\n      const particleCount = 50 * (timeLeft / duration)\n      confetti({\n        ...defaults,\n        particleCount,\n        origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },\n      })\n      confetti({\n        ...defaults,\n        particleCount,\n        origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },\n      })\n    }, 250)\n  }\n\n  return (\n    <div className=\"relative\">\n      <Button onClick={handleClick}>Trigger Fireworks</Button>\n    </div>\n  )\n}\n"
+    },
+    "confetti-stars": {
+      "path": "examples/confetti-stars.tsx",
+      "filename": "confetti-stars.tsx",
+      "content": "\"use client\"\n\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ConfettiStars() {\n  const handleClick = () => {\n    const defaults = {\n      spread: 360,\n      ticks: 50,\n      gravity: 0,\n      decay: 0.94,\n      startVelocity: 30,\n      colors: [\"#FFE400\", \"#FFBD00\", \"#E89400\", \"#FFCA6C\", \"#FDFFB8\"],\n    }\n\n    const shoot = () => {\n      confetti({\n        ...defaults,\n        particleCount: 40,\n        scalar: 1.2,\n        shapes: [\"star\"],\n      })\n\n      confetti({\n        ...defaults,\n        particleCount: 10,\n        scalar: 0.75,\n        shapes: [\"circle\"],\n      })\n    }\n\n    setTimeout(shoot, 0)\n    setTimeout(shoot, 100)\n    setTimeout(shoot, 200)\n  }\n\n  return (\n    <div className=\"relative\">\n      <Button onClick={handleClick}>Trigger Stars</Button>\n    </div>\n  )\n}\n"
+    },
+    "confetti-side-cannons": {
+      "path": "examples/confetti-side-cannons.tsx",
+      "filename": "confetti-side-cannons.tsx",
+      "content": "\"use client\"\n\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ConfettiSideCannons() {\n  const handleClick = () => {\n    const end = Date.now() + 3 * 1000 // 3 seconds\n    const colors = [\"#a786ff\", \"#fd8bbc\", \"#eca184\", \"#f8deb1\"]\n\n    const frame = () => {\n      if (Date.now() > end) return\n\n      confetti({\n        particleCount: 2,\n        angle: 60,\n        spread: 55,\n        startVelocity: 60,\n        origin: { x: 0, y: 0.5 },\n        colors: colors,\n      })\n      confetti({\n        particleCount: 2,\n        angle: 120,\n        spread: 55,\n        startVelocity: 60,\n        origin: { x: 1, y: 0.5 },\n        colors: colors,\n      })\n\n      requestAnimationFrame(frame)\n    }\n\n    frame()\n  }\n\n  return (\n    <div className=\"relative\">\n      <Button onClick={handleClick}>Trigger Side Cannons</Button>\n    </div>\n  )\n}\n"
+    },
+    "confetti-custom-shapes": {
+      "path": "examples/confetti-custom-shapes.tsx",
+      "filename": "confetti-custom-shapes.tsx",
+      "content": "\"use client\"\n\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ConfettiCustomShapes() {\n  const handleClick = () => {\n    const scalar = 2\n    const triangle = confetti.shapeFromPath({\n      path: \"M0 10 L5 0 L10 10z\",\n    })\n    const square = confetti.shapeFromPath({\n      path: \"M0 0 L10 0 L10 10 L0 10 Z\",\n    })\n    const coin = confetti.shapeFromPath({\n      path: \"M5 0 A5 5 0 1 0 5 10 A5 5 0 1 0 5 0 Z\",\n    })\n    const tree = confetti.shapeFromPath({\n      path: \"M5 0 L10 10 L0 10 Z\",\n    })\n\n    const defaults = {\n      spread: 360,\n      ticks: 60,\n      gravity: 0,\n      decay: 0.96,\n      startVelocity: 20,\n      shapes: [triangle, square, coin, tree],\n      scalar,\n    }\n\n    const shoot = () => {\n      confetti({\n        ...defaults,\n        particleCount: 30,\n      })\n\n      confetti({\n        ...defaults,\n        particleCount: 5,\n      })\n\n      confetti({\n        ...defaults,\n        particleCount: 15,\n        scalar: scalar / 2,\n        shapes: [\"circle\"],\n      })\n    }\n\n    setTimeout(shoot, 0)\n    setTimeout(shoot, 100)\n    setTimeout(shoot, 200)\n  }\n\n  return (\n    <div className=\"relative flex items-center justify-center\">\n      <Button onClick={handleClick}>Trigger Shapes</Button>\n    </div>\n  )\n}\n"
+    },
+    "confetti-emoji": {
+      "path": "examples/confetti-emoji.tsx",
+      "filename": "confetti-emoji.tsx",
+      "content": "\"use client\"\n\nimport confetti from \"canvas-confetti\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ConfettiEmoji() {\n  const handleClick = () => {\n    const scalar = 2\n    const unicorn = confetti.shapeFromText({ text: \"🦄\", scalar })\n\n    const defaults = {\n      spread: 360,\n      ticks: 60,\n      gravity: 0,\n      decay: 0.96,\n      startVelocity: 20,\n      shapes: [unicorn],\n      scalar,\n    }\n\n    const shoot = () => {\n      confetti({\n        ...defaults,\n        particleCount: 30,\n      })\n\n      confetti({\n        ...defaults,\n        particleCount: 5,\n      })\n\n      confetti({\n        ...defaults,\n        particleCount: 15,\n        scalar: scalar / 2,\n        shapes: [\"circle\"],\n      })\n    }\n\n    setTimeout(shoot, 0)\n    setTimeout(shoot, 100)\n    setTimeout(shoot, 200)\n  }\n\n  return (\n    <div className=\"relative justify-center\">\n      <Button onClick={handleClick}>Trigger Emoji</Button>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "Confetti",
+      "props": [
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content to render inside the component."
+        },
+        {
+          "name": "options",
+          "type": "ConfettiOptions",
+          "required": false,
+          "description": "Default options for automatic or imperative confetti triggers.",
+          "default": "{}"
+        },
+        {
+          "name": "globalOptions",
+          "type": "ConfettiGlobalOptions",
+          "required": false,
+          "description": "Global options passed to `canvas-confetti.create()`.",
+          "default": "{ resize: true, useWorker: true }"
+        },
+        {
+          "name": "manualstart",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevents automatic confetti firing on component mount.",
+          "default": "false"
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<ConfettiRef>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    },
+    {
+      "exportName": "Confetti.options",
+      "props": [
+        {
+          "name": "angle",
+          "type": "number",
+          "required": false,
+          "description": "The angle in which to launch the confetti, in degrees. 90 is straight up.",
+          "default": "90"
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "An array of color strings, in the HEX format... you know, like #bada55."
+        },
+        {
+          "name": "decay",
+          "type": "number",
+          "required": false,
+          "description": "How quickly the confetti will lose speed. Keep this number between 0 and 1, otherwise the confetti will gain speed. Better yet, just never change it.",
+          "default": "0.9"
+        },
+        {
+          "name": "disableForReducedMotion",
+          "type": "boolean",
+          "required": false,
+          "description": "Disables confetti entirely for users that prefer reduced motion. The confetti() promise will resolve immediately in this case.",
+          "default": "false"
+        },
+        {
+          "name": "drift",
+          "type": "number",
+          "required": false,
+          "description": "How much to the side the confetti will drift. The default is 0, meaning that they will fall straight down. Use a negative number for left and positive number for right",
+          "default": "0"
+        },
+        {
+          "name": "flat",
+          "type": "boolean",
+          "required": false,
+          "description": "Optionally turns off the tilt and wobble that three dimensional confetti would have in the real world. Yeah, they look a little sad, but y'all asked for them, so don't blame me.",
+          "default": "false"
+        },
+        {
+          "name": "gravity",
+          "type": "number",
+          "required": false,
+          "description": "How quickly the particles are pulled down. 1 is full gravity, 0.5 is half gravity, etc., but there are no limits.",
+          "default": "1"
+        },
+        {
+          "name": "origin",
+          "type": "confetti.Origin",
+          "required": false,
+          "description": "Starting point as a fraction of the canvas width and height.",
+          "default": "{ x: 0.5, y: 0.5 }"
+        },
+        {
+          "name": "particleCount",
+          "type": "number",
+          "required": false,
+          "description": "The number of confetti to launch. More is always fun... but be cool, there's a lot of math involved.",
+          "default": "50"
+        },
+        {
+          "name": "scalar",
+          "type": "number",
+          "required": false,
+          "description": "Scale factor for each confetti particle. Use decimals to make the confetti smaller.",
+          "default": "1"
+        },
+        {
+          "name": "shapes",
+          "type": "confetti.Shape[]",
+          "required": false,
+          "description": "The possible values are square, circle, and star. The default is to use both squares and circles in an even mix.",
+          "default": "['square','circle']"
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "required": false,
+          "description": "How far off center the confetti can go, in degrees. 45 means the confetti will launch at the defined angle plus or minus 22.5 degrees.",
+          "default": "45"
+        },
+        {
+          "name": "startVelocity",
+          "type": "number",
+          "required": false,
+          "description": "How fast the confetti will start going, in pixels.",
+          "default": "45"
+        },
+        {
+          "name": "ticks",
+          "type": "number",
+          "required": false,
+          "description": "How many times the confetti will move. This is abstract... but play with it if the confetti disappear too quickly for you.",
+          "default": "200"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "description": "The confetti should be on top, after all. But if you have a crazy high page, you can set it even higher.",
+          "default": "100"
+        }
+      ]
+    },
+    {
+      "exportName": "ConfettiButton",
+      "props": [
+        {
+          "name": "options",
+          "type": "(ConfettiOptions & ConfettiGlobalOptions & { canvas?: HTMLCanvasElement; })",
+          "required": false,
+          "description": "Options for the confetti launched on button click. The burst starts at the button center and uses a z-index of 9999 unless overridden.",
+          "default": "{}"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional CSS classes for the component."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Content rendered inside the component."
+        },
+        {
+          "name": "onClick",
+          "type": "React.MouseEventHandler<HTMLButtonElement>",
+          "required": false,
+          "description": "Called when the element is clicked."
+        },
+        {
+          "name": "variant",
+          "type": "\"link\" | \"outline\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | \"rainbow\" | \"rainbow-outline\" | null",
+          "required": false,
+          "description": "Visual variant of the button.",
+          "default": "\"default\""
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+          "required": false,
+          "description": "Size of the button.",
+          "default": "\"default\""
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false,
+          "description": "Render the child element as the button.",
+          "default": "false"
+        },
+        {
+          "name": "ref",
+          "type": "React.Ref<HTMLButtonElement>",
+          "required": false,
+          "description": "Ref forwarded to the component."
+        }
+      ]
+    },
+    {
+      "exportName": "ConfettiRef",
+      "props": [
+        {
+          "name": "fire",
+          "type": "(options?: ConfettiOptions) => Promise<void> | void",
+          "required": true,
+          "description": "Imperatively triggers a confetti burst on the canvas."
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS + canvas-confetti 实现「五彩纸屑礼花（Confetti）」组件：支持烟花、礼炮、星星、Emoji 等多种触发模式的庆祝彩纸。\n\n### 核心机制\n1. 使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `className?: string` — 自定义容器类名\n- `children?: ReactNode` — 内部渲染内容\n- `options?: ConfettiOptions`（默认 `{}`）\n- `globalOptions?: ConfettiGlobalOptions`（默认 `{ resize: true, useWorker: true }`）\n- `manualstart?: boolean`（默认 `false`）\n\n### 交付要求\n输出完整可直接运行的 `confetti.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind + canvas-confetti 实现「五彩纸屑礼花（Confetti）」：支持烟花、礼炮、星星、Emoji 等多种触发模式的庆祝彩纸。 核心做法：使用适配 `devicePixelRatio` 的 HTML5 2D `<canvas>` 与 `requestAnimationFrame` 逐帧绘制，并监听容器尺寸变化自动重绘。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Confetti\" (Confetti) component in React + TypeScript + Tailwind CSS + canvas-confetti: Example showing confetti animations for celebrations.\n\n### Core Mechanics\n1. Draws real-time frames on an HTML5 2D `<canvas>` scaled by `devicePixelRatio` inside a `requestAnimationFrame` loop, updating automatically on resize.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `className?: string` — Additional CSS classes for the component.\n- `children?: ReactNode` — Content to render inside the component.\n- `options?: ConfettiOptions` (default: `{}`) — Default options for automatic or imperative confetti triggers.\n- `globalOptions?: ConfettiGlobalOptions` (default: `{ resize: true, useWorker: true }`) — Global options passed to `canvas-confetti.create()`.\n- `manualstart?: boolean` (default: `false`) — Prevents automatic confetti firing on component mount.\n\n### Delivery\nProvide complete drop-in `confetti.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}

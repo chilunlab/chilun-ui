@@ -1,0 +1,119 @@
+{
+  "name": "video-text",
+  "files": [
+    {
+      "path": "components/chilun/video-text.tsx",
+      "filename": "video-text.tsx",
+      "content": "\"use client\"\n\nimport React, {\n  useEffect,\n  useState,\n  type ElementType,\n  type ReactNode,\n} from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface VideoTextProps {\n  /**\n   * The video source URL\n   */\n  src: string\n  /**\n   * Additional className for the container\n   */\n  className?: string\n  /**\n   * Whether to autoplay the video\n   */\n  autoPlay?: boolean\n  /**\n   * Whether to mute the video\n   */\n  muted?: boolean\n  /**\n   * Whether to loop the video\n   */\n  loop?: boolean\n  /**\n   * Whether to preload the video\n   */\n  preload?: \"auto\" | \"metadata\" | \"none\"\n  /**\n   * The content to display (will have the video \"inside\" it)\n   */\n  children: ReactNode\n  /**\n   * Font size for the text mask (in viewport width units)\n   * @default 20\n   */\n  fontSize?: string | number\n  /**\n   * Font weight for the text mask\n   * @default \"bold\"\n   */\n  fontWeight?: string | number\n  /**\n   * Text anchor for the text mask\n   * @default \"middle\"\n   */\n  textAnchor?: string\n  /**\n   * Dominant baseline for the text mask\n   * @default \"middle\"\n   */\n  dominantBaseline?: string\n  /**\n   * Font family for the text mask\n   * @default \"sans-serif\"\n   */\n  fontFamily?: string\n  /**\n   * The element type to render for the text\n   * @default \"div\"\n   */\n  as?: ElementType\n}\n\nexport function VideoText({\n  src,\n  children,\n  className = \"\",\n  autoPlay = true,\n  muted = true,\n  loop = true,\n  preload = \"auto\",\n  fontSize = 20,\n  fontWeight = \"bold\",\n  textAnchor = \"middle\",\n  dominantBaseline = \"middle\",\n  fontFamily = \"sans-serif\",\n  as: Component = \"div\",\n}: VideoTextProps) {\n  const [svgMask, setSvgMask] = useState(\"\")\n  const content = React.Children.toArray(children).join(\"\")\n\n  useEffect(() => {\n    const updateSvgMask = () => {\n      const responsiveFontSize =\n        typeof fontSize === \"number\" ? `${fontSize}vw` : fontSize\n      const newSvgMask = `<svg xmlns='http://www.w3.org/2000/svg' width='100%' height='100%'><text x='50%' y='50%' font-size='${responsiveFontSize}' font-weight='${fontWeight}' text-anchor='${textAnchor}' dominant-baseline='${dominantBaseline}' font-family='${fontFamily}'>${content}</text></svg>`\n      setSvgMask(newSvgMask)\n    }\n\n    updateSvgMask()\n    window.addEventListener(\"resize\", updateSvgMask)\n    return () => window.removeEventListener(\"resize\", updateSvgMask)\n  }, [content, fontSize, fontWeight, textAnchor, dominantBaseline, fontFamily])\n\n  const dataUrlMask = `url(\"data:image/svg+xml,${encodeURIComponent(svgMask)}\")`\n\n  return (\n    <Component className={cn(`relative size-full`, className)}>\n      {/* Create a container that masks the video to only show within text */}\n      <div\n        className=\"absolute inset-0 flex items-center justify-center\"\n        style={{\n          maskImage: dataUrlMask,\n          WebkitMaskImage: dataUrlMask,\n          maskSize: \"contain\",\n          WebkitMaskSize: \"contain\",\n          maskRepeat: \"no-repeat\",\n          WebkitMaskRepeat: \"no-repeat\",\n          maskPosition: \"center\",\n          WebkitMaskPosition: \"center\",\n        }}\n      >\n        <video\n          className=\"h-full w-full object-cover\"\n          autoPlay={autoPlay}\n          muted={muted}\n          loop={loop}\n          preload={preload}\n          playsInline\n        >\n          <source src={src} />\n          Your browser does not support the video tag.\n        </video>\n      </div>\n\n      {/* Add a backup text element for SEO/accessibility */}\n      <span className=\"sr-only\">{content}</span>\n    </Component>\n  )\n}\n"
+    }
+  ],
+  "demos": {
+    "video-text-demo": {
+      "path": "examples/video-text-demo.tsx",
+      "filename": "video-text-demo.tsx",
+      "content": "import { VideoText } from \"@/components/chilun/video-text\"\n\nexport default function VideoTextDemo() {\n  return (\n    <div className=\"relative h-[200px] w-full overflow-hidden\">\n      <VideoText src=\"/ocean-demo.webm\">\n        CHILUN\n      </VideoText>\n    </div>\n  )\n}\n"
+    }
+  },
+  "cssSnippet": "",
+  "props": [
+    {
+      "exportName": "VideoText",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "The video source URL"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional className for the container",
+          "default": "\"\""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to autoplay the video",
+          "default": "true"
+        },
+        {
+          "name": "muted",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to mute the video",
+          "default": "true"
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether to loop the video",
+          "default": "true"
+        },
+        {
+          "name": "preload",
+          "type": "\"metadata\" | \"none\" | \"auto\"",
+          "required": false,
+          "description": "Whether to preload the video",
+          "default": "\"auto\""
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The content to display (will have the video \"inside\" it)"
+        },
+        {
+          "name": "fontSize",
+          "type": "string | number",
+          "required": false,
+          "description": "Font size for the text mask (in viewport width units)",
+          "default": "20"
+        },
+        {
+          "name": "fontWeight",
+          "type": "string | number",
+          "required": false,
+          "description": "Font weight for the text mask",
+          "default": "\"bold\""
+        },
+        {
+          "name": "textAnchor",
+          "type": "string",
+          "required": false,
+          "description": "Text anchor for the text mask",
+          "default": "\"middle\""
+        },
+        {
+          "name": "dominantBaseline",
+          "type": "string",
+          "required": false,
+          "description": "Dominant baseline for the text mask",
+          "default": "\"middle\""
+        },
+        {
+          "name": "fontFamily",
+          "type": "string",
+          "required": false,
+          "description": "Font family for the text mask",
+          "default": "\"sans-serif\""
+        },
+        {
+          "name": "as",
+          "type": "React.ElementType",
+          "required": false,
+          "description": "The element type to render for the text",
+          "default": "\"div\""
+        }
+      ]
+    }
+  ],
+  "prompts": {
+    "full": "请用 React + TypeScript + Tailwind CSS（纯 CSS 零额外动效依赖） 实现「视频镂空文字（VideoText）」组件：将动态视频作为文字填充背景的 SVG 遮罩镂空大字。\n\n### 核心机制\n1. 采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。\n2. 采用分层 Tailwind CSS 布局与 CSS 自定义变量控制配色、速度与尺寸，保持轻量零冗余与 60fps 渲染性能。\n\n### 关键 Props\n- `src: string`\n- `className?: string`（默认 `\"\"`） — 自定义容器类名\n- `autoPlay?: boolean`（默认 `true`）\n- `muted?: boolean`（默认 `true`）\n- `loop?: boolean`（默认 `true`）\n- `preload?: \"metadata\" | \"none\" | \"auto\"`（默认 `\"auto\"`）\n- `children: React.ReactNode` — 内部渲染内容\n- `fontSize?: string | number`（默认 `20`）\n\n### 交付要求\n输出完整可直接运行的 `video-text.tsx` 源码与使用示例，支持深浅主题（`dark:`）、`cn()` 合并 `className` 与 `prefers-reduced-motion` 降级。",
+    "quick": "用 React + Tailwind CSS 实现「视频镂空文字（VideoText）」：将动态视频作为文字填充背景的 SVG 遮罩镂空大字。 核心做法：采用矢量 `<svg>`（`viewBox`、渐变或 `strokeDashoffset` 描边动画）实现任意分辨率下清晰锐利的图形呈现。输出完整 TS 组件与示例，兼容深浅主题。",
+    "en": "Build a \"Video Text\" (VideoText) component in React + TypeScript + Tailwind CSS (zero extra animation deps): Example showing text with a video background.\n\n### Core Mechanics\n1. Renders crisp resolution-independent `<svg>` geometry (`viewBox`, animated `strokeDashoffset` / `<pattern>` / gradients) scaled cleanly to container bounds.\n2. Composes clean layered Tailwind CSS utilities (`relative overflow-hidden`, CSS custom properties, smooth easing transitions) with strict TypeScript props.\n\n### Key Props\n- `src: string` — The video source URL\n- `className?: string` (default: `\"\"`) — Additional className for the container\n- `autoPlay?: boolean` (default: `true`) — Whether to autoplay the video\n- `muted?: boolean` (default: `true`) — Whether to mute the video\n- `loop?: boolean` (default: `true`) — Whether to loop the video\n- `preload?: \"metadata\" | \"none\" | \"auto\"` (default: `\"auto\"`) — Whether to preload the video\n- `children: React.ReactNode` — The content to display (will have the video \"inside\" it)\n- `fontSize?: string | number` (default: `20`) — Font size for the text mask (in viewport width units)\n\n### Delivery\nProvide complete drop-in `video-text.tsx` TypeScript source + runnable demo supporting light/dark modes (`dark:`), `cn()` `className` merge, and `prefers-reduced-motion`."
+  }
+}
