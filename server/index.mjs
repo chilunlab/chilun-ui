@@ -376,6 +376,14 @@ app.post('/api/auth/verify-code', async (req, res) => {
     );
 
     setSessionCookie(res, rawToken);
+    recordAnalyticsAsync({
+      req,
+      eventType: 'login',
+      visitorId: `u_${user.id}`,
+      userId: user.id,
+      section: 'login',
+      locale,
+    });
 
     return res.json({
       ok: true,
@@ -1245,6 +1253,92 @@ app.post('/api/license/webhook/creem', async (req, res) => {
 });
 
 // ---------------------------------------------------------------------------
+// First-Party Lightweight Usage & DAU Analytics (Zero external SaaS)
+// ---------------------------------------------------------------------------
+const BOT_UA_RE =
+  /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|bingpreview|lighthouse|headlesschrome|puppeteer|playwright|curl\/|wget\/|python-requests|go-http-client|uptime/i;
+
+function detectDevice(ua = '') {
+  if (/mobile|android|iphone|ipad|ipod|harmonyos|micromessenger/i.test(ua)) return 'mobile';
+  return 'desktop';
+}
+
+function hashIpShort(ip = '') {
+  return crypto
+    .createHash('sha256')
+    .update(`${AUTH_SECRET}:ip:${ip}`)
+    .digest('hex')
+    .slice(0, 16);
+}
+
+function recordAnalyticsAsync({
+  req,
+  eventType = 'pageview',
+  visitorId = '',
+  userId = null,
+  section = null,
+  targetId = null,
+  referrerHost = 'direct',
+  locale = null,
+  device = null,
+}) {
+  const ip = getClientIp(req);
+  const ua = String(req.headers['user-agent'] || '');
+  const ipHash = hashIpShort(ip);
+  const vid = (String(visitorId || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64) || `ip_${ipHash}`);
+  const dev = device || detectDevice(ua);
+  const ref = String(referrerHost || 'direct').toLowerCase().replace(/[^a-z0-9.-]/g, '').slice(0, 120) || 'direct';
+  const sec = section ? String(section).replace(/[^a-z0-9_-]/gi, '').slice(0, 32) : null;
+  const tgt = targetId ? String(targetId).replace(/[^a-z0-9_.:-]/gi, '').slice(0, 100) : null;
+  const loc = locale === 'en' ? 'en' : locale === 'zh' ? 'zh' : null;
+
+  ensureDbReady()
+    .then(async (pool) => {
+      let uid = userId;
+      if (uid === null) {
+        const rawToken = extractSessionToken(req);
+        if (rawToken) {
+          const [uRows] = await pool.query(
+            `SELECT user_id FROM user_sessions
+             WHERE token_hash = ? AND revoked_at IS NULL AND expires_at > NOW()
+             LIMIT 1`,
+            [hashToken(rawToken)]
+          );
+          if (uRows.length > 0) uid = Number(uRows[0].user_id);
+        }
+      }
+      await pool.query(
+        `INSERT INTO analytics_events
+         (event_type, visitor_id, user_id, section, target_id, referrer_host, locale, device, ip_hash)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [eventType, vid, uid, sec, tgt, ref, loc, dev, ipHash]
+      );
+    })
+    .catch(() => {
+      // analytics must never affect main traffic
+    });
+}
+
+app.post('/api/analytics/event', (req, res) => {
+  const ua = String(req.headers['user-agent'] || '');
+  if (BOT_UA_RE.test(ua)) {
+    return res.status(204).end();
+  }
+  const allowed = ['pageview', 'effect_view', 'prompt_copy'];
+  const eventType = allowed.includes(req.body?.eventType) ? req.body.eventType : 'pageview';
+  recordAnalyticsAsync({
+    req,
+    eventType,
+    visitorId: req.body?.visitorId,
+    section: req.body?.section || 'components',
+    targetId: req.body?.targetId || null,
+    referrerHost: req.body?.referrerHost || 'direct',
+    locale: req.body?.locale || 'zh',
+  });
+  return res.status(204).end();
+});
+
+// ---------------------------------------------------------------------------
 // Public Registry API for `npx chilun-ui` CLI & MCP Server
 // ---------------------------------------------------------------------------
 const DATA_DIR = path.resolve(__dirname, '../src/data');
@@ -1257,8 +1351,18 @@ function loadCatalogData() {
   return catalogCache;
 }
 
-app.get('/api/registry/index', (_req, res) => {
+app.get('/api/registry/index', (req, res) => {
   try {
+    const ua = String(req.headers['user-agent'] || '').toLowerCase();
+    const isMcp = ua.includes('mcp') || String(req.headers['x-chilun-client'] || '') === 'mcp';
+    recordAnalyticsAsync({
+      req,
+      eventType: isMcp ? 'mcp_fetch' : 'cli_fetch',
+      section: 'registry',
+      targetId: 'index',
+      referrerHost: isMcp ? 'mcp' : 'cli',
+      device: isMcp ? 'mcp' : 'cli',
+    });
     const catalog = loadCatalogData();
     const items = catalog.components.map((c) => ({
       id: c.id,
@@ -1288,6 +1392,16 @@ app.get('/api/registry/index', (_req, res) => {
 app.get('/api/registry/item/:id', async (req, res) => {
   try {
     const id = String(req.params.id || '').replace(/[^a-z0-9-]/gi, '');
+    const ua = String(req.headers['user-agent'] || '').toLowerCase();
+    const isMcp = ua.includes('mcp') || String(req.headers['x-chilun-client'] || '') === 'mcp';
+    recordAnalyticsAsync({
+      req,
+      eventType: isMcp ? 'mcp_fetch' : 'cli_fetch',
+      section: 'registry',
+      targetId: id,
+      referrerHost: isMcp ? 'mcp' : 'cli',
+      device: isMcp ? 'mcp' : 'cli',
+    });
     const catalog = loadCatalogData();
     const meta = catalog.components.find((c) => c.id === id);
     if (!meta) {

@@ -7,6 +7,7 @@ import { CircleThemeToggler } from '@/components/library/CircleThemeToggler';
 import { useAuth } from '@/lib/auth';
 import { useI18n } from '@/lib/i18n';
 import { useSponsor } from '@/lib/sponsor';
+import { trackAnalyticsEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import type { CatalogData } from '@/types/catalog';
 
@@ -115,6 +116,15 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
+
+  useEffect(() => {
+    trackAnalyticsEvent({
+      eventType: route.effectId ? 'effect_view' : 'pageview',
+      section: route.section,
+      targetId: route.effectId,
+      locale,
+    });
+  }, [route.section, route.effectId, locale]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {

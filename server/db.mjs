@@ -149,6 +149,27 @@ export async function initDatabase() {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS analytics_events (
+      id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+      event_type VARCHAR(32) NOT NULL DEFAULT 'pageview',
+      visitor_id VARCHAR(64) NOT NULL,
+      user_id BIGINT UNSIGNED NULL,
+      section VARCHAR(32) NULL,
+      target_id VARCHAR(100) NULL,
+      referrer_host VARCHAR(128) NULL,
+      locale VARCHAR(8) NULL,
+      device VARCHAR(16) NULL,
+      ip_hash CHAR(16) NULL,
+      created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (id),
+      KEY idx_ae_created_type (created_at, event_type),
+      KEY idx_ae_visitor_created (visitor_id, created_at),
+      KEY idx_ae_user_created (user_id, created_at),
+      KEY idx_ae_target (event_type, target_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+  `);
+
   return pool;
 }
 
