@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-09090b?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-09090b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/MCP-Ready-10b981?style=flat-square" alt="MCP Ready" />
+  <a href="https://glama.ai/mcp/servers/@chilunlab/chilun-ui"><img src="https://glama.ai/mcp/servers/@chilunlab/chilun-ui/badges/score.svg" alt="Glama MCP Server" /></a>
   <img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" />
 </p>
 
@@ -154,6 +155,14 @@ codex mcp add chilun-ui -- npx -y chilun-ui-mcp
 - `get_component_prompt` — 获取指定组件的中英文 LLM 工程复刻提示词
 - `get_component_source` — 获取完整 TSX 源码、配套 CSS 关键帧、使用示例与依赖列表
 - `check_license_status` — 查询当前 `CHILUN_LICENSE_KEY` 的授权等级
+
+#### 在线试用与质量评分（Glama MCP 目录）
+
+[![Chilun UI MCP server](https://glama.ai/mcp/servers/@chilunlab/chilun-ui/badge)](https://glama.ai/mcp/servers/@chilunlab/chilun-ui)
+
+安装前，你可以在 [Glama MCP 服务器主页](https://glama.ai/mcp/servers/@chilunlab/chilun-ui) 直接：
+- 浏览全部 5 个 MCP 工具 Schema 并查看服务器质量评分；
+- 使用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线交互调试 `chilun-ui-mcp`。
 
 ---
 

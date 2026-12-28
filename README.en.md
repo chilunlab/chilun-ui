@@ -19,6 +19,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-v4-09090b?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
   <img src="https://img.shields.io/badge/TypeScript-5.8-09090b?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/MCP-Ready-10b981?style=flat-square" alt="MCP Ready" />
+  <a href="https://glama.ai/mcp/servers/@chilunlab/chilun-ui"><img src="https://glama.ai/mcp/servers/@chilunlab/chilun-ui/badges/score.svg" alt="Glama MCP Server" /></a>
   <img src="https://img.shields.io/badge/License-MIT-09090b?style=flat-square" alt="MIT License" />
 </p>
 
@@ -129,6 +130,14 @@ codex mcp add chilun-ui -- npx -y chilun-ui-mcp
 ```
 
 Available MCP tools: `search_ui_components`, `list_component_categories`, `get_component_prompt`, `get_component_source`, `check_license_status`.
+
+#### Try Online on Glama
+
+[![Chilun UI MCP server](https://glama.ai/mcp/servers/@chilunlab/chilun-ui/badge)](https://glama.ai/mcp/servers/@chilunlab/chilun-ui)
+
+Before installing, visit the [Chilun UI Glama MCP server listing](https://glama.ai/mcp/servers/@chilunlab/chilun-ui) to:
+- browse the server's 5 tools and check its quality score;
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### 3. Self-Host the Full Stack (React 19 + Express + MySQL 8.0)
 
